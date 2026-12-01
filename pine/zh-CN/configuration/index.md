@@ -18,6 +18,7 @@ order: 35
 - [会话进阶](sessions.md)：追加要求、引用与追问、附件、中途回答、交互式回答、上下文与费用、子会话，以及让智能体整理会话和项目
 - [工作台与文件预览](workbench.md)：右侧工作台的各个面板、文件详情、预览批注、音视频播放器和图片查看
 - [自动化、Skills 与 MCP](automations.md)：无人值守的自动化任务、可复用的 Skills，以及接入外部工具的 MCP 服务器
+- [指挥中心](orchestrator.md)：一段常驻的对话，替你把活派给合适项目里的会话并汇报结果，以及它能做和不能做的事
 - [远程控制](remote.md)：浏览器访问、经 Aldine 配对手机或其他设备、保持电脑唤醒、后台运行与托盘菜单
 - [微信远程](wechat.md)：用自己的微信给 Pine 派任务，以及微信里可用的全部命令
 - [快捷键](shortcuts.md)：所有键盘快捷键，包括输入框和快速提问
@@ -38,4 +39,4 @@ order: 35
 | **远程控制（Remote control）** | 保持唤醒、经 Aldine 配对设备、浏览器访问、微信 | [远程控制](remote.md)、[微信远程](wechat.md) |
 | **关于（About）** | 版本、检查更新、文档与源代码链接、许可证和开源软件 | [设置详解](settings.md) |
 
-自动化、Skills 和 MCP 服务器不在设置对话框里，而是在左侧栏顶部的 **更多功能（More）** 菜单中，见[自动化、Skills 与 MCP](automations.md)。
+指挥中心在左侧栏最上方，见[指挥中心](orchestrator.md)。自动化、Skills 和 MCP 服务器不在设置对话框里，而是在左侧栏顶部的 **更多功能（More）** 菜单中，见[自动化、Skills 与 MCP](automations.md)。

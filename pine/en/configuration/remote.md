@@ -1,7 +1,7 @@
 ---
 title: "Remote control"
 description: "Browser access, pairing a phone or other device through Aldine, keeping the computer awake, running in the background and the tray menu."
-order: 6
+order: 7
 ---
 
 # Remote control

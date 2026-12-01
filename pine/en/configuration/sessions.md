@@ -70,7 +70,7 @@ Pine remembers things across sessions. When you ask it to remember something, or
 
 ## Sub-sessions and sessions the agent starts
 
-You can ask the agent to start new sessions for independent work:
+The agent decides on its own when to start new sessions: for independent work that can run in parallel or a long side investigation, it starts sub-sessions without being asked; on a substantial task with the **Web search** tool available, it also starts one background sub-session to research how others approach this kind of task while it keeps working. It does not start them for quick edits or simple questions. You can also ask it to start one:
 
 - **Sub-session**: the usual choice. It belongs to the current session and sits indented under its parent in the left sidebar, joined by a tree line; the chevron at the end of the parent's row expands or collapses it (so does clicking the row of the parent you already have open). A sub-session's tab shows two speech bubbles. Sub-sessions go only one level deep; a sub-session can start only siblings.
 - **Sibling session**: an independent session in this or another project that works in the background. It appears in the left sidebar without opening a tab or switching away from your current session.
@@ -97,5 +97,5 @@ When you ask, the agent can:
 - **Search sessions**: `Mod + K` searches titles and content across every project.
 - **Session folders**: create a folder from the button on a project's group header; right-click a folder to **Rename folder** or **Delete folder** (its conversations move back to the project).
 - **Right-click a session**: **Rename conversation**, **Export conversation** (Markdown), **Move to folder**, **Delete conversation** (permanent).
-- **Session status**: to the left of each title in the sidebar, a breathing amber dot means the session is waiting for you ("Waiting for your approval", "Waiting for your answer"), a small spinner means it's running, and an accent-colored dot means a run finished while you weren't looking ("Unread"; it clears when you open the session and survives a restart). A running session's title also shimmers; automation runs show a workflow icon; sessions started or used from WeChat show a chat-bubble icon.
+- **Session status**: to the left of each title in the sidebar, a breathing amber dot means the session is waiting for you ("Waiting for your approval", "Waiting for your answer"), a small spinner means it's running, and an accent-colored dot means a run finished while you weren't looking ("Unread"; it clears when you open the session and survives a restart). A running session's title also shimmers; automation runs show a workflow icon; sessions started or used from WeChat show a chat-bubble icon; sessions the [Orchestrator](orchestrator.md) dispatched show its network icon ("From Orchestrator").
 - **Tabs**: tabs are as wide as their titles, a title that doesn't fit fades out at its end, and the close button appears over the end of the title on hover. When space runs short, the other tabs shrink to their narrowest before the bar scrolls sideways. `Mod + [` and `Mod + ]` switch to the previous and next tab.

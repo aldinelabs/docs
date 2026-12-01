@@ -21,7 +21,7 @@ order: 5
 管理器分三个标签页：
 
 - **动态（Activity）**：每次运行的记录和状态，例如 **运行中（Running）**、**有发现（Found something）**、**没有新内容（Nothing new）**、**失败（Failed）**。可以 **刷新（Refresh）**、**全部标为已读（Mark all as read）**，或勾选 **显示没有新内容的运行（Show runs with nothing new）**。打开一次运行即打开它的会话。
-- **自动化（Automations）**：每个自动化的触发条件和权限，状态为 **开启（On）**、**关闭（Off）** 或 **已暂停（Paused）**；可以 **立即运行（Run now）**、以 JSON **编辑定义（Edit definition）** 并 **检查（Check）**，或删除。
+- **自动化（Automations）**：每个自动化的触发条件和权限，状态为 **开启（On）**、**关闭（Off）** 或 **已暂停（Paused）**；可以 **立即运行（Run now）**、以 JSON **编辑定义（Edit definition）** 并 **检查（Check）**，或删除。**通知指挥中心（Tell the Orchestrator）** 开关默认开启：每次运行发现了新内容或失败后，[指挥中心](orchestrator.md)会知道结果，并在值得时告诉你，不值得时不打扰你。
 - **密钥（Secrets）**：自动化可以使用的值，例如 API 令牌。它们在这台电脑上加密保存，只交给引用它们的自动化，并在智能体读到的内容中隐去；只能在这台电脑的 Pine 桌面端修改。
 
 每次运行都是项目里的一个会话，带工作流图标。自动化运行不读取也不保存[记忆](sessions.md)，并且始终按“全接管”的工作风格推进。

@@ -46,6 +46,8 @@ If you don't want to create a project, you can also just start a new session. Th
 
 **Attachments**: click **Add attachment** in the input box to add files, folders, or other sessions; you can also drag files in or paste images.
 
+**Orchestrator**: when you would rather not pick a project and start a session yourself, click **Orchestrator** at the top of the left sidebar and brief it the way you would brief a colleague. It hands the work to a session in the right project and tells you when it is done or needs your call. See [Orchestrator](configuration/orchestrator.md).
+
 ## Understand permissions and approvals
 
 At the bottom of the input box there is an **approval mode** (press `Cmd/Ctrl + R` to open it) that decides whether the agent asks you before acting. The menu's first item, **How approval modes work**, opens an illustrated guide comparing the modes.
@@ -95,6 +97,7 @@ None of these are required; come back to them when you need them. For a full exp
 | Skills (reusable ways of working) | Top of the left sidebar: **More → Skills** |
 | MCP servers (connect external tools) | Top of the left sidebar: **More → MCP servers** |
 | See and edit what Pine remembers across sessions | Top of the left sidebar: **More → Memory** |
+| Brief a task and let Pine hand it to a session in the right project and report back | Top of the left sidebar: **Orchestrator** |
 | Use Pine on this computer remotely from a phone or another device | Gear → **Remote control** (QR-code pairing, no port forwarding, end-to-end encrypted; turn on Browser access first) |
 
 ### Remote Control on phones and the Home Screen

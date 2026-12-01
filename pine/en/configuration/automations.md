@@ -21,7 +21,7 @@ Triggers: **Schedule**, **Folder change**, **System event**, **Website or feed c
 The manager has three tabs:
 
 - **Activity**: each run with its status, such as **Running**, **Found something**, **Nothing new** or **Failed**. **Refresh**, **Mark all as read**, or turn on **Show runs with nothing new**. Opening a run opens its session.
-- **Automations**: each automation's triggers and permissions, with its state **On**, **Off** or **Paused**; **Run now**, **Edit definition** as JSON and **Check** it, or delete it.
+- **Automations**: each automation's triggers and permissions, with its state **On**, **Off** or **Paused**; **Run now**, **Edit definition** as JSON and **Check** it, or delete it. The **Tell the Orchestrator** switch is on by default: after each run that found something or failed, the [Orchestrator](orchestrator.md) hears how it went and tells you when it matters, and keeps quiet when it does not.
 - **Secrets**: values automations can use, such as API tokens. They are encrypted on this computer, given only to the automations that reference them, and hidden from what the agent reads; they can be changed only in the Pine desktop app on this computer.
 
 Each run is a session in the project, marked with a workflow icon. Automation runs neither read nor save [memories](sessions.md), and always work in the Full takeover work style.
