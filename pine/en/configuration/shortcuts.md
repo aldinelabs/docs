@@ -1,7 +1,7 @@
 ---
 title: "Keyboard shortcuts"
 description: "Every keyboard shortcut in Pine: tabs, windows, managers, the composer, the quick composer, enlarged images, preview comments and audio and video playback."
-order: 8
+order: 9
 ---
 
 # Keyboard shortcuts

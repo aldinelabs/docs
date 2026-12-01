@@ -18,6 +18,7 @@ order: 35
 - [Working with sessions](sessions.md): steering, quotes and follow-ups, attachments, interim answers, interactive answers, context and cost, sub-sessions, and letting the agent organize sessions and projects
 - [Workbench and file previews](workbench.md): the workbench panels, file details, preview comments, the audio and video player, and enlarging images
 - [Automations, Skills and MCP](automations.md): unattended automations, reusable Skills, and MCP servers that connect outside tools
+- [Orchestrator](orchestrator.md): one lasting conversation that hands work to sessions in the right projects and reports back, and what it can and cannot do
 - [Remote control](remote.md): Browser access, pairing a phone or other device through Aldine, keeping the computer awake, running in the background and the tray menu
 - [WeChat remote](wechat.md): sending Pine tasks from your own WeChat, and every command available there
 - [Keyboard shortcuts](shortcuts.md): every keyboard shortcut, including the composer and the quick composer
@@ -38,4 +39,4 @@ Click the gear in the title bar or press `Mod + ,` to open **Pine Settings**. Th
 | **Remote control** | Keeping awake, pairing devices through Aldine, Browser access, WeChat | [Remote control](remote.md), [WeChat remote](wechat.md) |
 | **About** | Version, Check for updates, links to the docs and source code, license and open-source software | [Settings reference](settings.md) |
 
-Automations, Skills and MCP servers are not in the settings dialog but in the **More** menu at the top of the left sidebar; see [Automations, Skills and MCP](automations.md).
+The Orchestrator sits at the top of the left sidebar; see [Orchestrator](orchestrator.md). Automations, Skills and MCP servers are not in the settings dialog but in the **More** menu at the top of the left sidebar; see [Automations, Skills and MCP](automations.md).

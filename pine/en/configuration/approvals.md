@@ -19,7 +19,7 @@ Each session has an approval mode at the bottom of the composer that decides whe
 
 For everyday work, **Auto Approve** is the one to pick: the approval model handles most calls for you and stops only when a decision is really yours. The first item of the approval mode menu, **How approval modes work**, opens an illustrated guide to when each mode asks you.
 
-A session or sub-session the agent starts runs in the same approval mode as the session that started it, or a stricter one, never a looser one.
+A session or sub-session the agent starts runs in the same approval mode as the session that started it, or a stricter one, never a looser one. Sessions the [Orchestrator](orchestrator.md) dispatches are likewise never looser than the Orchestrator's own approval mode, and approvals the Orchestrator needs use the usual approval card, which only you can answer.
 
 ## Automatic approval path
 
@@ -29,6 +29,8 @@ In **Auto Approve** and **Autonomous Work**, choose who reviews in **Pine Settin
 - **Decision model** (Beta): the **Decisions screening model** screens first. Calls it allows proceed directly, and calls that need you open a card; denied calls, or calls the screening could not handle, go to the approval model for the final decision and rationale. Needs OpenRouter; model review is used until it is configured.
 
 When web pages, files or tool output contain instructions aimed at the agent, automatic review does not let a high-risk call through on its own, such as sending data to an address you never named; it asks you instead, and denies the call in Autonomous Work.
+
+A command that deletes, overwrites, moves or sends something is denied outright when its real target differs from the agent's description (a path split by a space, or a variable that is unset or empty, say): the approval model neither lets it through nor hands it to you, and its reason names the mismatch so the agent can fix the command. The approval model also sees where a command runs: the OS, the shell, whether it is sandboxed and the working directory.
 
 Every automatic review is recorded. Open a tool call in the conversation, and **Review history** lists each screening or model review with the model actually used, its outcome and its reason. Outcomes are shown in bold with their own icon and color: green "Allowed", amber "Denied", blue "User confirmation required", grey "Sent for model review" and red "Review failed". The records remain when you reopen the conversation. With Guide buttons on, a call blocked by the approval model or the sandbox offers **Why was this blocked?**, which opens the guide step that explains it.
 
