@@ -33,7 +33,7 @@ Click the gear in the title bar or press `Mod + ,` to open **Pine Settings**. Th
 | **Appearance** | Color mode, default color theme, Working glow, sidebar material, Monet font, inverted documents | [Settings reference](settings.md) |
 | **Models** | Model catalog refresh, Pi providers, title generation, approval, prompt optimization, live translation, image and video generation, Decisions screening model | [Settings reference](settings.md) |
 | **Agent** | Behavior: Interactive answers, Interim answers, Reply suggestions, memory, approximate location, automatic approval path, context compaction; Tools: a switch for each tool family and the TinyFish key | [Settings reference](settings.md) |
-| **User profile** | Name and pronouns, communication style, technical background, work style, personal details, custom instructions | [Settings reference](settings.md) |
+| **User profile** | Human-like replies, name and pronouns, communication style, technical background, work style, personal details, custom instructions | [Settings reference](settings.md) |
 | **Multiple users** | Adding, switching and deleting users, and whether Pine asks who's using it at launch (desktop app only) | [Settings reference](settings.md) |
 | **Projects** | Every project and its data usage; clearing temporary files and attachments | [Settings reference](settings.md) |
 | **Remote control** | Keeping awake, pairing devices through Aldine, Browser access, WeChat | [Remote control](remote.md), [WeChat remote](wechat.md) |

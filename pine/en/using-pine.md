@@ -88,7 +88,7 @@ None of these are required; come back to them when you need them. For a full exp
 | Models for title generation, approval, prompt optimization, and image generation | Gear → **Models** |
 | Interactive answers, reply suggestions, memory across sessions, approximate location, context compaction | Gear → **Agent → Behavior** |
 | Switch off groups of agent tools (such as shell commands, web search, computer use), set the TinyFish key | Gear → **Agent → Tools** |
-| Name, communication style, work style, custom instructions (so the agent knows you better) | Gear → **User profile** |
+| Name, communication style, work style, Human-like replies, custom instructions (so the agent knows you better) | Gear → **User profile** |
 | Global shortcut to bring up the quick composer | Gear → **General → Quick composer** |
 | Keep running in the background after closing the window (so automations keep working) | Gear → **General → Keep running in the background** |
 | Share one computer with family or colleagues, each with their own conversations, projects and model connections | Gear → **Multiple users** |
