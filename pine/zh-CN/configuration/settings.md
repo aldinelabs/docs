@@ -91,7 +91,6 @@ order: 1
 
 这些信息帮助 Pine 更懂你。改动自动保存，从下一条消息起在所有对话中生效。
 
-- **Aldine 方法论（Aldine methodology）**（Beta）：默认开启。让 Pine 像一位清醒的对话伙伴：坦诚、具体、少客套，真正认同时才附和，说清楚自己不确定的地方，能核实的先核实而不是猜。语气仍由语言风格决定，推进多少仍由工作风格决定。
 - **称呼（Name and pronouns）**：在输入框里写下 Pine 该怎么称呼你，在它右端的下拉菜单里选人称代词：**不指定（Not specified）**（默认）、**他（he/him）**、**她（she/her）**、**TA（不区分性别）**（they/them）或 **自定义（Custom）**，选自定义时下方会出现一个输入框。Pine 以第三人称提到你时（例如替你写文档或消息）使用所选代词。
 - **语言风格（Communication style）**：**冷静专业（Calm & professional）**、**中性（Neutral）** 或 **热情亲和（Warm & friendly）**。
 - **技术背景（Technical background）**：**一般用户（General user）** 少用术语、用目标导向的语言解释，遇到不简单的任务会先了解这一领域的通行做法；**专业用户（Professional user）** 直接讲技术细节。审批卡片上的白话解读也会随它调整措辞。

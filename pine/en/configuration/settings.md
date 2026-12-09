@@ -91,7 +91,6 @@ Reading and editing files, the to-do list, the clock and asking you questions ha
 
 These details help Pine understand you. Changes save automatically and apply from the next message in every conversation.
 
-- **Aldine methodology** (Beta): on by default. Pine talks like a clear-headed dialogue partner: candid, specific and light on pleasantries, agreeing only when it means it, saying exactly what it is unsure of, and checking what it can check instead of guessing. The communication style still sets the tone and the work style still sets how much Pine drives.
 - **Name and pronouns**: type the name Pine should call you, and pick pronouns from the dropdown at the field's right end: **Not specified** (the default), **he/him**, **she/her**, **they/them** or **Custom**, which shows a text field below. Pine uses the pronouns when it refers to you in the third person, for example in documents or messages it writes for you.
 - **Communication style**: **Calm & professional**, **Neutral** or **Warm & friendly**.
 - **Technical background**: **General user** avoids jargon, explains in goal-oriented language and looks up the common practice of a field before starting anything non-trivial; **Professional user** gets technical details directly. The plain-language explanations on approval cards follow it too.

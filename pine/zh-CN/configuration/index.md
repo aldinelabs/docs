@@ -33,7 +33,7 @@ order: 35
 | **外观（Appearance）** | 配色模式、默认颜色主题、工作光效、侧栏材质、Monet 字体、文档反色 | [设置详解](settings.md) |
 | **模型（Models）** | 模型目录刷新、Pi 供应商、标题生成、审批、指令优化、实时翻译、图像与视频生成、Decisions 初筛模型 | [设置详解](settings.md) |
 | **智能体（Agent）** | 行为：交互式回答、中途回答、回复建议、跨会话记忆、大致位置、自动审批路径、上下文压缩；工具：各类工具的开关和 TinyFish 密钥 | [设置详解](settings.md) |
-| **自定义（User profile）** | Aldine 方法论、称呼与人称代词、语言风格、技术背景、工作风格、个人细节、自定义指令 | [设置详解](settings.md) |
+| **自定义（User profile）** | 称呼与人称代词、语言风格、技术背景、工作风格、个人细节、自定义指令 | [设置详解](settings.md) |
 | **多用户（Multiple users）** | 添加、切换和删除用户，启动时是否询问是谁在使用（仅桌面端） | [设置详解](settings.md) |
 | **项目管理（Projects）** | 所有项目及其数据占用，清理临时文件和附件 | [设置详解](settings.md) |
 | **远程控制（Remote control）** | 保持唤醒、经 Aldine 配对设备、浏览器访问、微信 | [远程控制](remote.md)、[微信远程](wechat.md) |
