@@ -62,6 +62,8 @@ When the agent reads an unrelated session, messages another session or stops ano
 
 The first time the agent controls a desktop app or browser tab, it asks for control **for the current task**: one card in Let Me Review, and an automatic review in Auto Approve and Autonomous Work. Once granted, ordinary clicks, typing, scrolling, app switching and navigation continue without per-action reviews. The grant ends when the run finishes, you click **Stop response**, or the approval mode changes, and it is not restored when you reopen the session. OS permission requests and browser extension installation are approved separately. Each time the agent attaches files from this computer to a web page, a card lists the files, even after the task's control was approved (except in YOLO).
 
+The browser tabs Pine opens sit in a Pine tab group and close when the session ends. The agent can hand you a tab worth keeping, which moves it out of the group and leaves it open.
+
 Computer Use is available only while **Computer use** is on in **Pine Settings › Agent › Tools** (on by default).
 
 > [!WARNING]

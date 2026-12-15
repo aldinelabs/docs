@@ -47,7 +47,6 @@ order: 9
 | `Mod + R` | Open the approval mode menu |
 | `Mod + I` | Open the model menu |
 | `Tab` / `→` | Use the reply suggestion shown in the composer |
-| `↑` / `↓` | Show the previous / next reply suggestion in the empty composer |
 | `Esc` | Return to the buttons from Reject with guidance |
 
 `Mod + R` and `Mod + I` do nothing while another text field has focus.

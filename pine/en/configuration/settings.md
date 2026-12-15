@@ -35,6 +35,7 @@ Click the gear in the title bar, or press `Mod + ,`, to open **Pine Settings**. 
 - **Working glow**: while the agent works, a thin light runs clockwise along the composer's border in the project's accent color. On by default and applies to every open window. With the system's reduced motion on, the light stays still at the bottom-right corner.
 - **Native sidebar material** (macOS): draws the sidebar with the native translucent macOS material.
 - **Monet font family**: off by default. Turned on, replies, session titles, headings, input placeholders and the model picker use a serif reading font; your own messages, buttons, menus and the sidebar keep the interface font. It only changes how Pine looks, not how it writes.
+- **Transcript style** (under **Reading**): **Standard** or **Verbose**; Standard by default. Standard folds the agent's work before each answer into a live summary, and Verbose shows every step as it happens; see [Working with sessions](sessions.md#transcript-style). It applies to every open window and does not affect the Orchestrator's conversation.
 - **Invert documents in dark mode**: in dark mode, PDFs, presentations and other documents open with inverted pages for easier reading at night.
 
 ## Models
@@ -59,7 +60,7 @@ To connect models, see [Connect models](../connect-models/index.md). These optio
 
 - **Interactive answers**: lets Pine include interactive checklists, calculators, tables and charts in replies. On by default.
 - **Interim answers**: lets Pine share a preliminary answer from what it already knows, or each part of a multi-part request as soon as it is solved, before it finishes searching or working. On by default; applies from the next message. Sub-sessions and automation runs do not post interim answers.
-- **Reply suggestions**: after the agent answers, up to three suggested next messages appear in the composer; press `Tab` to use one, and `↑` / `↓` in the empty composer to switch between them. On by default.
+- **Reply suggestions**: after the agent answers, one suggested next message appears in the composer; press `Tab` to use it. Nothing appears when a suggestion would not help. On by default.
 - **Remember across sessions**: on by default; applies from the next message. Pine saves notes about your preferences, decisions and what it has learned, and brings them into later sessions; notes stay on this device. View, edit and delete them in the **More › Memory** window in the sidebar. Turned off, Pine neither reads nor saves notes, and the existing ones can still be managed there.
 - **Share approximate location with AI**: Pine gets this computer's public IP address from Cloudflare and estimates your city on this device with its built-in GeoIP database; only the city, region and country reach the AI. A VPN or proxy can make the location inaccurate.
 - **Automatic approval path**: who decides during automatic approval: **Model review** or **Decision model** (Beta). See [Approvals and automatic review](approvals.md) for the difference.
@@ -91,7 +92,6 @@ Reading and editing files, the to-do list, the clock and asking you questions ha
 
 These details help Pine understand you. Changes save automatically and apply from the next message in every conversation.
 
-- **Human-like replies** (Beta): on by default. Pine answers first and writes in plain, complete sentences, without piles of caveats, stock disclaimers or AI-sounding filler, while still stating real risks and what it didn't check. It covers everything Pine writes for you, from replies to documents, commit messages and code comments. The communication style still sets the tone and the technical background the vocabulary. Nothing in the conversation shows it, and a change applies from the next message.
 - **Name and pronouns**: type the name Pine should call you, and pick pronouns from the dropdown at the field's right end: **Not specified** (the default), **he/him**, **she/her**, **they/them** or **Custom**, which shows a text field below. Pine uses the pronouns when it refers to you in the third person, for example in documents or messages it writes for you.
 - **Communication style**: **Calm & professional**, **Neutral** or **Warm & friendly**.
 - **Technical background**: **General user** avoids jargon, explains in goal-oriented language and looks up the common practice of a field before starting anything non-trivial; **Professional user** gets technical details directly. The plain-language explanations on approval cards follow it too.
@@ -119,7 +119,7 @@ Lists every project with the data Pine keeps for it (sessions, attachments, temp
 
 ## About
 
-The last section of Settings, showing Pine's version.
+The last section of Settings, showing Pine's version. Clicking the version above the workbench on the right also opens it and checks for updates.
 
 - **Check for updates** (desktop app only): opens the update dialog when a release is available, and otherwise says **Pine is up to date.**
 - **Links**: **Documentation**, **Source code**, **Release notes** and **Report an issue** open in the browser.
