@@ -35,12 +35,12 @@ If you don't want to create a project, you can also just start a new session. Th
    - "Read the files in this folder and tell me what each one is for."
    - "Add up the monthly totals in `sales.xlsx` and put them in a new table."
 4. Click send, or press Enter. To tidy up a quickly written request first, click **Optimize prompt** or press `Cmd/Ctrl + Enter`: Pine rewrites it into a clearer, more specific prompt and leaves details only you know as `[[…]]` blanks. If you don't like the result, click **Undo optimization** to get your text back.
-5. The session shows the agent's thinking, which files it read, and which tools it called. Click any tool call to expand its details (status, parameters, result).
+5. While the agent works, a two-line summary shows its current step and the latest text it wrote; when it is done, the summary folds into one line. Click that line to see its thinking, which files it read, and which tools it called, then click any tool call for its details (status, parameters, result). To see every step as it happens, set **Settings → Appearance → Transcript style** to **Verbose**.
 6. Click a file name to preview the file right in the workspace (text, code, PDF, Office documents, spreadsheets, images, and more). The agent operates on exactly the files you see.
 
 **You can stop at any time**: while the agent works, the send button turns into **Stop response**; you can also type a new message and choose **Steer response** to redirect it without interrupting the task.
 
-**Reply suggestions**: after the agent answers, up to three suggested next messages fade into the input box; switch between them with `↑` / `↓` in the empty input box and press `Tab` to use one. You can turn them off under **Settings → Agent → Reply suggestions**.
+**Reply suggestions**: after the agent answers, a suggested next message may fade into the input box; press `Tab` to use it. You can turn suggestions off under **Settings → Agent → Reply suggestions**.
 
 **Cost**: next to **Context usage** at the bottom of the input box, Pine shows what the conversation has cost so far (in the currency chosen under Settings → General). Click it to see context usage and set a **Session cost limit**.
 
@@ -84,11 +84,11 @@ None of these are required; come back to them when you need them. For a full exp
 | What you want to do | Where |
 | --- | --- |
 | Change interface language, display currency, completion sound, notifications, guide buttons and one-time tips | Gear → **General** |
-| Light / dark mode, accent color, reading font | Gear → **Appearance** |
+| Light / dark mode, accent color, reading font, transcript style | Gear → **Appearance** |
 | Models for title generation, approval, prompt optimization, and image generation | Gear → **Models** |
 | Interactive answers, reply suggestions, memory across sessions, approximate location, context compaction | Gear → **Agent → Behavior** |
 | Switch off groups of agent tools (such as shell commands, web search, computer use), set the TinyFish key | Gear → **Agent → Tools** |
-| Name, communication style, work style, Human-like replies, custom instructions (so the agent knows you better) | Gear → **User profile** |
+| Name, communication style, work style, custom instructions (so the agent knows you better) | Gear → **User profile** |
 | Global shortcut to bring up the quick composer | Gear → **General → Quick composer** |
 | Keep running in the background after closing the window (so automations keep working) | Gear → **General → Keep running in the background** |
 | Share one computer with family or colleagues, each with their own conversations, projects and model connections | Gear → **Multiple users** |

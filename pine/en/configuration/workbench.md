@@ -8,7 +8,9 @@ order: 4
 
 ## Workbench
 
-The workbench is the panel on the right of the window (`Mod + Alt + B` shows or hides it), kept per session. It holds up to two cards stacked top and bottom, with a handle between them; drag its leading edge to change its width. Each card header has a panel switcher, **Open in tab**, **Add card** and a close button. Closing the last tab closes the workbench too; open a tab and it is back.
+The workbench is the panel on the right of the window (`Mod + Alt + B` shows or hides it), kept per session. It holds up to two cards stacked top and bottom, with a handle between them; drag its leading edge to change its width. Each card header has a panel switcher, **Open in tab**, **Add card** and a close button. Closing the last card collapses the workbench, and the next time it opens it shows the default cards (Artifacts on top, Preview below). A new conversation starts with the workbench closed. Closing the last tab closes the workbench too; open a tab and it is back.
+
+Pine's version shows above the cards; clicking it opens **Pine Settings › About** and checks for updates. While an update is available, the update notice shows there instead.
 
 | Panel | Contents |
 | --- | --- |

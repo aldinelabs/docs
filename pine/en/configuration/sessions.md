@@ -22,7 +22,7 @@ order: 3
 
 - **Sending**: Enter sends and scrolls the conversation to your message; `Alt + Enter` sends without moving the conversation, so you can keep reading earlier messages. `Shift + Enter` adds a line.
 - **Optimize prompt**: after typing a request, click **Optimize prompt** or press `Mod + Enter`, and Pine rewrites it into a clearer, more specific prompt; details only you know are left as `[[…]]` blanks, and the first one is selected. The rewrite takes into account the project, the start and the latest turns of the conversation, attachments and quoted passages. Press `Esc` to cancel while it works; afterwards, **Undo optimization** or `Mod + Z` brings back your text. It also works while the agent is running, turning your steering message into a short, direct correction. The model it uses is chosen under **Pine Settings › Models › Prompt optimization model**.
-- **Reply suggestions**: when the agent finishes answering, up to three suggested next messages fade into the composer, most likely first. Press `Tab` (or `→` with the cursor at the end) to use the one shown; in an empty composer, `↑` / `↓` switch between them, and the key hint shows which one you're on (such as `Tab | 2/3 ↑↓`). Typing anything sets them aside; unused suggestions stay with the conversation and are still there when you reopen it. Turn them off in **Pine Settings › Agent › Behavior**.
+- **Reply suggestions**: when the agent finishes answering, one suggested next message fades into the composer, or nothing when a suggestion would not help. Press `Tab` (or `→`) to use it. Typing anything sets it aside, and emptying the composer brings it back; an unused suggestion stays with the conversation and is still there when you reopen it. Turn suggestions off in **Pine Settings › Agent › Behavior**.
 - **Scroll to bottom**: scrolled well up in a conversation, this button appears at the bottom right; click it to jump to the latest content and keep following the reply.
 
 ## Quotes, follow-ups and side chats
@@ -44,12 +44,22 @@ In long sessions, the **Conversation outline** jumps to an earlier turn.
 - **Sending from a file preview**: **Send to tab…** and **Send selection to tab…** in a file preview attach the whole file or the selection to a session; preview comments can also go to a session in one step. See [Workbench and file previews](workbench.md).
 - In a new session with no project, typing `@` chooses the project.
 
+## Transcript style
+
+**Transcript style** in **Pine Settings › Appearance**, under **Reading**, sets how the agent's work before an answer is shown:
+
+- **Standard** (the default): each turn's thinking, tool calls and in-between text fold into one summary. While the agent works it has two lines: the latest step, and the latest text the agent wrote; a failed step shows a red **Failed** badge. When the turn is done it becomes one line with the icons of the tools used and a summary, such as how many files were read and commands run. Click the first line to open every step, then click a tool call for its details or a thinking line for the full reasoning.
+- **Verbose**: thinking, tool calls and in-between text show one by one, in order, as they happen.
+
+Interim answers, errors and sub-session markers show directly in the conversation in both styles. The Orchestrator's conversation is not affected.
+
 ## What answers can contain
 
 - **Interactive answers**: replies can include checklists, tables, charts, calculators, forms, date pickers, countdown timers, timelines, formulas, code with a copy button, accordions, carousels, numbered steps, flashcards and more, and the agent also uses images to show screenshots and generated results. Turn this off in **Pine Settings › Agent › Behavior**.
 - **Interim answers**: the agent can post a preliminary answer before slow work such as a web search, or answer each part of a multi-part request as soon as it is solved, and keep working. They can be selected, quoted, searched and exported like any reply. Turn them off in the same place.
 - **Question cards**: when the agent needs more from you, a questionnaire card takes the composer's place; move between questions with **Previous** and **Next**, or write a free-text answer and **Submit**.
-- **Tool call details**: click a tool call in the conversation to see its status, approval, parameters and result. Parameters, and results that are themselves JSON, show as indented, syntax-highlighted JSON with long lines wrapped; plain text and Markdown results show as usual. A call the approval model or the sandbox blocked offers **Why was this blocked?**, which opens a guide explaining the reason.
+- **Tool call details**: click a tool call in the conversation (in the Standard style, open the summary first) to see its status, approval, parameters and result. Parameters, and results that are themselves JSON, show as indented, syntax-highlighted JSON with long lines wrapped; plain text and Markdown results show as usual. A call the approval model or the sandbox blocked offers **Why was this blocked?**, which opens a guide explaining the reason.
+- **Links**: a link in a reply that points to a file path opens that file in the workbench's preview on the right; if the file is outside the project's folders, Pine says it couldn't open it. A web link first asks **Open external link?** and then opens in your browser.
 
 ## Context and cost
 
@@ -72,7 +82,7 @@ Pine remembers things across sessions. When you ask it to remember something, or
 
 The agent decides on its own when to start new sessions: for independent work that can run in parallel or a long side investigation, it starts sub-sessions without being asked; on a substantial task with the **Web search** tool available, it also starts one background sub-session to research how others approach this kind of task while it keeps working. It does not start them for quick edits or simple questions. You can also ask it to start one:
 
-- **Sub-session**: the usual choice. It belongs to the current session and sits indented under its parent in the left sidebar, joined by a tree line; the chevron at the end of the parent's row expands or collapses it (so does clicking the row of the parent you already have open). A sub-session's tab shows two speech bubbles. Sub-sessions go only one level deep; a sub-session can start only siblings.
+- **Sub-session**: the usual choice. It belongs to the current session and sits indented under its parent in the left sidebar, joined by a tree line; the chevron at the end of the parent's row expands or collapses it (so does clicking the row of the parent you already have open). Its five most recent sub-sessions show first, and **Show more** reveals five more at a time. A sub-session's tab shows two speech bubbles. Sub-sessions go only one level deep; a sub-session can start only siblings.
 - **Sibling session**: an independent session in this or another project that works in the background. It appears in the left sidebar without opening a tab or switching away from your current session.
 
 If you'd like a new session to use a lighter or a different model, just tell the agent: it picks the model and reasoning effort from the models you've set up, the new session's Model menu shows the choice, and you can change it any time. Otherwise new sessions use your default model.

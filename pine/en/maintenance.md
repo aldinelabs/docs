@@ -12,7 +12,7 @@ order: 40
 
 Pine checks for updates every two hours. When a new version is available, Pine shows an **update dialog** with what's new and lets you install it. When an update spans several versions, the dialog lists the notes of each one, newest first.
 
-To check right away, or to see which version you have, open **Pine Settings → About**: it shows "Version X.Y.Z"; click **Check for updates**, and if you already have the latest version it says "Pine is up to date.". The same page links to the documentation, release notes and issue reporting.
+To check right away, or to see which version you have, open **Pine Settings → About**: it shows "Version X.Y.Z"; click **Check for updates**. Clicking the version above the workbench on the right opens the same page and checks for you. If you already have the latest version, it says "Pine is up to date." The same page links to the documentation, release notes and issue reporting.
 
 You can also go back to the download page at any time, download the latest installer, and install over the old version; your data isn't lost.
 
