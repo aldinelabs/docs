@@ -44,6 +44,15 @@ In long sessions, the **Conversation outline** jumps to an earlier turn.
 - **Sending from a file preview**: **Send to tab…** and **Send selection to tab…** in a file preview attach the whole file or the selection to a session; preview comments can also go to a session in one step. See [Workbench and file previews](workbench.md).
 - In a new session with no project, typing `@` chooses the project.
 
+### Audio and video
+
+With GPT-6.3 Astra, the agent can listen to attached audio and watch attached video itself. This needs the model through an OpenAI API key or the ChatGPT sign-in (OpenAI Codex); with the same model on OpenRouter or another service, or with any other model, the agent works from the file's name and any transcript.
+
+- **Audio** (WAV, MP3, M4A, OGG): sent whole, up to 20 minutes. With an OpenAI API key the file is uploaded to OpenAI, up to 100 MiB; with the ChatGPT sign-in the audio is sent with the request, up to 36 MiB.
+- **Video** (MP4, M4V, MOV, WebM; desktop app only): on your computer, Pine takes frames spread evenly over the video (at most one per second and 32 at a time) and sends them to the model with up to 20 minutes of the soundtrack; the video file itself is not sent. A video file can be up to 512 MiB. In a longer video the frames are further apart, so to have it look closely at one part, tell it roughly when that part is and it looks at just that stretch.
+
+GPT-6.3 Astra's context window depends on the service: 272k with an OpenAI API key or the ChatGPT sign-in, and 1,050,000 on OpenRouter.
+
 ## Transcript style
 
 **Transcript style** in **Pine Settings › Appearance**, under **Reading**, sets how the agent's work before an answer is shown:
@@ -63,13 +72,13 @@ Interim answers, errors and sub-session markers show directly in the conversatio
 
 ## Context and cost
 
-**Context usage** at the bottom of the composer shows how much of the context window is in use and, for priced models, what the conversation has cost so far (such as `10%  ¥0.63`), in the currency chosen in **General**. Click it:
+**Context usage** at the bottom of the composer shows how much of the context window is in use and, for priced models, what the conversation has cost so far (such as `10%  ¥0.63`), in the currency chosen in **General**; to hide the cost here, turn off **Show cost** in **General**. Click it:
 
 - The top part shows tokens used, the context window, utilization and cache hit rate; **Compact context now** compacts by hand. The automatic compaction strategy is set in the [Settings reference](settings.md).
 - The bottom part shows this conversation's cost and a **Session cost limit** switch and amount. Reaching the limit stops the run and blocks new messages until you raise or clear it; **Learn why** in the notice opens a guide on cost. You can set it before a session starts.
 - **How context works**, at the top, opens an illustrated guide to context and tokens.
 
-The composer's footer also switches this session's **Model** (`Mod + I`) and **Reasoning effort**. In a narrow window the cost, the reasoning effort and the percentage fold away one by one; they are still shown in the popover and the Model menu.
+The composer's footer also switches this session's **Model** (`Mod + I`) and **Reasoning effort**. Pine remembers the reasoning effort you last picked for each model and restores it when you switch back to that model or a new session starts on your default model; a model you have never set, or whose remembered level it no longer supports, starts at its usual default. To choose the model new sessions start on, see **Default model** in the [Settings reference](settings.md). In a narrow window the cost, the reasoning effort and the percentage fold away one by one; they are still shown in the popover and the Model menu.
 
 ## Memory
 

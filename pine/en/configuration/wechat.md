@@ -71,7 +71,7 @@ Other sessions that WeChat-driven work starts or contacts are held to the same l
 | `.rename title` | `.rn` | Rename the current session |
 | `.delete ref` | `.del` | Delete a session started from WeChat (confirmed) |
 | `.model [ref]` | `.m` | List models, or switch the current session's model |
-| `.effort [level]` | `.e` | Reasoning effort |
+| `.effort [level]` | `.e` | Reasoning effort, remembered for each model |
 | `.mode [mode]` | `.mo` | Approval mode (up to the limit set on the computer) |
 | `.usage` | `.i` | Context and cost |
 | `.compact` | `.c` | Compact the context |
