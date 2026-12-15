@@ -30,7 +30,7 @@ If you don't want to create a project, you can also just start a new session. Th
 ## Start your first session
 
 1. Click **New session** in the left sidebar (or press `Cmd/Ctrl + N`).
-2. At the bottom of the input box, confirm the **project** (shown as "Send to {project name}") and the **model** are what you want. Press `Cmd/Ctrl + I` to open the model menu directly; when the model offers it, the menu also lets you set the **Reasoning effort**.
+2. At the bottom of the input box, confirm the **project** (shown as "Send to {project name}") and the **model** are what you want. Press `Cmd/Ctrl + I` to open the model menu directly; when the model offers it, the menu also lets you set the **Reasoning effort**, which Pine remembers for each model. To start every new session on the same model, choose it under **Settings → Models → Default model**.
 3. Type your task, for example:
    - "Read the files in this folder and tell me what each one is for."
    - "Add up the monthly totals in `sales.xlsx` and put them in a new table."
@@ -42,7 +42,7 @@ If you don't want to create a project, you can also just start a new session. Th
 
 **Reply suggestions**: after the agent answers, a suggested next message may fade into the input box; press `Tab` to use it. You can turn suggestions off under **Settings → Agent → Reply suggestions**.
 
-**Cost**: next to **Context usage** at the bottom of the input box, Pine shows what the conversation has cost so far (in the currency chosen under Settings → General). Click it to see context usage and set a **Session cost limit**.
+**Cost**: next to **Context usage** at the bottom of the input box, Pine shows what the conversation has cost so far (in the currency chosen under Settings → General). Click it to see context usage and set a **Session cost limit**. To hide the cost, turn off **Show cost** under **Settings → General**.
 
 **Attachments**: click **Add attachment** in the input box to add files, folders, or other sessions; you can also drag files in or paste images.
 

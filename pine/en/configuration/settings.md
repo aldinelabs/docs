@@ -14,6 +14,7 @@ Click the gear in the title bar, or press `Mod + ,`, to open **Pine Settings**. 
 
 - **Language**: the interface language. Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish, French, German and Russian are available.
 - **Currency**: the currency for conversation cost and cost limits. Defaults to **Follow system**; converted at the European Central Bank's daily rate, and shown in US dollars when rates are unavailable.
+- **Show cost**: shows the conversation's cost next to context usage at the bottom left of the composer. On by default. Turned off, the cost is hidden there in every window, and you can still see it by clicking **Context usage**.
 - **Guide buttons**: on by default. Pine puts question-mark buttons in the approval mode menu, the model menu, the Context usage popover and beside each manager's title; they open illustrated guides with animated pictures and plain-language steps. **Guides** in the sidebar's **More** menu lists every guide by topic. Turned off, every guide button and one-time tip is hidden in every window.
 - **One-time tips**: shown while Guide buttons is on. The first time you meet an approval card, a context compaction, sub-sessions, an automation run, memory, a Skill, an MCP tool and a few other features, a short tip appears beside it and stays away once you click **Got it**. **Show again** brings every tip back.
 
@@ -40,8 +41,9 @@ Click the gear in the title bar, or press `Mod + ,`, to open **Pine Settings**. 
 
 ## Models
 
-To connect models, see [Connect models](../connect-models/index.md). These options choose which model does Pine's supporting work; in the model pickers, each model starts with the icon of the company that makes it, so you can spot it at a glance:
+To connect models, see [Connect models](../connect-models/index.md). These options choose the model new sessions start on and the models that do Pine's supporting work; in the model pickers, each model starts with the icon of the company that makes it, so you can spot it at a glance:
 
+- **Default model**: click **Choose model** to pick the model every new session starts on. You can still switch a new session to another model in its Model menu; that affects only that session, and the next one starts on the default again. It is **Not specified** by default: a new session then starts on the model you last picked in any session's Model menu, or with `.model` in WeChat. **Clear** goes back to that.
 - **Model catalogs**: **Refresh now** fetches the latest model lists from configured providers.
 - **Pi providers (CC Switch)** (desktop app only): with **Use providers from Pi** on (off by default), Pine adds the providers in Pi's `models.json` (as set up in Pi or CC Switch) and follows changes to the file within a moment. By default it reads the file under `PI_CODING_AGENT_DIR` or `~/.pi/agent`; **Show in folder** reveals it, **Choose folder…** picks another location, and **Use default folder** switches back. The section shows how many providers were added, and which were skipped and why.
   - Pine only reads this file: these providers cannot be edited, signed in to or removed in Pine; change them in Pi or CC Switch. They carry a "Pi" badge in the model picker, and their IDs start with `pi-`.
@@ -94,7 +96,9 @@ These details help Pine understand you. Changes save automatically and apply fro
 
 - **Name and pronouns**: type the name Pine should call you, and pick pronouns from the dropdown at the field's right end: **Not specified** (the default), **he/him**, **she/her**, **they/them** or **Custom**, which shows a text field below. Pine uses the pronouns when it refers to you in the third person, for example in documents or messages it writes for you.
 - **Communication style**: **Calm & professional**, **Neutral** or **Warm & friendly**.
-- **Technical background**: **General user** avoids jargon, explains in goal-oriented language and looks up the common practice of a field before starting anything non-trivial; **Professional user** gets technical details directly. The plain-language explanations on approval cards follow it too.
+- **Technical background**: sets how Pine talks to you and what it asks you about. The plain-language explanations on approval cards follow it too.
+  - **General user**: Pine says in everyday words what it is doing, what came out and what that means for you, both in its replies and in the description of each command, without program names, abbreviations or internal steps; ask if you want the technical details. It makes the implementation choices itself and asks you only about things like your goals, your data, risks, budget, deadlines, sharing outside or deletion. Before a complex task, it first looks up how people in that field usually do it, and tells you in a sentence or two what it found and how that shapes its plan; simple or routine requests skip this step.
+  - **Professional user**: Pine gives technical details directly without over-explaining, and for key technical decisions such as architecture, tools or debugging strategy, it presents the options with its recommendation and lets you decide.
 - **Work style**: **Full takeover** (the default) has Pine drive the task itself and quote or summarize the parts of a file it discusses, so you don't need the file open beside the chat; **Collaborate** assumes you have the file open, so Pine points to sections, paragraphs or line numbers, keeps you in the loop and asks before key decisions. Automations always run as Full takeover.
 - **Other personal details**: your work, interests, preferences or current goals.
 - **Custom instructions**: additional ways you want Pine to work. Safety and approval rules still apply.
