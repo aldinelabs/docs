@@ -1,6 +1,6 @@
 ---
 title: "设置详解"
-description: "Pine 设置中通用、外观、模型、智能体、自定义、多用户、项目管理和关于各分区的每一个选项。"
+description: "Pine 设置中通用、外观、模型、Octavo、智能体、自定义、多用户、项目管理和关于各分区的每一个选项。"
 order: 1
 ---
 
@@ -55,6 +55,14 @@ order: 1
 - **图像生成模型（Image generation model）**：智能体生成图片时使用。可以选 OpenRouter 上的图像模型，也可以在 **ChatGPT** 分组里选 **GPT Image**，用 ChatGPT 订阅生成图片（需要登录 OpenAI Codex，消耗订阅的 Codex 用量，不会被自动选用）。见[媒体生成](../connect-models/media-generation.md)。
 - **视频生成模型（Video generation model）**：智能体生成视频时使用，需要先配置 OpenRouter，见[媒体生成](../connect-models/media-generation.md)。
 - **Decisions 初筛模型（Decisions screening model）**：自动审批路径选择 **基于决策模型（Decision model）** 时用来初筛的模型。
+
+## Octavo
+
+Aldine 官方推理服务，目前在封闭测试阶段，需要 Octavo 密钥才能使用。步骤和常见问题见[连接 Octavo](../connect-models/octavo.md)。
+
+- **密钥（Key）**：**添加密钥（Add key）** 连接 Octavo；连接后可以 **更换密钥（Replace key）** 或 **解绑 Octavo（Disconnect Octavo）**。
+- **使用情况（Usage）**：密钥已用的金额、上限、剩余额度、下次重置的时间和频率限制，**刷新（Refresh）** 重新获取。
+- **可用模型（Available models）**：这个密钥能用的模型，会自动更新。
 
 ## 智能体（Agent）
 

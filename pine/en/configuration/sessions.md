@@ -76,6 +76,7 @@ Interim answers, errors and sub-session markers show directly in the conversatio
 
 - The top part shows tokens used, the context window, utilization and cache hit rate; **Compact context now** compacts by hand. The automatic compaction strategy is set in the [Settings reference](settings.md).
 - The bottom part shows this conversation's cost and a **Session cost limit** switch and amount. Reaching the limit stops the run and blocks new messages until you raise or clear it; **Learn why** in the notice opens a guide on cost. You can set it before a session starts.
+- While the conversation uses an Octavo model, an **Octavo usage** section follows: what your Octavo key has used, its limit and the date it resets. It counts everything the key was used for, not just this conversation; see [Connect Octavo](../connect-models/octavo.md).
 - **How context works**, at the top, opens an illustrated guide to context and tokens.
 
 The composer's footer also switches this session's **Model** (`Mod + I`) and **Reasoning effort**. Pine remembers the reasoning effort you last picked for each model and restores it when you switch back to that model or a new session starts on your default model; a model you have never set, or whose remembered level it no longer supports, starts at its usual default. To choose the model new sessions start on, see **Default model** in the [Settings reference](settings.md). In a narrow window the cost, the reasoning effort and the percentage fold away one by one; they are still shown in the popover and the Model menu.
