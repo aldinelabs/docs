@@ -1,7 +1,7 @@
 ---
 title: "Web search and fetching (TinyFish)"
 description: "Get a TinyFish key so Pine can search and fetch web pages."
-order: 2
+order: 3
 ---
 
 # Web search and fetching (TinyFish)

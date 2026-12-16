@@ -1,7 +1,7 @@
 ---
 title: "图片/视频生成与自动审批（OpenRouter）"
 description: "配置 OpenRouter，启用图片生成、视频生成和自动审批的筛选模型。"
-order: 3
+order: 4
 ---
 
 # 图片/视频生成与自动审批（OpenRouter）

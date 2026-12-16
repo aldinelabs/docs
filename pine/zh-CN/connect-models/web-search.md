@@ -1,7 +1,7 @@
 ---
 title: "网页搜索与抓取（TinyFish）"
 description: "获取 TinyFish 密钥，让 Pine 能搜索和抓取网页。"
-order: 2
+order: 3
 ---
 
 # 网页搜索与抓取（TinyFish）

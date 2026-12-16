@@ -1,7 +1,7 @@
 ---
 title: "Image and video generation, and automatic approval (OpenRouter)"
 description: "Set up OpenRouter to enable image generation, video generation, and the automatic-approval screening model."
-order: 3
+order: 4
 ---
 
 # Image and video generation, and automatic approval (OpenRouter)

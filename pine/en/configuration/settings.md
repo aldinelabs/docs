@@ -1,6 +1,6 @@
 ---
 title: "Settings reference"
-description: "Every option in the General, Appearance, Models, Agent, User profile, Multiple users, Projects and About sections of Pine Settings."
+description: "Every option in the General, Appearance, Models, Octavo, Agent, User profile, Multiple users, Projects and About sections of Pine Settings."
 order: 1
 ---
 
@@ -55,6 +55,14 @@ To connect models, see [Connect models](../connect-models/index.md). These optio
 - **Image generation model**: used when the agent generates images. Pick an OpenRouter image model, or **GPT Image** under the **ChatGPT** group to make pictures on your ChatGPT plan (it needs the OpenAI Codex sign-in, uses the plan's Codex usage, and is never picked automatically). See [Media generation](../connect-models/media-generation.md).
 - **Video generation model**: used when the agent generates video; it needs OpenRouter. See [Media generation](../connect-models/media-generation.md).
 - **Decisions screening model**: the model that screens calls when the automatic approval path is **Decision model**.
+
+## Octavo
+
+Aldine's official inference service, currently in closed beta; you need an Octavo key to use it. For the steps and common problems, see [Connect Octavo](../connect-models/octavo.md).
+
+- **Key**: **Add key** connects Octavo; once connected, you can **Replace key** or **Disconnect Octavo**.
+- **Usage**: the amount the key has used, its limit, what remains, the next reset and any rate limits; **Refresh** fetches them again.
+- **Available models**: the models this key can use, kept up to date automatically.
 
 ## Agent
 

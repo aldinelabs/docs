@@ -32,6 +32,7 @@ Click the gear in the title bar or press `Mod + ,` to open **Pine Settings**. Th
 | **General** | Language, currency, show cost, guide buttons, one-time tips, completion signal, notifications, quick composer, running in the background, diagnostic logging | [Settings reference](settings.md) |
 | **Appearance** | Color mode, default color theme, Working glow, sidebar material, Monet font, transcript style, inverted documents | [Settings reference](settings.md) |
 | **Models** | Default model, model catalog refresh, Pi providers, title generation, approval, prompt optimization, live translation, image and video generation, Decisions screening model | [Settings reference](settings.md) |
+| **Octavo** | Octavo key, usage and limit, available models | [Connect Octavo](../connect-models/octavo.md) |
 | **Agent** | Behavior: Interactive answers, Interim answers, Reply suggestions, memory, approximate location, automatic approval path, context compaction; Tools: a switch for each tool family and the TinyFish key | [Settings reference](settings.md) |
 | **User profile** | Name and pronouns, communication style, technical background, work style, personal details, custom instructions | [Settings reference](settings.md) |
 | **Multiple users** | Adding, switching and deleting users, and whether Pine asks who's using it at launch (desktop app only) | [Settings reference](settings.md) |
