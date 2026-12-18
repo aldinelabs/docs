@@ -1,6 +1,6 @@
 ---
 title: "Working with sessions"
-description: "Steering and stopping, prompt optimization and reply suggestions, quotes and follow-ups, attachments, interactive answers, context and cost, memory, sub-sessions, and letting the agent organize sessions and projects."
+description: "Steering and stopping, dictation, prompt optimization and reply suggestions, quotes and follow-ups, attachments, interactive answers, context and cost, memory, sub-sessions, and letting the agent organize sessions and projects."
 order: 3
 ---
 
@@ -11,16 +11,21 @@ order: 3
 
 ## Working alongside a running agent
 
-- **Steer response**: while the agent works, type a new message and choose Steer response; the agent reads it at its next step without stopping the task. Staged messages sit above the composer, each with **Withdraw** and **Send now** below it.
+- **Steer response**: while the agent works, type a new message and press Enter (or click Steer response); the agent reads it at its next step without stopping the task. Staged messages sit above the composer, each with **Withdraw** and **Send now** below it.
 - **Stop response**: stops the turn at any time. Changes made so far are kept, and tool calls that had not finished are marked **Stopped**; just say what's next.
 - **Edit message**: editing one of your messages resends it from that point.
 - **Todos**: when the agent keeps a task list, a progress card sits above the composer and opens **All todos** with a dependency graph. Once every task is completed, the card disappears when the turn ends.
+- **Retry**: when a response ends on a model or provider error, a **Retry** button below the error repeats the failed request and continues from there: it adds no message, and tool calls that already finished do not run again. It uses the model and approval mode now chosen in the composer, so you can switch models first.
 - **Background processes**: long-running processes the agent starts appear in a card and in the workbench, with their command and output, and can be stopped while running.
 - **Waiting note**: when about 5 seconds pass after sending without any reply, reasoning or tool call, a note says Pine is still waiting for the model provider; if it stays for tens of seconds, check your network and the provider's status.
 
 ## The composer
 
 - **Sending**: Enter sends and scrolls the conversation to your message; `Alt + Enter` sends without moving the conversation, so you can keep reading earlier messages. `Shift + Enter` adds a line.
+- **Dictate** (macOS 26 or later): click the microphone button in the composer or press `⌘ + D`, and what you say is transcribed on this Mac and appears at the cursor as you speak; grey words may still change. Click the button again, or press `⌘ + D` or `Esc`, to stop and keep the text; press Enter to send once the last words are written. It also stops after a minute without speech. Neither the audio nor a transcript is saved.
+  - The microphone takes the place of the send button, so press Enter to send.
+  - It uses Pine's interface language and is not available in Russian. The first time, macOS asks for microphone access and may download a speech model.
+  - On Windows, Linux, earlier macOS versions, in a browser and on a phone there is no dictation, and the send button stays.
 - **Optimize prompt**: after typing a request, click **Optimize prompt** or press `Mod + Enter`, and Pine rewrites it into a clearer, more specific prompt; details only you know are left as `[[…]]` blanks, and the first one is selected. The rewrite takes into account the project, the start and the latest turns of the conversation, attachments and quoted passages. Press `Esc` to cancel while it works; afterwards, **Undo optimization** or `Mod + Z` brings back your text. It also works while the agent is running, turning your steering message into a short, direct correction. The model it uses is chosen under **Pine Settings › Models › Prompt optimization model**.
 - **Reply suggestions**: when the agent finishes answering, one suggested next message fades into the composer, or nothing when a suggestion would not help. Press `Tab` (or `→`) to use it. Typing anything sets it aside, and emptying the composer brings it back; an unused suggestion stays with the conversation and is still there when you reopen it. Turn suggestions off in **Pine Settings › Agent › Behavior**.
 - **Scroll to bottom**: scrolled well up in a conversation, this button appears at the bottom right; click it to jump to the latest content and keep following the reply.
@@ -34,7 +39,7 @@ Selecting text in the conversation shows two buttons:
 
 A **Side chat** is a read-only conversation about the current session: it can read files and search the web but cannot change anything, so you can ask questions without disturbing the main task. A side chat about the whole conversation, opened from the workbench's panel switcher or **Add card**, is marked **Not saved** and is discarded when closed.
 
-In long sessions, the **Conversation outline** jumps to an earlier turn.
+The **Conversation outline** is the column of short bars at the right edge of a conversation, shown once you have sent at least three messages. Hover it to list every turn with your message, the icons of the tools used and the start of the reply; click one to jump there.
 
 ## Attachments
 
@@ -42,7 +47,7 @@ In long sessions, the **Conversation outline** jumps to an earlier turn.
 
 - **Attaching a conversation**: drag a session from the left sidebar into the composer, or choose Conversation in the attachment menu. The agent reads that conversation without asking for approval. Once sent, clicking the chip opens it.
 - **Sending from a file preview**: **Send to tab…** and **Send selection to tab…** in a file preview attach the whole file or the selection to a session; preview comments can also go to a session in one step. See [Workbench and file previews](workbench.md).
-- In a new session with no project, typing `@` chooses the project.
+- In a new session with no project, typing `@` chooses the project; in any new session, `Mod + .` opens the project menu.
 
 ### Audio and video
 
@@ -57,7 +62,7 @@ GPT-6.3 Astra's context window depends on the service: 272k with an OpenAI API k
 
 **Transcript style** in **Pine Settings › Appearance**, under **Reading**, sets how the agent's work before an answer is shown:
 
-- **Standard** (the default): each turn's thinking, tool calls and in-between text fold into one summary. While the agent works it has two lines: the latest step, and the latest text the agent wrote; a failed step shows a red **Failed** badge. When the turn is done it becomes one line with the icons of the tools used and a summary, such as how many files were read and commands run. Click the first line to open every step, then click a tool call for its details or a thinking line for the full reasoning.
+- **Standard** (the default): each turn's thinking, tool calls and in-between text fold into one summary. While the agent works it has two lines: the latest step, and the latest text the agent wrote; a failed step shows a red **Failed** badge. When the turn is done it becomes one line with the icons of the tools used and a summary, such as how many files were read and commands run (or only the number of steps when that does not fit on one line). Click the first line to open every step, then click a tool call for its details or a thinking line for the full reasoning. You can open it while the agent works, too: the list follows each new step, its last row shows what is happening now, and thinking in progress streams into a small scrolling panel. Scroll up to stop following, and back to the bottom to resume.
 - **Verbose**: thinking, tool calls and in-between text show one by one, in order, as they happen.
 
 Interim answers, errors and sub-session markers show directly in the conversation in both styles. The Orchestrator's conversation is not affected.
@@ -65,7 +70,7 @@ Interim answers, errors and sub-session markers show directly in the conversatio
 ## What answers can contain
 
 - **Interactive answers**: replies can include checklists, tables, charts, calculators, forms, date pickers, countdown timers, timelines, formulas, code with a copy button, accordions, carousels, numbered steps, flashcards and more, and the agent also uses images to show screenshots and generated results. Turn this off in **Pine Settings › Agent › Behavior**.
-- **Interim answers**: the agent can post a preliminary answer before slow work such as a web search, or answer each part of a multi-part request as soon as it is solved, and keep working. They can be selected, quoted, searched and exported like any reply. Turn them off in the same place.
+- **Interim answers**: when you give the agent a task, it aims to start with a short note on its rough plan and the limits and principles it will follow, so you can correct it early; for a question that needs research first, it may open with a preliminary answer instead. Along the way it reports key steps, such as an initial conclusion, the cause of a problem, a finished part or a finding that changes direction, and keeps working. Interim answers can be selected, quoted, searched and exported like any reply. Turn them off in the same place.
 - **Question cards**: when the agent needs more from you, a questionnaire card takes the composer's place; move between questions with **Previous** and **Next**, or write a free-text answer and **Submit**.
 - **Tool call details**: click a tool call in the conversation (in the Standard style, open the summary first) to see its status, approval, parameters and result. Parameters, and results that are themselves JSON, show as indented, syntax-highlighted JSON with long lines wrapped; plain text and Markdown results show as usual. A call the approval model or the sandbox blocked offers **Why was this blocked?**, which opens a guide explaining the reason.
 - **Links**: a link in a reply that points to a file path opens that file in the workbench's preview on the right; if the file is outside the project's folders, Pine says it couldn't open it. A web link first asks **Open external link?** and then opens in your browser.
@@ -74,9 +79,11 @@ Interim answers, errors and sub-session markers show directly in the conversatio
 
 **Context usage** at the bottom of the composer shows how much of the context window is in use and, for priced models, what the conversation has cost so far (such as `10%  ¥0.63`), in the currency chosen in **General**; to hide the cost here, turn off **Show cost** in **General**. Click it:
 
-- The top part shows tokens used, the context window, utilization and cache hit rate; **Compact context now** compacts by hand. The automatic compaction strategy is set in the [Settings reference](settings.md).
+- The top part shows tokens used, the context window, utilization, cache hit rate and **Response speed**; **Compact context now** compacts by hand. The automatic compaction strategy is set in the [Settings reference](settings.md).
+- **Response speed** is an estimate for the last response (such as `≈ 82 tok/s`). It leaves out the wait before the response starts and any reasoning the provider hides or only summarizes. The row is not shown when the response was too short, stopped or failed, when the provider reports no usable token count, or after restarting Pine until the next response.
 - The bottom part shows this conversation's cost and a **Session cost limit** switch and amount. Reaching the limit stops the run and blocks new messages until you raise or clear it; **Learn why** in the notice opens a guide on cost. You can set it before a session starts.
-- While the conversation uses an Octavo model, an **Octavo usage** section follows: what your Octavo key has used, its limit and the date it resets. It counts everything the key was used for, not just this conversation; see [Connect Octavo](../connect-models/octavo.md).
+- With a DeepSeek model, a red **Peak** badge appears beside the cost while DeepSeek charges double; see [Connect a model: DeepSeek](../connect-models/deepseek.md).
+- While the conversation uses an Octavo model, an **Octavo usage** section follows: what your Octavo key has used, its limit and when it resets. When several limits apply to the conversation, it shows the most used one first. It counts everything the key was used for, not just this conversation; see [Connect Octavo](../connect-models/octavo.md).
 - **How context works**, at the top, opens an illustrated guide to context and tokens.
 
 The composer's footer also switches this session's **Model** (`Mod + I`) and **Reasoning effort**. Pine remembers the reasoning effort you last picked for each model and restores it when you switch back to that model or a new session starts on your default model; a model you have never set, or whose remembered level it no longer supports, starts at its usual default. To choose the model new sessions start on, see **Default model** in the [Settings reference](settings.md). In a narrow window the cost, the reasoning effort and the percentage fold away one by one; they are still shown in the popover and the Model menu.
@@ -99,7 +106,7 @@ If you'd like a new session to use a lighter or a different model, just tell the
 
 When a sub-session finishes a turn, fails or waits for an approval, the parent shows a marker (for example "Sub-session {name} finished") that opens it; the parent's agent reads the sub-session's reply and continues, even when the parent has no tab open. A sub-session's approvals are answered in its own tab. When you press Stop in a sub-session, the parent shows "You stopped sub-session {name}" and does not carry on by itself; it asks you whether to resume, redirect, take the work over or drop it. A message one session sends another shows in the receiving session under "Started by {name}" or "From {name}", which opens the sender.
 
-The agent can read and message its sub-sessions and siblings, and search your sessions in every project. Reading a session unrelated to the current work is reviewed first: a card in Let Me Review, the approval model in Auto Approve and Autonomous Work, and no review in YOLO. It can message those sessions too, with every message reviewed the same way; when a message of yours clearly belongs to another session, it forwards it there and tells you where it went.
+The agent can read and message its sub-sessions and siblings. Ask how a sub-session is doing, and it can see what that session is doing at that moment and read the message it is still writing. It can also search your sessions in every project. Reading a session unrelated to the current work is reviewed first: a card in Let Me Review, the approval model in Auto Approve and Autonomous Work, and no review in YOLO. It can message those sessions too, with every message reviewed the same way; when a message of yours clearly belongs to another session, it forwards it there and tells you where it went.
 
 The agent can also end another session's current turn, just like its **Stop response** button; that session stays in the sidebar and can be messaged again later. Stopping its own sub-sessions needs no approval; stopping any other session is reviewed the same way first.
 
@@ -116,6 +123,7 @@ When you ask, the agent can:
 
 - **Search sessions**: `Mod + K` searches titles and content across every project.
 - **Session folders**: create a folder from the button on a project's group header; right-click a folder to **Rename folder** or **Delete folder** (its conversations move back to the project).
-- **Right-click a session**: **Rename conversation**, **Export conversation** (Markdown), **Move to folder**, **Delete conversation** (permanent).
+- **Pinning a session**: right-click a session and choose **Pin conversation** to move it to the **Pinned** group above all projects, with the latest pin first; its sub-sessions come along. **Unpin conversation** puts it back where it was. A sub-session cannot be pinned on its own, and a pinned session cannot be moved to a folder.
+- **Right-click a session**: **Pin conversation**, **Rename conversation**, **Export conversation** (Markdown), **Move to folder**, **Delete conversation** (permanent).
 - **Session status**: to the left of each title in the sidebar, a breathing amber dot means the session is waiting for you ("Waiting for your approval", "Waiting for your answer"), a small spinner means it's running, and an accent-colored dot means a run finished while you weren't looking ("Unread"; it clears when you open the session and survives a restart). A running session's title also shimmers; automation runs show a workflow icon; sessions started or used from WeChat show a chat-bubble icon; sessions the [Orchestrator](orchestrator.md) dispatched show its network icon ("From Orchestrator").
 - **Tabs**: tabs are as wide as their titles, a title that doesn't fit fades out at its end, and the close button appears over the end of the title on hover. When space runs short, the other tabs shrink to their narrowest before the bar scrolls sideways. `Mod + [` and `Mod + ]` switch to the previous and next tab.

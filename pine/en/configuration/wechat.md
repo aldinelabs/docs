@@ -19,7 +19,7 @@ order: 8
 
 Once connected, the settings show **WeChat account XXXX-XXXX** with a status: **Online**, **Connecting**, **Retrying**, **Scan again needed** or **Paused**. When a new scan is needed, click **Scan again**.
 
-One WeChat account connects to one computer. A proxy or an overseas network exit may be blocked. When several people use Pine on this computer, each user connects their own WeChat, and only the current user's WeChat remote runs.
+One WeChat account connects to one computer. A proxy or an overseas network exit may be blocked; **Use a proxy** in **General** applies to WeChat too. When several people use Pine on this computer, each user connects their own WeChat, and only the current user's WeChat remote runs.
 
 ## Permission settings
 

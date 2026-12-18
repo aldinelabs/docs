@@ -25,7 +25,7 @@ order: 2
 
 **Step 3: Choose a model**
 
-- Go back to a session, click the model control at the bottom of the input box, then **Browse all models…**. **Octavo by Aldine** comes first in the provider list, with the Aldine icon.
+- Go back to a session, click the model control at the bottom of the input box, then **Browse all models…**. Octavo's models come after your favorites and the recommended models and before other providers' models. They show their usual names, with variants in brackets, such as "(Fast)".
 - Pick a model and send any message. If you get an answer, the connection works.
 
 To start every new session on an Octavo model, set it as your [default model](../configuration/settings.md).
@@ -42,9 +42,16 @@ To start every new session on an Octavo model, set it as your [default model](..
 - **Next reset**: when the limit next resets, and how often it does.
 - **Rate limits**: the requests and tokens allowed per minute, when the key has such limits.
 
+A key can also have the limits below. Each shows what is left, a bar, the amount used and the limit, and when it resets:
+
+- **Limit windows**: limits per stretch of time, such as 5 hours and 7 days, each counted separately. Using up any one of them stops the key until that window resets. When a key has limit windows, its total limit is listed as **Whole key** instead of the Used, Remaining and Next reset rows above.
+- **Limits by model**: limits for single models. A name with `*`, such as `gpt-*`, is one limit shared by every model it matches. Models not listed have no limit of their own.
+
+The thin line on each bar marks how much even use would have come to by now: a bar that ends before the line is behind that pace, and one that goes past it is ahead. The bar turns red when the limit is used up. A limit without a known reset date has no line.
+
 **Refresh** fetches the figures again; the time of the last update is shown beside it.
 
-**In a conversation**: while a conversation uses an Octavo model, click **Context usage** at the bottom of the input box. **Octavo usage** in the popover shows the amount used, the limit and the reset date.
+**In a conversation**: while a conversation uses an Octavo model, click **Context usage** at the bottom of the input box. **Octavo usage** in the popover shows the amount used, the limit and when it resets. When several limits apply to the conversation, it shows the most used one and says whether it is the **Whole key**, a **Limit window** or the **Current model**; if there are other limits, hover or click the section to open the full list.
 
 Both places count everything the key was used for, not just the current conversation. Amounts are in the currency chosen in **General**.
 
@@ -59,7 +66,7 @@ Both places count everything the key was used for, not just the current conversa
 
 ## If something goes wrong
 
-- **"This key has used up its limit."**: wait until the **Next reset** time, or switch to another provider's model for now.
+- **"This key has used up its limit."**: wait until the limit that ran out resets, or switch to another provider's model for now.
 - **"Octavo no longer accepts this key."**: click **Replace key** and enter a valid key.
 - **"This key cannot read its own usage."**: the key can still use its models; only its usage is hidden. Ask whoever issued it to allow that.
 - **"Usage is unavailable right now."**: this does not mean the limit is used up, and any figures fetched earlier stay on the page. Check your network and click **Refresh** to try again.

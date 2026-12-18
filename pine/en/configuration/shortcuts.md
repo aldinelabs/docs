@@ -46,10 +46,12 @@ order: 9
 | `Mod + Enter` | Optimize prompt; `Esc` cancels it while it runs |
 | `Mod + R` | Open the approval mode menu |
 | `Mod + I` | Open the model menu |
+| `Mod + .` | Open the project menu in a new session |
+| `⌘ + D` | Start or stop dictation (macOS 26 or later); `Esc` also stops it |
 | `Tab` / `→` | Use the reply suggestion shown in the composer |
 | `Esc` | Return to the buttons from Reject with guidance |
 
-`Mod + R` and `Mod + I` do nothing while another text field has focus.
+`Mod + R`, `Mod + I`, `Mod + .` and `⌘ + D` do nothing while another text field has focus.
 
 ## Quick composer
 
