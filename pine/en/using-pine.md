@@ -30,15 +30,15 @@ If you don't want to create a project, you can also just start a new session. Th
 ## Start your first session
 
 1. Click **New session** in the left sidebar (or press `Cmd/Ctrl + N`).
-2. At the bottom of the input box, confirm the **project** (shown as "Send to {project name}") and the **model** are what you want. Press `Cmd/Ctrl + I` to open the model menu directly; when the model offers it, the menu also lets you set the **Reasoning effort**, which Pine remembers for each model. To start every new session on the same model, choose it under **Settings → Models → Default model**.
+2. At the bottom of the input box, confirm the **project** (shown as "Send to {project name}") and the **model** are what you want. Press `Cmd/Ctrl + .` to open the project menu, or `Cmd/Ctrl + I` to open the model menu; when the model offers it, the menu also lets you set the **Reasoning effort**, which Pine remembers for each model. To start every new session on the same model, choose it under **Settings → Models → Default model**.
 3. Type your task, for example:
    - "Read the files in this folder and tell me what each one is for."
    - "Add up the monthly totals in `sales.xlsx` and put them in a new table."
-4. Click send, or press Enter. To tidy up a quickly written request first, click **Optimize prompt** or press `Cmd/Ctrl + Enter`: Pine rewrites it into a clearer, more specific prompt and leaves details only you know as `[[…]]` blanks. If you don't like the result, click **Undo optimization** to get your text back.
+4. Press Enter, or click send. On macOS 26 or later there is a microphone where the send button would be: click it or press `⌘ + D` to [dictate](configuration/sessions.md), and press Enter to send. To tidy up a quickly written request first, click **Optimize prompt** or press `Cmd/Ctrl + Enter`: Pine rewrites it into a clearer, more specific prompt and leaves details only you know as `[[…]]` blanks. If you don't like the result, click **Undo optimization** to get your text back.
 5. While the agent works, a two-line summary shows its current step and the latest text it wrote; when it is done, the summary folds into one line. Click that line to see its thinking, which files it read, and which tools it called, then click any tool call for its details (status, parameters, result). To see every step as it happens, set **Settings → Appearance → Transcript style** to **Verbose**.
 6. Click a file name to preview the file right in the workspace (text, code, PDF, Office documents, spreadsheets, images, and more). The agent operates on exactly the files you see.
 
-**You can stop at any time**: while the agent works, the send button turns into **Stop response**; you can also type a new message and choose **Steer response** to redirect it without interrupting the task.
+**You can stop at any time**: while the agent works, the input box shows a **Stop response** button; you can also type a new message and press Enter (**Steer response**) to redirect it without interrupting the task.
 
 **Reply suggestions**: after the agent answers, a suggested next message may fade into the input box; press `Tab` to use it. You can turn suggestions off under **Settings → Agent → Reply suggestions**.
 
@@ -92,6 +92,7 @@ None of these are required; come back to them when you need them. For a full exp
 | Global shortcut to bring up the quick composer | Gear → **General → Quick composer** |
 | Keep running in the background after closing the window (so automations keep working) | Gear → **General → Keep running in the background** |
 | Share one computer with family or colleagues, each with their own conversations, projects and model connections | Gear → **Multiple users** |
+| Send Pine's requests through a proxy | Gear → **General → Use a proxy** |
 | See the version, check for updates | Gear → **About** |
 | Automations (scheduled or folder-change-triggered unattended tasks) | Top of the left sidebar: **More → Automations** |
 | Skills (reusable ways of working) | Top of the left sidebar: **More → Skills** |
@@ -122,6 +123,7 @@ While connected, tap **Switch computer** to return to the computer list, choose 
 | `Mod + L` | Focus the input box |
 | `Mod + R` | Open the approval mode menu |
 | `Mod + I` | Open the model menu |
+| `Mod + .` | Open the project menu in a new session |
 | `Mod + Enter` | Optimize prompt |
 
 See [Keyboard shortcuts](configuration/shortcuts.md) for the full list.

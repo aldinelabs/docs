@@ -27,6 +27,11 @@ Click the gear in the title bar, or press `Mod + ,`, to open **Pine Settings**. 
 
 - **Quick composer**: a global shortcut that opens a floating composer from any app to start a new conversation. Besides your projects, its project picker offers **Orchestrator**, which hands the message, with its attachments and context, to the [Orchestrator](orchestrator.md). With the screen recording and accessibility permissions, it can also take the frontmost app's window and selected text as context, which the × at its right end removes; files, pasted images and long text can be added before the main window opens. Enter opens the conversation in a window; `⌃ + Enter` (`Alt + Enter` on Windows and Linux) sends it in the background without bringing a Pine window forward, and a system notification tells you when the answer is ready; clicking it opens the conversation.
 - **Keep running in the background** (macOS and Windows desktop app): closing the last window keeps Pine in the menu bar (macOS) or notification area (Windows), so automations, remote control and the quick composer stay available. To quit completely, choose **Quit Pine** from the tray icon. The tray menu is described in [Remote control](remote.md).
+- **Use a proxy**: sends Pine's own requests through an HTTP or HTTPS proxy. Off by default. Turn it on, enter the **Proxy address** (such as `127.0.0.1:7890`) and click **Save**; after that, the switch turns it on and off at once. SOCKS proxies and proxies that need a user name and password are not supported.
+  - **Connect directly to**: hosts that skip the proxy, separated by commas; their subdomains are included. This computer (localhost) is always reached directly.
+  - It covers model requests and provider sign-in, web search, remote MCP servers, setting up Remote control connections, WeChat, web images in replies, and checking for and downloading updates.
+  - It does not cover commands the agent runs, local MCP servers or Amazon Bedrock models.
+  - While it is off, Pine's model requests connect directly and do not follow the system proxy.
 - **Diagnostic logging**: records errors and sleep recovery events on this computer to help troubleshoot. Keeps the two most recent logs, about 2 MB in total; conversation text is excluded and logs are never uploaded automatically. Turning it off stops recording and keeps existing logs.
 
 ## Appearance
@@ -61,7 +66,7 @@ To connect models, see [Connect models](../connect-models/index.md). These optio
 Aldine's official inference service, currently in closed beta; you need an Octavo key to use it. For the steps and common problems, see [Connect Octavo](../connect-models/octavo.md).
 
 - **Key**: **Add key** connects Octavo; once connected, you can **Replace key** or **Disconnect Octavo**.
-- **Usage**: the amount the key has used, its limit, what remains, the next reset and any rate limits; **Refresh** fetches them again.
+- **Usage**: the amount the key has used, its limit, what remains, the next reset and any rate limits, plus limits per time window and per model; **Refresh** fetches them again.
 - **Available models**: the models this key can use, kept up to date automatically.
 
 ## Agent
@@ -69,7 +74,7 @@ Aldine's official inference service, currently in closed beta; you need an Octav
 ### Behavior
 
 - **Interactive answers**: lets Pine include interactive checklists, calculators, tables and charts in replies. On by default.
-- **Interim answers**: lets Pine share a preliminary answer from what it already knows, or each part of a multi-part request as soon as it is solved, before it finishes searching or working. On by default; applies from the next message. Sub-sessions and automation runs do not post interim answers.
+- **Interim answers**: lets Pine start a task with a short note on its plan and the principles it will follow, or with a preliminary answer, and report key steps while it works. On by default; applies from the next message. Sub-sessions and automation runs do not post interim answers.
 - **Reply suggestions**: after the agent answers, one suggested next message appears in the composer; press `Tab` to use it. Nothing appears when a suggestion would not help. On by default.
 - **Remember across sessions**: on by default; applies from the next message. Pine saves notes about your preferences, decisions and what it has learned, and brings them into later sessions; notes stay on this device. View, edit and delete them in the **More › Memory** window in the sidebar. Turned off, Pine neither reads nor saves notes, and the existing ones can still be managed there.
 - **Share approximate location with AI**: Pine gets this computer's public IP address from Cloudflare and estimates your city on this device with its built-in GeoIP database; only the city, region and country reach the AI. A VPN or proxy can make the location inaccurate.

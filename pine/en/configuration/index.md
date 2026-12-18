@@ -15,7 +15,7 @@ order: 35
 
 - [Settings reference](settings.md): every option in the General, Appearance, Models, Agent, User profile, Multiple users, Projects and About sections of **Pine Settings**
 - [Approvals and automatic review](approvals.md): the four approval modes, the automatic approval path, what an approval card shows, and which actions always ask you
-- [Working with sessions](sessions.md): steering, quotes and follow-ups, attachments, interim answers, interactive answers, context and cost, sub-sessions, and letting the agent organize sessions and projects
+- [Working with sessions](sessions.md): steering, dictation, quotes and follow-ups, attachments, interim answers, interactive answers, context and cost, sub-sessions, and letting the agent organize sessions and projects
 - [Workbench and file previews](workbench.md): the workbench panels, file details, preview comments, the audio and video player, and enlarging images
 - [Automations, Skills and MCP](automations.md): unattended automations, reusable Skills, and MCP servers that connect outside tools
 - [Orchestrator](orchestrator.md): one lasting conversation that hands work to sessions in the right projects and reports back, and what it can and cannot do
@@ -29,7 +29,7 @@ Click the gear in the title bar or press `Mod + ,` to open **Pine Settings**. Th
 
 | Section | Main contents | See |
 | --- | --- | --- |
-| **General** | Language, currency, show cost, guide buttons, one-time tips, completion signal, notifications, quick composer, running in the background, diagnostic logging | [Settings reference](settings.md) |
+| **General** | Language, currency, show cost, guide buttons, one-time tips, completion signal, notifications, quick composer, running in the background, proxy, diagnostic logging | [Settings reference](settings.md) |
 | **Appearance** | Color mode, default color theme, Working glow, sidebar material, Monet font, transcript style, inverted documents | [Settings reference](settings.md) |
 | **Models** | Default model, model catalog refresh, Pi providers, title generation, approval, prompt optimization, live translation, image and video generation, Decisions screening model | [Settings reference](settings.md) |
 | **Octavo** | Octavo key, usage and limit, available models | [Connect Octavo](../connect-models/octavo.md) |

@@ -30,7 +30,7 @@ Not sure which chip your Mac has? Click the Apple menu in the top-left corner â†
   - An **Octavo key**: Octavo is Aldine's official inference service, currently in closed beta; see [Connect Octavo](connect-models/octavo.md);
   - A subscription account that supports sign-in authorization (OAuth; just click sign in inside Pine);
   - A self-hosted or third-party **compatible endpoint** (you need its address and key; add it with a custom provider).
-- **A network connection that can reach the model service you choose.** Some providers need a proxy in some regions, so first make sure you can open the provider's website.
+- **A network connection that can reach the model service you choose.** Some providers need a proxy in some regions, so first make sure you can open the provider's website. A proxy has to be set in Pine itself; see **Use a proxy** in the [Settings reference](configuration/settings.md).
 - **A folder you want Pine to work on** (documents, spreadsheets, and reference material all work).
 
 ### About data and privacy
