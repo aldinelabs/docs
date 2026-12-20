@@ -46,6 +46,12 @@ On a phone:
 - With several computers paired, **Switch computer** returns to the list of computers, where you can also add another.
 - On a phone, Pine uses a layout for small screens: dialogs fill the screen, and lists and details are shown one at a time.
 
+### When remote control is paused
+
+From 0.30.0 on, when Pine falls a big release behind the remote control page (such as 0.30 to 0.31) and the newer version can be downloaded, Remote control via Aldine pauses: connected devices disconnect, no device can connect or pair for now, and the switch stays on. **Remote control is paused** appears under the switch with both versions; click **Update Pine** to open the update dialog. Your devices are also told to update Pine on the computer.
+
+It resumes by itself after the update, and your devices stay paired. Browser access and WeChat are not affected. Version 0.29.0 and earlier do not have this check and do not pause for it.
+
 ## Keeping the computer awake
 
 **Keep the computer awake while remote control is on**, at the top of the section, is off by default. When on, the computer does not go to sleep while Browser access is on or WeChat is receiving tasks; the display can still turn off, and closing the lid still sleeps. When no remote control is on, the computer sleeps as usual.
@@ -59,6 +65,7 @@ With **Keep running in the background** on in **General**, closing the last wind
 - Switches for **Browser access**, **Remote Control via Aldine** and **WeChat remote**
 - **Keep computer awake for remote control**
 - **Manage more settings…**, which opens the Remote control settings
+- A line asking you to update Pine, while Remote control via Aldine is paused because Pine is too old
 - The number of running sessions, and **Quit Pine**
 
 To stop automations and every kind of remote control, quit Pine from the tray menu. Pine asks before quitting while sessions are running, remote control is on, or WeChat remote is listening.

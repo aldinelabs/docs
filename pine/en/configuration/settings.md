@@ -49,7 +49,7 @@ Click the gear in the title bar, or press `Mod + ,`, to open **Pine Settings**. 
 To connect models, see [Connect models](../connect-models/index.md). These options choose the model new sessions start on and the models that do Pine's supporting work; in the model pickers, each model starts with the icon of the company that makes it, so you can spot it at a glance:
 
 - **Default model**: click **Choose model** to pick the model every new session starts on. You can still switch a new session to another model in its Model menu; that affects only that session, and the next one starts on the default again. It is **Not specified** by default: a new session then starts on the model you last picked in any session's Model menu, or with `.model` in WeChat. **Clear** goes back to that.
-- **Model catalogs**: **Refresh now** fetches the latest model lists from configured providers.
+- **Model catalogs**: **Refresh now** fetches the latest model lists from configured providers and reloads the recommended models.
 - **Pi providers (CC Switch)** (desktop app only): with **Use providers from Pi** on (off by default), Pine adds the providers in Pi's `models.json` (as set up in Pi or CC Switch) and follows changes to the file within a moment. By default it reads the file under `PI_CODING_AGENT_DIR` or `~/.pi/agent`; **Show in folder** reveals it, **Choose folder…** picks another location, and **Use default folder** switches back. The section shows how many providers were added, and which were skipped and why.
   - Pine only reads this file: these providers cannot be edited, signed in to or removed in Pine; change them in Pi or CC Switch. They carry a "Pi" badge in the model picker, and their IDs start with `pi-`.
   - A provider whose key or header is written as a `!command` is skipped; Pine never runs it.
@@ -74,8 +74,8 @@ Aldine's official inference service, currently in closed beta; you need an Octav
 ### Behavior
 
 - **Interactive answers**: lets Pine include interactive checklists, calculators, tables and charts in replies. On by default.
-- **Interim answers**: lets Pine start a task with a short note on its plan and the principles it will follow, or with a preliminary answer, and report key steps while it works. On by default; applies from the next message. Sub-sessions and automation runs do not post interim answers.
-- **Reply suggestions**: after the agent answers, one suggested next message appears in the composer; press `Tab` to use it. Nothing appears when a suggestion would not help. On by default.
+- **Interim answers**: lets Pine give a preliminary answer before it looks things up, and report key steps while it works. On by default; applies from the next message. Sub-sessions and automation runs do not post interim answers.
+- **Reply suggestions**: after the agent answers, one suggested next message appears in the composer; press `Tab` or `→` to use it, or tap the arrow button on a touch screen. Nothing appears when a suggestion would not help. On by default.
 - **Remember across sessions**: on by default; applies from the next message. Pine saves notes about your preferences, decisions and what it has learned, and brings them into later sessions; notes stay on this device. View, edit and delete them in the **More › Memory** window in the sidebar. Turned off, Pine neither reads nor saves notes, and the existing ones can still be managed there.
 - **Share approximate location with AI**: Pine gets this computer's public IP address from Cloudflare and estimates your city on this device with its built-in GeoIP database; only the city, region and country reach the AI. A VPN or proxy can make the location inaccurate.
 - **Automatic approval path**: who decides during automatic approval: **Model review** or **Decision model** (Beta). See [Approvals and automatic review](approvals.md) for the difference.

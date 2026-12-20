@@ -63,7 +63,7 @@ The quick composer's global shortcut is set in **General**. In the quick compose
 | `Control + Enter` (`Alt + Enter` on Windows and Linux) | Send in the background without bringing a window forward; a system notification tells you when the answer is ready |
 | Backspace / `\` | Remove the captured context from an empty message |
 
-With a session row focused in the left sidebar, `→` / `←` expand or collapse its sub-sessions.
+With a session row focused in the left sidebar, `→` / `←` expand or collapse its sub-sessions. With a project title focused, `Alt + ↑` / `Alt + ↓` (`Option` on macOS) move the project up or down.
 
 ## Guides and choosing a user
 

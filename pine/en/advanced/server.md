@@ -78,6 +78,7 @@ A headless server can be controlled remotely through Aldine just like the deskto
 
 - Open `rc.aldine.cn` in the browser on a phone or another computer, pair, and use the Pine on the server.
 - The server needs no public address or port forwarding.
+- A headless server has no in-app updates, so it does not pause remote control for being behind, as the desktop app does.
 - The server's web interface and password keep working as usual (a paired device acts as an already-signed-in browser).
 
 ```sh
