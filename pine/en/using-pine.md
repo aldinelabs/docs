@@ -40,7 +40,7 @@ If you don't want to create a project, you can also just start a new session. Th
 
 **You can stop at any time**: while the agent works, the input box shows a **Stop response** button; you can also type a new message and press Enter (**Steer response**) to redirect it without interrupting the task.
 
-**Reply suggestions**: after the agent answers, a suggested next message may fade into the input box; press `Tab` to use it. You can turn suggestions off under **Settings → Agent → Reply suggestions**.
+**Reply suggestions**: after the agent answers, a suggested next message may fade into the input box; press `Tab` or `→` to use it. You can turn suggestions off under **Settings → Agent → Reply suggestions**.
 
 **Cost**: next to **Context usage** at the bottom of the input box, Pine shows what the conversation has cost so far (in the currency chosen under Settings → General). Click it to see context usage and set a **Session cost limit**. To hide the cost, turn off **Show cost** under **Settings → General**.
 

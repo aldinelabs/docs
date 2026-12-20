@@ -31,7 +31,7 @@ One WeChat account connects to one computer. A proxy or an overseas network exit
 | **Highest approval mode** | Sessions driven from WeChat never run with less supervision than this. Choosing **YOLO** asks for confirmation first |
 | **Default approval mode** | The mode of sessions started from WeChat, within the highest mode |
 | **Allow approving high-risk actions from WeChat** | Native execution outside the sandbox and destructive commands. Off by default; while off, they can be approved only on this computer |
-| **Allow sending files to WeChat** | Only the session's artifacts (files the agent submitted), up to 100 MB each. Off by default. When on, up to three files a task submitted or opened are sent right after its result, and the rest are listed with `.o`. You can also ask the [Orchestrator](orchestrator.md) to send a file a session made; a file from a session it did not dispatch is sent only after you confirm on an approval card |
+| **Allow sending files to WeChat** | Only the session's artifacts (files the agent submitted), up to 100 MB each. Off by default. When on, up to three files a task submitted or opened are sent right after its result, and the rest are listed with `.o`. Files upload separately, so the result and other replies do not wait for them, and if one cannot be sent, Pine tells you which file it was. You can also ask the [Orchestrator](orchestrator.md) to send a file a session made; a file from a session it did not dispatch is sent only after you confirm on an approval card |
 
 **Disconnect** asks first: sessions that only WeChat holds stop, and the WeChat permission settings return to their defaults.
 

@@ -49,7 +49,7 @@ order: 1
 模型的连接方法见[连接模型](../connect-models/index.md)。这里的选项决定新会话从哪个模型开始，以及各种辅助工作由哪个模型完成；模型选择器里，每个模型前都有它所属厂商的图标，一眼就能认出来：
 
 - **默认模型（Default model）**：点 **选择模型（Choose model）** 选定后，每个新会话都从这个模型开始。你仍可以在新会话的模型菜单里换别的模型，只影响那一个会话，下一个新会话还是用默认模型。默认是 **不指定（Not specified）**：新会话沿用你上次在任意会话的模型菜单里（或在微信里用 `.model`）选择的模型。设置后点 **不指定（Clear）** 可以取消。
-- **模型目录（Model catalogs）**：点 **立即刷新（Refresh now）** 拉取已配置提供商的最新模型列表。
+- **模型目录（Model catalogs）**：点 **立即刷新（Refresh now）** 拉取已配置提供商的最新模型列表，并重新加载推荐模型。
 - **Pi 供应商（CC Switch）（Pi providers (CC Switch)）**（仅桌面端）：开启 **使用 Pi 的供应商（Use providers from Pi）**（默认关闭）后，Pine 会添加 Pi 的 `models.json` 中配置的供应商（在 Pi 或 CC Switch 中设置），文件改动后片刻内自动跟随。默认读取 `PI_CODING_AGENT_DIR` 或 `~/.pi/agent` 下的文件；可以 **在文件夹中显示（Show in folder）**，用 **选择文件夹…（Choose folder…）** 换一个位置，再用 **使用默认文件夹（Use default folder）** 改回。这里会显示已添加的供应商数量，以及被跳过的供应商和原因。
   - Pine 只读取这个文件：这些供应商不能在 Pine 中修改、登录或移除，请在 Pi 或 CC Switch 中修改。它们在模型选择器中带有“Pi”标记，ID 以 `pi-` 开头。
   - 密钥或请求头写成 `!命令` 形式的供应商会被跳过，Pine 不会执行其中的命令。
@@ -74,8 +74,8 @@ Aldine 官方推理服务，目前在封闭测试阶段，需要 Octavo 密钥�
 ### 行为（Behavior）
 
 - **交互式回答（Interactive answers）**：允许 Pine 在回复中放入可交互的清单、计算器、表格和图表。默认开启。
-- **中途回答（Interim answers）**：允许 Pine 在开始任务时先说明大致计划和会遵守的原则，或先给出初步答复，并在工作过程中汇报关键进展。默认开启，从下一条消息开始生效。子会话和自动化运行不会发中途回答。
-- **回复建议（Reply suggestions）**：智能体回答后，在输入框里给出一条建议的下一条消息，按 `Tab` 采用；没有合适的建议时不显示。默认开启。
+- **中途回答（Interim answers）**：允许 Pine 在查资料前先给出初步答复，并在工作过程中汇报关键进展。默认开启，从下一条消息开始生效。子会话和自动化运行不会发中途回答。
+- **回复建议（Reply suggestions）**：智能体回答后，在输入框里给出一条建议的下一条消息，按 `Tab` 或 `→` 采用，触屏上点箭头按钮；没有合适的建议时不显示。默认开启。
 - **跨会话记忆（Remember across sessions）**：默认开启，从下一条消息起生效。Pine 会把你的偏好、做过的决定和学到的经验记成笔记，带到之后的会话里，笔记只保存在这台设备上。查看、修改和删除笔记在侧栏的 **更多功能（More）› 记忆（Memory）** 窗口中进行；关闭这个开关后，Pine 不再读取或保存笔记，已有笔记仍可在那里管理。
 - **向 AI 提供大致位置（Share approximate location with AI）**：Pine 从 Cloudflare 获取本机公网 IP，并用内置的 GeoIP 数据库在本机估算城市；只有城市、地区和国家会发给 AI。使用 VPN 或代理时位置可能不准。
 - **自动审批路径（Automatic approval path）**：自动审批时由谁做判断，可选 **大模型审批（Model review）** 或 **基于决策模型（Decision model）**（Beta）。两者的区别见[审批与自动审核](approvals.md)。

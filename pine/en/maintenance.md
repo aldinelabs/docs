@@ -28,7 +28,7 @@ You can also go back to the download page at any time, download the latest insta
 
 ### Fully quitting
 
-If "keep running in the background" is on, closing the window doesn't quit Pine. To quit completely: click the Pine icon in the menu bar (macOS) or notification area (Windows) → **Quit Pine**. Automations and remote control only work while Pine is running. Opening Pine again while it is running brings back the existing window instead of starting a second Pine.
+If "keep running in the background" is on, closing the window doesn't quit Pine. To quit completely: click the Pine icon in the menu bar (macOS) or notification area (Windows) → **Quit Pine**. Commands and MCP servers the agent started end with it. Quitting is normally quick; if something does not respond, Pine closes by force within 20 seconds. Automations and remote control only work while Pine is running. Opening Pine again while it is running brings back the existing window instead of starting a second Pine.
 
 ### Uninstalling
 
