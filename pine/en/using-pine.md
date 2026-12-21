@@ -36,13 +36,13 @@ If you don't want to create a project, you can also just start a new session. Th
    - "Add up the monthly totals in `sales.xlsx` and put them in a new table."
 4. Press Enter, or click send. On macOS 26 or later there is a microphone where the send button would be: click it or press `⌘ + D` to [dictate](configuration/sessions.md), and press Enter to send. To tidy up a quickly written request first, click **Optimize prompt** or press `Cmd/Ctrl + Enter`: Pine rewrites it into a clearer, more specific prompt and leaves details only you know as `[[…]]` blanks. If you don't like the result, click **Undo optimization** to get your text back.
 5. While the agent works, a two-line summary shows its current step and the latest text it wrote; when it is done, the summary folds into one line. Click that line to see its thinking, which files it read, and which tools it called, then click any tool call for its details (status, parameters, result). To see every step as it happens, set **Settings → Appearance → Transcript style** to **Verbose**.
-6. Click a file name to preview the file right in the workspace (text, code, PDF, Office documents, spreadsheets, images, and more). The agent operates on exactly the files you see.
+6. Click a file name to preview the file right in the workspace (text, code, PDF, Office documents, spreadsheets, images, and more). The agent operates on exactly the files you see. Long tables in replies can be searched and sorted in place, and exported as CSV, Excel or an image.
 
 **You can stop at any time**: while the agent works, the input box shows a **Stop response** button; you can also type a new message and press Enter (**Steer response**) to redirect it without interrupting the task.
 
 **Reply suggestions**: after the agent answers, a suggested next message may fade into the input box; press `Tab` or `→` to use it. You can turn suggestions off under **Settings → Agent → Reply suggestions**.
 
-**Cost**: next to **Context usage** at the bottom of the input box, Pine shows what the conversation has cost so far (in the currency chosen under Settings → General). Click it to see context usage and set a **Session cost limit**. To hide the cost, turn off **Show cost** under **Settings → General**.
+**Cost**: next to **Context usage** at the bottom of the input box, Pine shows what the conversation has cost so far (in the currency chosen under Settings → General). Click it to see context usage and set a **Session cost limit**. To hide the cost, turn off **Show cost** under **Settings → General**. Once you are signed in to an Aldine Account, the foot of the left sidebar shows your plan and usage; see [Connect Octavo](connect-models/octavo.md).
 
 **Attachments**: click **Add attachment** in the input box to add files, folders, or other sessions; you can also drag files in or paste images.
 
@@ -87,7 +87,8 @@ None of these are required; come back to them when you need them. For a full exp
 | Light / dark mode, accent color, reading font, transcript style | Gear → **Appearance** |
 | Models for title generation, approval, prompt optimization, and image generation | Gear → **Models** |
 | Interactive answers, reply suggestions, memory across sessions, approximate location, context compaction | Gear → **Agent → Behavior** |
-| Switch off groups of agent tools (such as shell commands, web search, computer use), set the TinyFish key | Gear → **Agent → Tools** |
+| Sign in to an Aldine Account; see your plan, usage and Usage Credits | Foot of the left sidebar, or gear → **Octavo** |
+| Switch off groups of agent tools (such as shell commands, web search, computer use), choose the web search service | Gear → **Agent → Tools** |
 | Name, communication style, work style, custom instructions (so the agent knows you better) | Gear → **User profile** |
 | Global shortcut to bring up the quick composer | Gear → **General → Quick composer** |
 | Keep running in the background after closing the window (so automations keep working) | Gear → **General → Keep running in the background** |

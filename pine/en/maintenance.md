@@ -46,10 +46,10 @@ See [Install → macOS](getting-started.md#macos): right-click and open it, or c
 The first launch sets up the sandbox, which needs you to click "Yes" in the UAC prompt. If you declined before, fully close Pine, start it again, and allow it this time.
 
 **It says no model is available, or nothing happens after sending.**
-Go to **Pine Settings → Models** and confirm a provider is configured and a model is selected; check the API key is correct and the account has balance; make sure your network can reach the provider.
+Click the model control at the bottom of the input box and confirm a model is selected. With your own key, check the API key is correct and the account has balance; with Octavo, check under **Pine Settings → Octavo** that you are signed in and your usage isn't used up, see [Connect Octavo](connect-models/octavo.md). Finally, make sure your network can reach the provider.
 
 **A network error or timeout after sending.**
-If a response ended on an error, first try **Retry** below the error. It is usually a network problem: make sure you can open the provider's website. If you need a proxy, enter it under **Pine Settings → General → Use a proxy**; Pine's model requests do not follow the system proxy.
+If a response ended on an error, first try **Retry** below the error. It is usually a network problem: make sure you can open the provider's website. If you need a proxy, click **Set up** beside **Use a proxy** under **Pine Settings → General** and enter it there; Pine's model requests do not follow the system proxy.
 
 **Costs are rising faster than expected.**
 The conversation's cost so far is shown next to **Context usage** at the bottom of the input box; click it to set a **Session cost limit**. For long sessions, click **Compact context now** to compress the context, or start a new session.

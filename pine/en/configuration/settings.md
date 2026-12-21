@@ -13,7 +13,7 @@ Click the gear in the title bar, or press `Mod + ,`, to open **Pine Settings**. 
 ### Interface
 
 - **Language**: the interface language. Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish, French, German and Russian are available.
-- **Currency**: the currency for conversation cost and cost limits. Defaults to **Follow system**; converted at the European Central Bank's daily rate, and shown in US dollars when rates are unavailable.
+- **Currency**: the currency for conversation cost and cost limits. Defaults to **Follow system**; converted at the European Central Bank's daily rate, and shown in US dollars when rates are unavailable. Octavo's plans and Usage Credits are also shown in this currency when they have a price set for it, and otherwise in US dollars.
 - **Show cost**: shows the conversation's cost next to context usage at the bottom left of the composer. On by default. Turned off, the cost is hidden there in every window, and you can still see it by clicking **Context usage**.
 - **Guide buttons**: on by default. Pine puts question-mark buttons in the approval mode menu, the model menu, the Context usage popover and beside each manager's title; they open illustrated guides with animated pictures and plain-language steps. **Guides** in the sidebar's **More** menu lists every guide by topic. Turned off, every guide button and one-time tip is hidden in every window.
 - **One-time tips**: shown while Guide buttons is on. The first time you meet an approval card, a context compaction, sub-sessions, an automation run, memory, a Skill, an MCP tool and a few other features, a short tip appears beside it and stays away once you click **Got it**. **Show again** brings every tip back.
@@ -27,7 +27,7 @@ Click the gear in the title bar, or press `Mod + ,`, to open **Pine Settings**. 
 
 - **Quick composer**: a global shortcut that opens a floating composer from any app to start a new conversation. Besides your projects, its project picker offers **Orchestrator**, which hands the message, with its attachments and context, to the [Orchestrator](orchestrator.md). With the screen recording and accessibility permissions, it can also take the frontmost app's window and selected text as context, which the × at its right end removes; files, pasted images and long text can be added before the main window opens. Enter opens the conversation in a window; `⌃ + Enter` (`Alt + Enter` on Windows and Linux) sends it in the background without bringing a Pine window forward, and a system notification tells you when the answer is ready; clicking it opens the conversation.
 - **Keep running in the background** (macOS and Windows desktop app): closing the last window keeps Pine in the menu bar (macOS) or notification area (Windows), so automations, remote control and the quick composer stay available. To quit completely, choose **Quit Pine** from the tray icon. The tray menu is described in [Remote control](remote.md).
-- **Use a proxy**: sends Pine's own requests through an HTTP or HTTPS proxy. Off by default. Turn it on, enter the **Proxy address** (such as `127.0.0.1:7890`) and click **Save**; after that, the switch turns it on and off at once. SOCKS proxies and proxies that need a user name and password are not supported.
+- **Use a proxy**: sends Pine's own requests through an HTTP or HTTPS proxy. Off by default. The row shows the current address or **Off**, and **Set up** opens the **Proxy settings** dialog: turn on **Use a proxy**, enter the **Proxy address** (such as `127.0.0.1:7890`) and click **Save**; after that, the switch in the dialog turns it on and off at once. SOCKS proxies and proxies that need a user name and password are not supported.
   - **Connect directly to**: hosts that skip the proxy, separated by commas; their subdomains are included. This computer (localhost) is always reached directly.
   - It covers model requests and provider sign-in, web search, remote MCP servers, setting up Remote control connections, WeChat, web images in replies, and checking for and downloading updates.
   - It does not cover commands the agent runs, local MCP servers or Amazon Bedrock models.
@@ -46,10 +46,10 @@ Click the gear in the title bar, or press `Mod + ,`, to open **Pine Settings**. 
 
 ## Models
 
-To connect models, see [Connect models](../connect-models/index.md). These options choose the model new sessions start on and the models that do Pine's supporting work; in the model pickers, each model starts with the icon of the company that makes it, so you can spot it at a glance:
+To connect models, see [Connect models](../connect-models/index.md). These options choose the model new sessions start on and the models that do Pine's supporting work. Once you are signed in to an Aldine Account, Octavo's models come first in every model picker and are marked **Default**, **Light** or **Flagship**; work that uses an Octavo model has Aldine's logo to the left of its name:
 
-- **Default model**: click **Choose model** to pick the model every new session starts on. You can still switch a new session to another model in its Model menu; that affects only that session, and the next one starts on the default again. It is **Not specified** by default: a new session then starts on the model you last picked in any session's Model menu, or with `.model` in WeChat. **Clear** goes back to that.
-- **Model catalogs**: **Refresh now** fetches the latest model lists from configured providers and reloads the recommended models.
+- **Default model**: click **Choose model** to pick the model every new session starts on. You can still switch a new session to another model in its Model menu; that affects only that session, and the next one starts on the default again. It is **Not specified** by default: a new session then starts on the model you last picked in any session's Model menu, or with `.model` in WeChat; if you never picked one and are signed in to an Aldine Account, it starts on Octavo's default chat model. **Clear** goes back to that.
+- **Model catalogs**: **Refresh now** fetches the latest model lists from configured providers.
 - **Pi providers (CC Switch)** (desktop app only): with **Use providers from Pi** on (off by default), Pine adds the providers in Pi's `models.json` (as set up in Pi or CC Switch) and follows changes to the file within a moment. By default it reads the file under `PI_CODING_AGENT_DIR` or `~/.pi/agent`; **Show in folder** reveals it, **Choose folder…** picks another location, and **Use default folder** switches back. The section shows how many providers were added, and which were skipped and why.
   - Pine only reads this file: these providers cannot be edited, signed in to or removed in Pine; change them in Pi or CC Switch. They carry a "Pi" badge in the model picker, and their IDs start with `pi-`.
   - A provider whose key or header is written as a `!command` is skipped; Pine never runs it.
@@ -57,17 +57,21 @@ To connect models, see [Connect models](../connect-models/index.md). These optio
 - **Approval model**: reviews tool calls in **Auto Approve** and **Autonomous Work**, and explains operations plainly when it hands a call to you. See [Approvals and automatic review](approvals.md).
 - **Prompt optimization model**: the composer's **Optimize prompt** uses it to rewrite what you typed into a clearer, more specific prompt, and **Reply suggestions** use it too. Without one, the title generation model is used.
 - **Live translation model**: translates each transcribed line while translation is on in Live context. Without one, the title generation model is used.
-- **Image generation model**: used when the agent generates images. Pick an OpenRouter image model, or **GPT Image** under the **ChatGPT** group to make pictures on your ChatGPT plan (it needs the OpenAI Codex sign-in, uses the plan's Codex usage, and is never picked automatically). See [Media generation](../connect-models/media-generation.md).
-- **Video generation model**: used when the agent generates video; it needs OpenRouter. See [Media generation](../connect-models/media-generation.md).
-- **Decisions screening model**: the model that screens calls when the automatic approval path is **Decision model**.
+- **Image generation model**: used when the agent generates images. Pick an image model from Octavo or OpenRouter, or **GPT Image** under the **ChatGPT** group to make pictures on your ChatGPT plan (it needs the OpenAI Codex sign-in, uses the plan's Codex usage, and is never picked automatically). See [Media generation](../connect-models/media-generation.md).
+- **Video generation model**: used when the agent generates video. Pick a video model from Octavo (when it offers any) or OpenRouter; none is picked for you. See [Media generation](../connect-models/media-generation.md).
+- **Decisions screening model**: the model that screens calls when the automatic approval path is **Decision model**, from Octavo or OpenRouter.
+
+For title generation, approval, prompt optimization and live translation, if you never picked a model and Pine would otherwise use one of your account's Octavo models or none at all, it uses the model Octavo recommends for that work; it never replaces another service's model you are using. To pick all the models at once, click **Use setup** in the **Octavo** section.
 
 ## Octavo
 
-Aldine's official inference service, currently in closed beta; you need an Octavo key to use it. For the steps and common problems, see [Connect Octavo](../connect-models/octavo.md).
+The official service that adds to Pine, used by signing in to an Aldine Account, with no key. For the steps, the plans and common problems, see [Connect Octavo](../connect-models/octavo.md).
 
-- **Key**: **Add key** connects Octavo; once connected, you can **Replace key** or **Disconnect Octavo**.
-- **Usage**: the amount the key has used, its limit, what remains, the next reset and any rate limits, plus limits per time window and per model; **Refresh** fetches them again.
-- **Available models**: the models this key can use, kept up to date automatically.
+- **Aldine Account**: **Sign in**, **Manage account** or **Sign out**.
+- **Plan**: your present plan and its **Weekly allowance**, with the share used, the reset and what the usage went to; **Refresh** fetches them again. Below, compare Free, Plus and Pro, and subscribe, upgrade, switch to a smaller plan or resume a subscription; **Manage subscription** is for cancelling and replacing the payment method.
+- **Usage Credits**: the credits left, those that expire next, and the packs you can buy.
+- **Available models**: the models your account can use, kept up to date automatically. **Use setup** switches Pine's work to the models Octavo recommends, after listing them first.
+- **Key**: shown only if you saved an Octavo key earlier; see its usage, **Replace key** or **Disconnect Octavo**.
 
 ## Agent
 
@@ -92,7 +96,7 @@ With Guide buttons on, the question marks beside the approval path and the two c
 Choose what Pine can do. Each family of tools has its own switch, all on by default, and a change applies from your next message. With a family off, the agent gets none of its tools and can point you back here when it needs them.
 
 - **Shell commands**: run terminal commands, including approved ones outside the project sandbox and long-running background tasks.
-- **Web search**: search the web and read pages through TinyFish. It needs a TinyFish API key, set with **Add key** or **Change key** on this row; without a key it stays unavailable even with the switch on. To get a key, see [Web search](../connect-models/web-search.md).
+- **Web search**: search the web and read pages. It runs through Octavo, which needs only an Aldine Account and no key, or through Parallel or TinyFish with your own key; choose the service with **Add key** or **Change** on this row. Without a key or an account it stays unavailable even with the switch on. See [Web search](../connect-models/web-search.md).
 - **Computer use**: see your screen and operate apps and browser tabs when a task needs it. Computer Use works only while this switch is on; for how it is approved, see [Approvals and automatic review](approvals.md#computer-use).
 - **Image and video generation**: create images and videos with the models chosen under **Models**.
 - **Artifacts and workbench**: save results as artifacts, preview files, and arrange the workbench beside the conversation.
@@ -120,11 +124,11 @@ These details help Pine understand you. Changes save automatically and apply fro
 
 Desktop app only. Each person who shares this computer can have their own Pine, with their own conversations, projects, memory, Skills, MCP servers, automations, remote control and WeChat bindings, model connections and settings. Users have no passwords; this keeps things apart, not private. With a single user, nothing changes apart from this section.
 
-- **Add user**: set a name, avatar and color. **Copy my model connections**, on by default, gives them their own copy of your API keys, sign-ins and model choices; nothing else is copied.
+- **Add user**: set a name, avatar and color. **Copy my model connections**, on by default, gives them their own copy of your API keys, provider sign-ins and model choices; nothing else is copied. Your Aldine Account is not copied; each user signs in to their own.
 - Each user has a row, and the one Pine runs as is marked **Current**. The pencil button edits a user's name, avatar and color; the "…" menu of every other user has **Switch to this user** and **Delete user**. Deleting asks first, then moves their conversations, projects, memory and model connections to the Trash; files in their project folders are not touched.
 - **Ask who's using Pine when it opens**: shown with more than one user, on by default. Pine opens on **Who's using Pine?**, where arrow keys or `1`–`9` pick a user; turned off, Pine opens as whoever used it last.
 
-Switching restarts Pine as that user, asking first if sessions are running or remote control is on. With more than one user, the avatar menu at the bottom of the sidebar and the tray menu can switch users too. Only the current user's automations and WeChat remote run.
+Switching restarts Pine as that user, asking first if sessions are running or remote control is on. With more than one user, the user menu at the bottom of the sidebar, below the Aldine Account, and the tray menu can switch users too. Only the current user's automations and WeChat remote run.
 
 ## Projects
 

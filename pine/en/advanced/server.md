@@ -135,8 +135,9 @@ A running server applies a change when it receives `SIGHUP` (`kill -HUP <pid>`) 
 ## Differences from the desktop app
 
 - The data directory is separate from the desktop app's, and projects and sessions aren't shared by default. You can point `--data-dir` at any directory, but don't let the desktop app and the server use the same one at the same time.
-- The data directory is created with mode `0700`. A server has no system keychain, so the TinyFish key is stored like model-provider keys, in a file readable only by that user.
+- The data directory is created with mode `0700`. A server has no system keychain, so the web search service's key is stored like model-provider keys, in a file readable only by that user.
 - Project folders are paths on the server. Files you move to Trash in the browser go into `trash/` under the data directory and aren't deleted.
+- The server can't sign in to an Aldine Account, so an account's Octavo models and web search aren't available on it. For web search, choose Parallel or TinyFish with your own key.
 - Approximate location is estimated from the server's public IP, which on a cloud host is usually the data center's location; you can turn it off in settings if needed.
 - macOS and Linux are supported (tested in a Debian 12 container). Windows isn't supported, because its sandbox needs the desktop app's one-time elevated setup.
 - The server is single-user: every signed-in browser shares the same projects, sessions, and settings, and the desktop app's Multiple users isn't available here. To keep people apart, run separate servers with different `--data-dir` values.

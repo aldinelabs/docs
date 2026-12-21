@@ -13,7 +13,7 @@ order: 1
 ### 界面（Interface）
 
 - **语言（Language）**：界面语言。支持简体中文、繁体中文、英语、日语、韩语、西班牙语、法语、德语和俄语。
-- **货币（Currency）**：显示会话费用和费用上限时使用的货币。默认 **跟随系统（Follow system）**；按欧洲央行每日汇率换算，拿不到汇率时显示美元。
+- **货币（Currency）**：显示会话费用和费用上限时使用的货币。默认 **跟随系统（Follow system）**；按欧洲央行每日汇率换算，拿不到汇率时显示美元。Octavo 的套餐和用量包有这种货币的定价时也按它显示，否则显示美元价格。
 - **显示花费（Show cost）**：在输入框左下方的上下文占用旁显示本次对话的花费，默认开启。关闭后所有窗口的输入框旁都不再显示，点开 **上下文占用（Context usage）** 仍能看到。
 - **图解教程按钮（Guide buttons）**：默认开启。Pine 会在审批模式菜单、模型菜单、上下文用量弹窗和各个管理器标题旁放上带问号的按钮，打开配有动图和白话步骤的图解教程；侧栏 **更多功能（More）** 菜单里的 **指南（Guides）** 按主题列出全部教程。关闭后，所有窗口里的教程按钮和一次性提示都会隐藏。
 - **一次性提示（One-time tips）**：开启图解教程按钮时显示。第一次遇到审批卡片、上下文压缩、子会话、自动化运行、记忆、Skill、MCP 工具等功能时，旁边会出现一句简短提示，点 **知道了（Got it）** 后不再出现。点 **重新显示（Show again）** 让所有提示重新出现。
@@ -27,7 +27,7 @@ order: 1
 
 - **快速提问（Quick composer）**：设置一个全局快捷键，在任何应用里按下即可弹出一个浮动输入框开始新对话。授予屏幕录制和辅助功能权限后，项目选择器中除了各个项目，还有 **指挥中心（Orchestrator）**，选它就把消息连同附件和上下文交给[指挥中心](orchestrator.md)。它还能把最前面应用的窗口截图和选中的文字作为上下文，右端的 × 可以去掉这份上下文；也可以在打开主窗口前添加文件、粘贴图片和长文本。回车在窗口中打开对话；`⌃ + 回车`（Windows 和 Linux 上是 `Alt + 回车`）则在后台发送，不调出 Pine 窗口，回答好了会用系统通知告诉你，点通知即可打开这段对话。
 - **在后台继续运行（Keep running in the background）**（macOS 和 Windows 桌面端）：关闭最后一个窗口后，Pine 留在菜单栏（macOS）或通知区域（Windows），自动化、远程控制和快速提问继续可用。要彻底退出，从托盘图标选 **退出 Pine（Quit Pine）**。托盘菜单见[远程控制](remote.md)。
-- **使用代理（Use a proxy）**：让 Pine 自身的请求走一个 HTTP 或 HTTPS 代理，默认关闭。开启后填写 **代理地址（Proxy address）**（例如 `127.0.0.1:7890`），点 **保存（Save）** 生效；之后用开关即可随时开启或关闭。不支持 SOCKS 代理，也不支持需要用户名和密码的代理。
+- **使用代理（Use a proxy）**：让 Pine 自身的请求走一个 HTTP 或 HTTPS 代理，默认关闭。这一行显示当前的代理地址或 **未启用（Off）**，点 **设置（Set up）** 打开 **代理设置（Proxy settings）** 对话框：打开 **使用代理** 开关，填写 **代理地址（Proxy address）**（例如 `127.0.0.1:7890`），点 **保存（Save）** 生效；之后用对话框里的开关即可随时开启或关闭。不支持 SOCKS 代理，也不支持需要用户名和密码的代理。
   - **直接连接的主机（Connect directly to）**：不走代理的主机，用逗号分隔，包含其子域名。本机（localhost）始终直接连接。
   - 适用于：模型请求和登录、网页搜索、远程 MCP 服务器、远程控制的连接建立、微信、回复里的网络图片，以及检查和下载更新。
   - 不适用于：智能体运行的命令、本地 MCP 服务器和 Amazon Bedrock 的模型。
@@ -46,10 +46,10 @@ order: 1
 
 ## 模型（Models）
 
-模型的连接方法见[连接模型](../connect-models/index.md)。这里的选项决定新会话从哪个模型开始，以及各种辅助工作由哪个模型完成；模型选择器里，每个模型前都有它所属厂商的图标，一眼就能认出来：
+模型的连接方法见[连接模型](../connect-models/index.md)。这里的选项决定新会话从哪个模型开始，以及各种辅助工作由哪个模型完成。登录 Aldine 账户后，Octavo 的模型排在各个模型选择器的最前面，并标出 **默认（Default）**、**轻量（Light）** 和 **旗舰（Flagship）**；使用 Octavo 模型的各项工作，名称左侧会显示 Aldine 标志：
 
-- **默认模型（Default model）**：点 **选择模型（Choose model）** 选定后，每个新会话都从这个模型开始。你仍可以在新会话的模型菜单里换别的模型，只影响那一个会话，下一个新会话还是用默认模型。默认是 **不指定（Not specified）**：新会话沿用你上次在任意会话的模型菜单里（或在微信里用 `.model`）选择的模型。设置后点 **不指定（Clear）** 可以取消。
-- **模型目录（Model catalogs）**：点 **立即刷新（Refresh now）** 拉取已配置提供商的最新模型列表，并重新加载推荐模型。
+- **默认模型（Default model）**：点 **选择模型（Choose model）** 选定后，每个新会话都从这个模型开始。你仍可以在新会话的模型菜单里换别的模型，只影响那一个会话，下一个新会话还是用默认模型。默认是 **不指定（Not specified）**：新会话沿用你上次在任意会话的模型菜单里（或在微信里用 `.model`）选择的模型；从没选过模型但已登录 Aldine 账户时，使用 Octavo 的默认对话模型。设置后点 **不指定（Clear）** 可以取消。
+- **模型目录（Model catalogs）**：点 **立即刷新（Refresh now）** 拉取已配置提供商的最新模型列表。
 - **Pi 供应商（CC Switch）（Pi providers (CC Switch)）**（仅桌面端）：开启 **使用 Pi 的供应商（Use providers from Pi）**（默认关闭）后，Pine 会添加 Pi 的 `models.json` 中配置的供应商（在 Pi 或 CC Switch 中设置），文件改动后片刻内自动跟随。默认读取 `PI_CODING_AGENT_DIR` 或 `~/.pi/agent` 下的文件；可以 **在文件夹中显示（Show in folder）**，用 **选择文件夹…（Choose folder…）** 换一个位置，再用 **使用默认文件夹（Use default folder）** 改回。这里会显示已添加的供应商数量，以及被跳过的供应商和原因。
   - Pine 只读取这个文件：这些供应商不能在 Pine 中修改、登录或移除，请在 Pi 或 CC Switch 中修改。它们在模型选择器中带有“Pi”标记，ID 以 `pi-` 开头。
   - 密钥或请求头写成 `!命令` 形式的供应商会被跳过，Pine 不会执行其中的命令。
@@ -57,17 +57,21 @@ order: 1
 - **审批模型（Approval model）**：在 **自动审批（Auto Approve）** 和 **自主工作（Autonomous Work）** 模式下审核工具调用，并在把调用交给你时用白话解读操作。详见[审批与自动审核](approvals.md)。
 - **指令优化模型（Prompt optimization model）**：输入框里的 **优化指令（Optimize prompt）** 用它把你写的内容改写成更清楚、更具体的指令，**回复建议（Reply suggestions）** 也用它。未选择时使用标题生成模型。
 - **实时翻译模型（Live translation model）**：实时上下文（Live context）开启翻译时，用它翻译转写出的每一句。未选择时使用标题生成模型。
-- **图像生成模型（Image generation model）**：智能体生成图片时使用。可以选 OpenRouter 上的图像模型，也可以在 **ChatGPT** 分组里选 **GPT Image**，用 ChatGPT 订阅生成图片（需要登录 OpenAI Codex，消耗订阅的 Codex 用量，不会被自动选用）。见[媒体生成](../connect-models/media-generation.md)。
-- **视频生成模型（Video generation model）**：智能体生成视频时使用，需要先配置 OpenRouter，见[媒体生成](../connect-models/media-generation.md)。
-- **Decisions 初筛模型（Decisions screening model）**：自动审批路径选择 **基于决策模型（Decision model）** 时用来初筛的模型。
+- **图像生成模型（Image generation model）**：智能体生成图片时使用。可以选 Octavo 或 OpenRouter 的图像模型，也可以在 **ChatGPT** 分组里选 **GPT Image**，用 ChatGPT 订阅生成图片（需要登录 OpenAI Codex，消耗订阅的 Codex 用量，不会被自动选用）。见[媒体生成](../connect-models/media-generation.md)。
+- **视频生成模型（Video generation model）**：智能体生成视频时使用，可以选 Octavo（提供视频模型时）或 OpenRouter 的视频模型，需要自己选择。见[媒体生成](../connect-models/media-generation.md)。
+- **Decisions 初筛模型（Decisions screening model）**：自动审批路径选择 **基于决策模型（Decision model）** 时用来初筛的模型，来自 Octavo 或 OpenRouter。
+
+标题生成、审批、指令优化和实时翻译这四项，如果你从没选过模型，而 Pine 本来会使用账户里的 Octavo 模型或没有模型可用，就会使用 Octavo 为这项工作推荐的模型；不会替换你在用的其他服务的模型。想一次选好全部模型，在 **Octavo** 分区点 **套用（Use setup）**。
 
 ## Octavo
 
-Aldine 官方推理服务，目前在封闭测试阶段，需要 Octavo 密钥才能使用。步骤和常见问题见[连接 Octavo](../connect-models/octavo.md)。
+Pine 的官方增强服务，登录 Aldine 账户后使用，不需要密钥。步骤、套餐说明和常见问题见[连接 Octavo](../connect-models/octavo.md)。
 
-- **密钥（Key）**：**添加密钥（Add key）** 连接 Octavo；连接后可以 **更换密钥（Replace key）** 或 **解绑 Octavo（Disconnect Octavo）**。
-- **使用情况（Usage）**：密钥已用的金额、上限、剩余额度、下次重置的时间和频率限制，以及按时间窗口和按模型的限额，**刷新（Refresh）** 重新获取。
-- **可用模型（Available models）**：这个密钥能用的模型，会自动更新。
+- **Aldine 账户（Aldine Account）**：**登录（Sign in）**、**管理账户（Manage account）** 或 **退出登录（Sign out）**。
+- **套餐（Plan）**：当前套餐和它的 **每周用量（Weekly allowance）**：已用比例、重置时间，以及用量花在了哪些用途上，**刷新（Refresh）** 重新获取。下面比较 Free、Plus 和 Pro，可以订阅、升级、换到较低的套餐或恢复订阅；**管理订阅（Manage subscription）** 用来取消订阅和更换付款方式。
+- **用量包（Usage Credits）**：查看剩余点数和最早到期的点数，购买用量包。
+- **可用模型（Available models）**：账户能用的模型，会自动更新。**套用（Use setup）** 把各项工作换成 Octavo 推荐的模型，套用前会先列出这些模型。
+- **密钥（Key）**：只在以前保存过 Octavo 密钥时显示，可以查看用量，**更换密钥（Replace key）** 或 **解绑 Octavo（Disconnect Octavo）**。
 
 ## 智能体（Agent）
 
@@ -92,7 +96,7 @@ Aldine 官方推理服务，目前在封闭测试阶段，需要 Octavo 密钥�
 选择 Pine 可以做哪些事。每一类工具一个开关，默认全部开启，更改从你的下一条消息起生效；关掉某一类后，智能体拿不到这类工具，并会在需要时提醒你回这里打开。
 
 - **终端命令（Shell commands）**：运行终端命令，包括经批准后在项目沙箱外运行的命令和长时间运行的后台任务。
-- **网页搜索（Web search）**：通过 TinyFish 搜索网页并读取页面。需要 TinyFish API 密钥，用这一行的 **添加密钥（Add key）** 或 **更改密钥（Change key）** 设置；没有密钥时即使开关打开也无法使用。获取密钥见[网页搜索](../connect-models/web-search.md)。
+- **网页搜索（Web search）**：搜索网页并读取页面。可以使用 Octavo（登录 Aldine 账户即可，不需要密钥），或用自己的密钥使用 Parallel 或 TinyFish；用这一行的 **添加密钥（Add key）** 或 **更改（Change）** 选择服务。没有密钥也没有登录时，即使开关打开也无法使用。见[网页搜索](../connect-models/web-search.md)。
 - **电脑操作（Computer use）**：任务需要时查看屏幕、操作应用和浏览器标签页。只有这个开关打开时 Computer Use 才能工作，审批方式见[审批与自动审核](approvals.md#computer-use)。
 - **图片与视频生成（Image and video generation）**：用 **模型（Models）** 中选择的模型生成图片和视频。
 - **产出文件与工作台（Artifacts and workbench）**：把结果保存为产出文件、预览文件，并调整对话旁的工作台。
@@ -120,11 +124,11 @@ Aldine 官方推理服务，目前在封闭测试阶段，需要 Octavo 密钥�
 
 仅桌面端。共用一台电脑的每个人都可以有自己的 Pine：各自的对话、项目、记忆、Skills、MCP 服务器、自动化、远程控制和微信绑定、模型连接和设置。用户没有密码，这只是把东西分开，并不保密。只有一个用户时，除了这个分区，界面上什么都不会变。
 
-- **添加用户（Add user）**：设置名字、头像和颜色。**复制我的模型连接（Copy my model connections）** 默认开启，会为对方复制一份你的 API 密钥、登录和模型选择，其他内容都不复制。
+- **添加用户（Add user）**：设置名字、头像和颜色。**复制我的模型连接（Copy my model connections）** 默认开启，会为对方复制一份你的 API 密钥、模型服务的登录和模型选择，其他内容都不复制。Aldine 账户不会复制，每个用户登录自己的账户。
 - 每个用户一行，当前使用的用户标有 **当前（Current）**。铅笔按钮修改名字、头像和颜色；其他用户的“…”菜单里有 **切换到此用户（Switch to this user）** 和 **删除用户（Delete user）**。删除会先确认，然后把对方的对话、项目、记忆和模型连接移到废纸篓，项目文件夹里的文件不受影响。
 - **打开 Pine 时询问是谁在使用（Ask who's using Pine when it opens）**：有多个用户时显示，默认开启。Pine 打开时先显示 **谁在使用 Pine？（Who's using Pine?）**，可以用方向键或 `1`–`9` 选择用户；关闭后，Pine 以上次使用的用户打开。
 
-切换用户会以那个用户的身份重启 Pine；有会话正在运行或远程控制开着时会先询问。有多个用户时，侧栏底部的头像菜单和托盘菜单也能切换用户。只有当前用户的自动化和微信远程会运行。
+切换用户会以那个用户的身份重启 Pine；有会话正在运行或远程控制开着时会先询问。有多个用户时，侧栏底部、Aldine 账户下方的用户菜单和托盘菜单也能切换用户。只有当前用户的自动化和微信远程会运行。
 
 ## 项目管理（Projects）
 
