@@ -6,7 +6,7 @@ order: 1
 
 # 连接模型：DeepSeek
 
-没有连接模型时，Pine 无法回答问题，所以这是首次使用最重要的一步。本页用 **DeepSeek** 走一遍完整流程：先在 DeepSeek 平台拿到 API Key，再填进 Pine。其他提供商的流程相同，只是获取 API Key 的网站换成对应服务商的。
+没有连接模型时，Pine 无法回答问题，所以这是首次使用最重要的一步。本页用 **DeepSeek** 走一遍完整流程：先在 DeepSeek 平台拿到 API Key，再填进 Pine。其他提供商的流程相同，只是获取 API Key 的网站换成对应服务商的。不想申请密钥的话，可以改为登录 Aldine 账户，见[连接 Octavo](octavo.md)。
 
 > [!NOTE]
 > 下文截图里的**红框和数字**表示该步要点击或填写的位置，数字就是操作顺序。截图中的账号、余额和已有 Key 已做脱敏。
@@ -93,7 +93,7 @@ DeepSeek 的 **API 平台**（`platform.deepseek.com`）和它的网页聊天（
 - 能正常回答：完成。
 - 提示认证失败、Key 无效：回到“在 DeepSeek 平台获取 API Key” 检查 Key 是否完整复制、有没有多出的空格，必要时重新创建。
 - 提示余额不足：到 DeepSeek 平台的 **Top up** 页面充值，或在 **Usage** 页面查看余额与用量。
-- 一直无响应或网络错误：确认网络能访问 `platform.deepseek.com`；需要代理时，在 **Pine 设置（Pine Settings）→ 通用（General）→ 使用代理（Use a proxy）** 中填写。
+- 一直无响应或网络错误：确认网络能访问 `platform.deepseek.com`；需要代理时，在 **Pine 设置（Pine Settings）→ 通用（General）** 的 **使用代理（Use a proxy）** 一行点 **设置（Set up）** 填写。
 
 ## 使用提示
 
@@ -102,7 +102,7 @@ DeepSeek 的 **API 平台**（`platform.deepseek.com`）和它的网页聊天（
   - `deepseek-v4-pro`：能力更强。
 - 官方的最新模型名与价格见 [DeepSeek API 文档](https://api-docs.deepseek.com/)。Pine 的模型目录随版本更新，列表里看到的名字以 Pine 为准。
 - 先用较便宜的模型把流程跑通，需要更强能力时再切换。
-- DeepSeek 在高峰时段按双倍价格计费：北京时间周一至周五 9:00–12:00 和 14:00–18:00，中国法定节假日除外。这时花费旁会出现红色的 **高峰（Peak）** 标记，不急的任务可以错开这些时段。
+- DeepSeek 在高峰时段按双倍价格计费：北京时间周一至周五 9:00–12:00 和 14:00–18:00，中国法定节假日除外。这时花费旁会出现红色的 **高峰（Peak）** 标记，不急的任务可以错开这些时段。通过 Octavo 使用 DeepSeek 模型时，没有高峰价格。
 - 输入框底部的 **上下文占用（Context usage）** 旁会显示本次对话目前的花费；点开它可以设置 **会话成本上限（Session cost limit）**，到达上限会自动停止。
 - 如果你使用的是自建网关或第三方聚合服务，不在内置列表里，可以在同一个窗口选择 **添加自定义模型（Add custom model）**，填写接口地址（例如 DeepSeek 的 OpenAI 兼容地址 `https://api.deepseek.com`）、Key 和模型名。
 - 同一个 Key 想在多台电脑上用，建议为每台电脑分别创建一个 Key（比如 `Pine Mac`、`Pine Windows`），方便单独停用。

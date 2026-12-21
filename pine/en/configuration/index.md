@@ -13,9 +13,9 @@ order: 35
 
 ## Find by topic
 
-- [Settings reference](settings.md): every option in the General, Appearance, Models, Agent, User profile, Multiple users, Projects and About sections of **Pine Settings**
+- [Settings reference](settings.md): every option in the General, Appearance, Models, Octavo, Agent, User profile, Multiple users, Projects and About sections of **Pine Settings**
 - [Approvals and automatic review](approvals.md): the four approval modes, the automatic approval path, what an approval card shows, and which actions always ask you
-- [Working with sessions](sessions.md): steering, dictation, quotes and follow-ups, attachments, interim answers, interactive answers, context and cost, sub-sessions, and letting the agent organize sessions and projects
+- [Working with sessions](sessions.md): steering, dictation, quotes and follow-ups, attachments, interim answers, interactive answers, tables, context and cost, sub-sessions, and letting the agent organize sessions and projects
 - [Workbench and file previews](workbench.md): the workbench panels, file details, preview comments, the audio and video player, and enlarging images
 - [Automations, Skills and MCP](automations.md): unattended automations, reusable Skills, and MCP servers that connect outside tools
 - [Orchestrator](orchestrator.md): one lasting conversation that hands work to sessions in the right projects and reports back, and what it can and cannot do
@@ -32,8 +32,8 @@ Click the gear in the title bar or press `Mod + ,` to open **Pine Settings**. Th
 | **General** | Language, currency, show cost, guide buttons, one-time tips, completion signal, notifications, quick composer, running in the background, proxy, diagnostic logging | [Settings reference](settings.md) |
 | **Appearance** | Color mode, default color theme, Working glow, sidebar material, Monet font, transcript style, inverted documents | [Settings reference](settings.md) |
 | **Models** | Default model, model catalog refresh, Pi providers, title generation, approval, prompt optimization, live translation, image and video generation, Decisions screening model | [Settings reference](settings.md) |
-| **Octavo** | Octavo key, usage and limit, available models | [Connect Octavo](../connect-models/octavo.md) |
-| **Agent** | Behavior: Interactive answers, Interim answers, Reply suggestions, memory, approximate location, automatic approval path, context compaction; Tools: a switch for each tool family and the TinyFish key | [Settings reference](settings.md) |
+| **Octavo** | Aldine Account, plan, usage, Usage Credits, available models | [Connect Octavo](../connect-models/octavo.md) |
+| **Agent** | Behavior: Interactive answers, Interim answers, Reply suggestions, memory, approximate location, automatic approval path, context compaction; Tools: a switch for each tool family and the web search service | [Settings reference](settings.md) |
 | **User profile** | Name and pronouns, communication style, technical background, work style, personal details, custom instructions | [Settings reference](settings.md) |
 | **Multiple users** | Adding, switching and deleting users, and whether Pine asks who's using it at launch (desktop app only) | [Settings reference](settings.md) |
 | **Projects** | Every project and its data usage; clearing temporary files and attachments | [Settings reference](settings.md) |

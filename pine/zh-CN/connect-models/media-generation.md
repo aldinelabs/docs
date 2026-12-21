@@ -1,24 +1,34 @@
 ---
-title: "图片/视频生成与自动审批（OpenRouter）"
-description: "配置 OpenRouter，启用图片生成、视频生成和自动审批的筛选模型。"
+title: "图片/视频生成与自动审批"
+description: "用 Octavo 或 OpenRouter 启用图片生成、视频生成和自动审批的筛选模型。"
 order: 4
 ---
 
-# 图片/视频生成与自动审批（OpenRouter）
+# 图片/视频生成与自动审批
 
-Pine 里的下面几项，都通过 **OpenRouter** 调用模型：
+Pine 里的下面几项，可以使用 **Octavo** 或 **OpenRouter** 的模型：
 
 - **图片生成**
 - **视频生成**
 - 自动审批里的 **Decisions 初筛模型（Decisions screening model）**
 
-没有 OpenRouter 的 Key 时，视频生成模型和 Decisions 初筛模型在设置里会显示 *尚未配置 OpenRouter（OpenRouter is not configured yet）*。如果你只聊天、处理文件，可以跳过这一页。
+如果你只聊天、处理文件，可以跳过这一页。
 
 图片生成还有另一个选择：如果你订阅了 ChatGPT，可以直接用订阅里的 **GPT Image** 生成图片，不需要 OpenRouter，见[用 ChatGPT 订阅生成图片](#用-chatgpt-订阅生成图片)。
 
-OpenRouter 是一个统一的模型接入平台：一个账号、一个 Key，就能调用来自许多厂商的模型，按用量付费，没有订阅。
+## 使用 Octavo
+
+登录 Aldine 账户后，不需要密钥就能使用 Octavo 提供的图像、视频和 Decisions 模型，用量计入套餐的每周用量，用完后使用用量包里的点数。登录方法见[连接 Octavo](octavo.md)。
+
+- 没有选择过模型，也没有连接 OpenRouter 时，图像生成和 Decisions 初筛会自动使用 Octavo 的默认模型。
+- 视频生成模型不会自动选择。Octavo 提供视频模型时，可以在 **Pine 设置（Pine Settings）→ 模型（Models）→ 视频生成模型（Video generation model）** 中选用。
+- 想指定模型，在同一页点对应一行的 **选择模型（Choose model）**，Octavo 的模型排在最前面。如果模型的供应商会把提示词和生成的内容保留一段时间，模型下方会注明。
+
+如果 Octavo 已经满足你的需要，下面的 OpenRouter 步骤可以跳过。
 
 ## 注册 OpenRouter
+
+OpenRouter 是一个统一的模型接入平台：一个账号、一个 Key，就能调用来自许多厂商的模型，按用量付费，没有订阅。
 
 **第 1 步：打开注册窗口**
 
@@ -103,7 +113,7 @@ OpenRouter 是一个统一的模型接入平台：一个账号、一个 Key，�
 **第 1 步：看看现在的状态**
 
 - 点 Pine 右上角齿轮 **打开 Pine 设置（Open Pine settings）**，在左侧点 **模型（Models）**（①）。
-- 下面的 **图像生成模型（Image generation model）**（②）和 **视频生成模型（Video generation model）**（③）此时会提示还没有可用的服务。新版本里，图像生成模型的提示是 *在“管理服务或模型”中添加 OpenRouter 的 API 密钥，或登录 OpenAI Codex，就能开始生成图片。*，视频生成模型的提示是 *尚未配置 OpenRouter（OpenRouter is not configured yet）*：
+- 下面的 **图像生成模型（Image generation model）**（②）和 **视频生成模型（Video generation model）**（③）此时会提示还没有可用的服务（已经可以使用 Octavo 的同类模型时不会提示）。新版本里，图像生成模型的提示是 *在“管理服务或模型”中添加 OpenRouter 的 API 密钥，或登录 OpenAI Codex，就能开始生成图片。*，视频生成模型的提示是 *尚未配置 OpenRouter（OpenRouter is not configured yet）*。提示里的“管理服务或模型”是链接，点它会直接打开第 2 步的服务列表：
 
 ![“模型（Models）”设置页：OpenRouter 尚未配置](../../images/getting-started/pine-or-01-models.webp)
 

@@ -26,7 +26,7 @@ A session or sub-session the agent starts runs in the same approval mode as the 
 In **Auto Approve** and **Autonomous Work**, choose who reviews in **Pine Settings › Agent › Automatic approval path**:
 
 - **Model review**: every review goes to the approval model set in **Models**.
-- **Decision model** (Beta): the **Decisions screening model** screens first. Calls it allows proceed directly, and calls that need you open a card; denied calls, or calls the screening could not handle, go to the approval model for the final decision and rationale. Needs OpenRouter; model review is used until it is configured.
+- **Decision model** (Beta): the **Decisions screening model** screens first. Calls it allows proceed directly, and calls that need you open a card; denied calls, or calls the screening could not handle, go to the approval model for the final decision and rationale. The screening model comes from Octavo (once you are signed in to an Aldine Account) or OpenRouter; while the service of the chosen model is not connected, model review is used.
 
 When web pages, files or tool output contain instructions aimed at the agent, automatic review does not let a high-risk call through on its own, such as sending data to an address you never named; it asks you instead, and denies the call in Autonomous Work.
 

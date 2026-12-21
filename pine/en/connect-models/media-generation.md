@@ -1,24 +1,34 @@
 ---
-title: "Image and video generation, and automatic approval (OpenRouter)"
-description: "Set up OpenRouter to enable image generation, video generation, and the automatic-approval screening model."
+title: "Image and video generation, and automatic approval"
+description: "Use Octavo or OpenRouter to enable image generation, video generation, and the automatic-approval screening model."
 order: 4
 ---
 
-# Image and video generation, and automatic approval (OpenRouter)
+# Image and video generation, and automatic approval
 
-Pine's features below all call models through **OpenRouter**:
+Pine's features below can use models from **Octavo** or **OpenRouter**:
 
 - **Image generation**
 - **Video generation**
 - The **Decisions screening model** used by automatic approval
 
-Without an OpenRouter key, the video generation model and the Decisions screening model show *OpenRouter is not configured yet* in settings. If you only chat and work with files, you can skip this page.
+If you only chat and work with files, you can skip this page.
 
 Image generation has another option: if you subscribe to ChatGPT, you can make pictures with **GPT Image** on your plan, no OpenRouter needed. See [Generate images with your ChatGPT plan](#generate-images-with-your-chatgpt-plan).
 
-OpenRouter is a unified model-access platform: one account and one key give you models from many vendors, billed by usage with no subscription.
+## Use Octavo
+
+Once you are signed in to an Aldine Account, you can use the image, video and Decisions models Octavo offers without a key. They use your plan's weekly allowance, and then your Usage Credits. To sign in, see [Connect Octavo](octavo.md).
+
+- If you haven't picked a model and OpenRouter isn't connected, image generation and Decisions screening use Octavo's default model automatically.
+- A video generation model is never picked automatically. When Octavo offers video models, choose one under **Pine Settings → Models → Video generation model**.
+- To pick a model yourself, click **Choose model** on its row on the same page; Octavo's models come first. If a model's provider keeps prompts and results for a time, a note below the model says so.
+
+If Octavo covers what you need, you can skip the OpenRouter steps below.
 
 ## Sign up for OpenRouter
+
+OpenRouter is a unified model-access platform: one account and one key give you models from many vendors, billed by usage with no subscription.
 
 **Step 1: Open the sign-up window**
 
@@ -103,7 +113,7 @@ The full key is again **shown only once** after creation, so copy it right away.
 **Step 1: Look at the current state**
 
 - Click the gear **Open Pine settings** at the top right of Pine, then click **Models** on the left (①).
-- **Image generation model** (②) and **Video generation model** (③) below say no provider is set up yet. In current versions, the image generation model reads *Add an OpenRouter API key or sign in to OpenAI Codex under “Manage providers and models” to start making images.*, and the video generation model reads *OpenRouter is not configured yet*:
+- **Image generation model** (②) and **Video generation model** (③) below say no provider is set up yet (they don't when you can already use an Octavo model of that kind). In current versions, the image generation model reads *Add an OpenRouter API key or sign in to OpenAI Codex under “Manage providers and models” to start making images.*, and the video generation model reads *OpenRouter is not configured yet*. “Manage providers and models” in these notes is a link that opens the provider list of step 2 directly:
 
 ![Models settings page: OpenRouter not configured yet](../../images/getting-started/pine-or-01-models.webp)
 

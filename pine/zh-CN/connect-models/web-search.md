@@ -1,12 +1,31 @@
 ---
-title: "网页搜索与抓取（TinyFish）"
-description: "获取 TinyFish 密钥，让 Pine 能搜索和抓取网页。"
+title: "网页搜索与抓取"
+description: "选择 Octavo、Parallel 或 TinyFish，让 Pine 能搜索和抓取网页。"
 order: 3
 ---
 
-# 网页搜索与抓取（TinyFish）
+# 网页搜索与抓取
 
-模型本身不能上网。要让 Pine 的 AI 能**搜索网页、读取网页内容**，需要再配置 **TinyFish** 的 API Key。这一步可选，但强烈建议完成。
+模型本身不能上网。要让 Pine 的 AI 能**搜索网页、读取网页内容**，需要一个网页搜索服务。这一步可选，但强烈建议完成。
+
+## 选择服务
+
+| 服务 | 需要什么 |
+| --- | --- |
+| **Octavo by Aldine** | 登录 Aldine 账户，不需要密钥；搜索和对话一起计入套餐用量 |
+| **Parallel** | 你自己的 Parallel API 密钥 |
+| **TinyFish** | 你自己的 TinyFish API 密钥 |
+
+- **已经登录 Aldine 账户**：没有添加过其他密钥时，Pine 会自动使用 Octavo，不需要再设置。登录方法见[连接 Octavo](octavo.md)。
+- **使用自己的密钥**：先按下面的步骤获取密钥，再[填进 Pine](#在-pine-里设置)。没有选择过服务时，Pine 会优先使用已保存的密钥。
+- **以前填过 TinyFish 密钥**：继续有效，不需要重新设置。
+
+## 获取 Parallel 密钥
+
+- 打开 [platform.parallel.ai](https://platform.parallel.ai)，注册或登录后创建一个 API 密钥并复制。
+- 价格、免费额度和使用限制以 [Parallel 官网](https://parallel.ai)为准。
+
+## 获取 TinyFish 密钥
 
 **第 1 步：注册并登录**
 
@@ -30,7 +49,9 @@ order: 3
 
 ![TinyFish 的 API Key 页面](../../images/getting-started/tinyfish-api-key.webp)
 
-**第 4 步：填进 Pine**
+## 在 Pine 里设置
+
+**第 1 步：打开智能体设置**
 
 - 点 Pine 右上角的齿轮 **打开 Pine 设置（Open Pine settings）**（①）：
 
@@ -40,17 +61,19 @@ order: 3
 
 ![Pine 设置（Pine Settings）左侧的“智能体（Agent）”](../../images/getting-started/pine-tf-02-agent-tab.webp)
 
-滚动到 **工具（Tools）** 一组，找到 **网页搜索（Web search）** 一行（说明末尾写着 *需添加 API 密钥才能使用。（Add an API key to use it.）*），点开关前的 **添加密钥（Add key）**（③）：
+**第 2 步：选择服务并保存**
 
-![“网页搜索（Web search）”与“添加密钥（Add key）”](../../images/getting-started/pine-tf-03-add-key.webp)
+- 滚动到 **工具（Tools）** 一组，找到 **网页搜索（Web search）** 一行，点开关前的 **添加密钥（Add key）**；已经在使用某个服务时，这个按钮是 **更改（Change）**。
+- 在 **设置网页搜索（Set up web search）** 对话框的 **服务（Service）** 里选择 **Parallel**、**TinyFish** 或 **Octavo by Aldine**。
+- 使用 Parallel 或 TinyFish 时，在 **API 密钥（API key）** 里粘贴密钥。使用 Octavo 不需要密钥，但要先登录 Aldine 账户才能选择。
+- 点 **保存（Save）**。
 
-在 **设置 TinyFish API 密钥（Set TinyFish API key）** 对话框里粘贴 Key（④），点 **保存密钥（Save key）**（⑤）：
+保存后，这一行的说明末尾会写明正在使用的服务，例如 *正在使用 TinyFish。（Using TinyFish.）*，AI 就可以搜索和读取网页了。试一下：在会话里问"搜索一下今天的某条新闻并总结"。
 
-![“设置 TinyFish API 密钥（Set TinyFish API key）”对话框](../../images/getting-started/pine-tf-04-enter-key.webp)
+## 更换服务与注意事项
 
-保存后说明末尾变为 *已添加密钥。（Key added.）*，AI 就可以使用网络搜索和网页抓取了。试一下：在会话里问"搜索一下今天的某条新闻并总结"。
-
-- 官方说明 TinyFish 的 Search 与 Fetch 有免费额度，免费档有每分钟请求数限制，具体额度和价格以 [TinyFish 文档](https://docs.tinyfish.ai/search-api)和定价页为准。
-- 之后想更换 Key，回到同一位置点 **更改密钥（Change key）**。
-- 想暂时不让智能体上网，关掉 **网页搜索（Web search）** 一行的开关即可，从下一条消息起生效；同一组里也可以分别关闭终端命令、电脑操作等其他工具。
-- 与 API Key 的安全要求相同：不要外传。如果 Key 泄露，在 TinyFish 的 API Keys 页面点 **Regenerate key** 重新生成，再把新 Key 填进 Pine。
+- **更换服务或密钥**：回到同一位置点 **更改（Change）**。每个服务各自保存自己的密钥，换回以前用过的服务时，密钥留空直接保存即可。
+- **退出 Aldine 账户后**：如果你选择的是 Octavo，网页搜索会停用，直到重新登录或在这里换成其他服务；Pine 不会自动改用已保存的密钥。
+- **暂时不让智能体上网**：关掉 **网页搜索（Web search）** 一行的开关即可，从下一条消息起生效；同一组里也可以分别关闭终端命令、电脑操作等其他工具。
+- **TinyFish 的额度**：官方说明 Search 与 Fetch 有免费额度，免费档有每分钟请求数限制，具体额度和价格以 [TinyFish 文档](https://docs.tinyfish.ai/search-api)和定价页为准。
+- **密钥安全**：不要把 API Key 发给别人。如果 TinyFish 的 Key 泄露，在它的 API Keys 页面点 **Regenerate key** 重新生成，再把新 Key 填进 Pine。

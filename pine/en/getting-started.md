@@ -25,9 +25,9 @@ Not sure which chip your Mac has? Click the Apple menu in the top-left corner â†
 
 ### What you need
 
-- **An account for an AI model.** Pine doesn't come with a model ready to use; you set up the model connection yourself. You need one of these:
+- **A source of AI models.** You need one of these, and you can use several side by side:
+  - An **Aldine Account**: sign in to use Octavo's models and web search without a key. Creating a new account needs an invitation code for now; see [Connect Octavo](connect-models/octavo.md);
   - An **API key** from a model provider (Anthropic, OpenAI, Google, DeepSeek, Zhipu, Moonshot, and others; Pine has many providers built in);
-  - An **Octavo key**: Octavo is Aldine's official inference service, currently in closed beta; see [Connect Octavo](connect-models/octavo.md);
   - A subscription account that supports sign-in authorization (OAuth; just click sign in inside Pine);
   - A self-hosted or third-party **compatible endpoint** (you need its address and key; add it with a custom provider).
 - **A network connection that can reach the model service you choose.** Some providers need a proxy in some regions, so first make sure you can open the provider's website. A proxy has to be set in Pine itself; see **Use a proxy** in the [Settings reference](configuration/settings.md).
@@ -36,7 +36,7 @@ Not sure which chip your Mac has? Click the Apple menu in the top-left corner â†
 ### About data and privacy
 
 - Projects, sessions, and files are stored on your computer.
-- Your conversations with the model are sent to **the model provider you choose**. Pine doesn't relay them through its own servers. When you use an Octavo model, the provider you chose is Aldine, and your conversations are sent to Aldine's Octavo service. Pick providers according to your needs, and don't give the agent files that shouldn't leave your machine.
+- Your conversations with the model are sent to **the model provider you choose**. Pine doesn't relay them through its own servers. When you use Octavo's models or web search, the provider you chose is Aldine, and your conversations or searches are sent to Aldine's Octavo service. Pine works without signing in to an Aldine Account too. Pick providers according to your needs, and don't give the agent files that shouldn't leave your machine.
 
 ## Download the installer
 

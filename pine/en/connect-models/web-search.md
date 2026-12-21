@@ -1,12 +1,31 @@
 ---
-title: "Web search and fetching (TinyFish)"
-description: "Get a TinyFish key so Pine can search and fetch web pages."
+title: "Web search and fetching"
+description: "Choose Octavo, Parallel or TinyFish so Pine can search and fetch web pages."
 order: 3
 ---
 
-# Web search and fetching (TinyFish)
+# Web search and fetching
 
-Models can't browse the web on their own. To let Pine's AI **search the web and read page contents**, you also need a **TinyFish** API key. This step is optional, but strongly recommended.
+Models can't browse the web on their own. To let Pine's AI **search the web and read page contents**, you need a web search service. This step is optional, but strongly recommended.
+
+## Choose a service
+
+| Service | What it needs |
+| --- | --- |
+| **Octavo by Aldine** | Signing in to an Aldine Account, with no key; searches count towards your plan's allowance, like conversations |
+| **Parallel** | Your own Parallel API key |
+| **TinyFish** | Your own TinyFish API key |
+
+- **Already signed in to an Aldine Account**: if you haven't added another key, Pine uses Octavo automatically and there is nothing to set up. To sign in, see [Connect Octavo](octavo.md).
+- **Using your own key**: get a key with the steps below, then [enter it in Pine](#set-it-up-in-pine). Until you choose a service, Pine uses a saved key first.
+- **Added a TinyFish key earlier**: it keeps working, with nothing to set up again.
+
+## Get a Parallel key
+
+- Open [platform.parallel.ai](https://platform.parallel.ai), sign up or sign in, then create an API key and copy it.
+- For prices, free allowances and limits, see [Parallel's website](https://parallel.ai).
+
+## Get a TinyFish key
 
 **Step 1: Sign up and sign in**
 
@@ -30,7 +49,9 @@ Models can't browse the web on their own. To let Pine's AI **search the web and 
 
 ![TinyFish API keys page](../../images/getting-started/tinyfish-api-key.webp)
 
-**Step 4: Enter it in Pine**
+## Set it up in Pine
+
+**Step 1: Open the agent settings**
 
 - Click the gear **Open Pine settings** at the top right of Pine (①):
 
@@ -40,17 +61,19 @@ Click **Agent** on the left (②):
 
 ![Agent on the left of Pine Settings](../../images/getting-started/pine-tf-02-agent-tab.webp)
 
-Scroll to the **Tools** group, find the **Web search** row (its description ends with *Add an API key to use it.*), and click **Add key** before its switch (③):
+**Step 2: Choose the service and save**
 
-![Web search and Add key](../../images/getting-started/pine-tf-03-add-key.webp)
+- Scroll to the **Tools** group, find the **Web search** row, and click **Add key** before its switch; when a service is already in use, the button says **Change**.
+- In the **Set up web search** dialog, choose **Parallel**, **TinyFish** or **Octavo by Aldine** under **Service**.
+- For Parallel or TinyFish, paste the key under **API key**. Octavo needs no key, but you can choose it only while signed in to an Aldine Account.
+- Click **Save**.
 
-In the **Set TinyFish API key** dialog, paste the key (④) and click **Save key** (⑤):
+After saving, the row's description ends with the service in use, such as *Using TinyFish.*, and the AI can search and read web pages. Try it: in a session, ask "Search for today's news about something and summarize it."
 
-![Set TinyFish API key dialog](../../images/getting-started/pine-tf-04-enter-key.webp)
+## Changing the service, and other notes
 
-After saving, the description ends with *Key added.*, and the AI can use web search and page fetching. Try it: in a session, ask "Search for today's news about something and summarize it."
-
-- TinyFish states that Search and Fetch have a free allowance, with a requests-per-minute limit on the free tier. For exact allowances and prices, see the [TinyFish docs](https://docs.tinyfish.ai/search-api) and its pricing page.
-- To change the key later, go back to the same place and click **Change key**.
-- To keep the agent off the web for a while, turn off the **Web search** row's switch; it applies from your next message. The same group lets you switch off other tools too, such as shell commands and computer use.
-- The same security rule as any API key applies: don't share it. If it leaks, click **Regenerate key** on TinyFish's API Keys page and enter the new key in Pine.
+- **Changing the service or key**: go back to the same place and click **Change**. Each service keeps its own key, so to switch back to one you used before, leave the key empty and save.
+- **After signing out of your Aldine Account**: if you chose Octavo, web search stops until you sign in again or choose another service here; Pine does not switch to a saved key by itself.
+- **Keeping the agent off the web for a while**: turn off the **Web search** row's switch; it applies from your next message. The same group lets you switch off other tools too, such as shell commands and computer use.
+- **TinyFish's allowance**: TinyFish states that Search and Fetch have a free allowance, with a requests-per-minute limit on the free tier. For exact allowances and prices, see the [TinyFish docs](https://docs.tinyfish.ai/search-api) and its pricing page.
+- **Key safety**: don't share your API key. If your TinyFish key leaks, click **Regenerate key** on its API Keys page and enter the new key in Pine.
