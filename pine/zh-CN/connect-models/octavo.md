@@ -50,7 +50,7 @@ order: 2
 
 **Pine 设置 → Octavo → 可用模型（Available models）** 按用途列出你能用的全部模型。模型有增减时，列表会自动更新：Pine 会在启动时，以及打开模型列表或设置时重新检查。有些模型只用于起标题、审批这类工作，不会出现在对话的模型菜单里。如果某个模型的供应商会把内容保留一段时间，模型下方会注明。
 
-网页搜索也可以使用 Octavo，见[网页搜索与抓取](web-search.md)；图像、视频和 Decisions 模型见[图片/视频生成与自动审批](media-generation.md)。
+网页搜索也可以使用 Octavo，见[网页搜索与抓取](web-search.md)；图像和 Decisions 模型见[图片/视频生成与自动审批](media-generation.md)。
 
 ## 套餐
 

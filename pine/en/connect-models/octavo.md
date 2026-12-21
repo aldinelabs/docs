@@ -50,7 +50,7 @@ Under **Manage providers and models**, it is listed as **Octavo (Aldine Account)
 
 **Pine Settings → Octavo → Available models** lists every model you can use, by kind. When models are added or removed, the list updates by itself: Pine checks again when it starts and when you open a model list or Settings. Some models are only for work such as titles and approvals and don't appear in a conversation's Model menu. If a model's provider keeps content for a time, a note below the model says so.
 
-Web search can use Octavo as well; see [Web search and fetching](web-search.md). For image, video and Decisions models, see [Image and video generation, and automatic approval](media-generation.md).
+Web search can use Octavo as well; see [Web search and fetching](web-search.md). For image and Decisions models, see [Image and video generation, and automatic approval](media-generation.md).
 
 ## Plans
 

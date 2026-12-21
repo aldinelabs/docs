@@ -1,6 +1,6 @@
 ---
 title: "图片/视频生成与自动审批"
-description: "用 Octavo 或 OpenRouter 启用图片生成、视频生成和自动审批的筛选模型。"
+description: "用 Octavo 或 OpenRouter 启用图片生成和自动审批的筛选模型，用 OpenRouter 启用视频生成。"
 order: 4
 ---
 
@@ -18,11 +18,11 @@ Pine 里的下面几项，可以使用 **Octavo** 或 **OpenRouter** 的模型�
 
 ## 使用 Octavo
 
-登录 Aldine 账户后，不需要密钥就能使用 Octavo 提供的图像、视频和 Decisions 模型，用量计入套餐的每周用量，用完后使用用量包里的点数。登录方法见[连接 Octavo](octavo.md)。
+登录 Aldine 账户后，不需要密钥就能使用 Octavo 提供的图像和 Decisions 模型，用量计入套餐的每周用量，用完后使用用量包里的点数。登录方法见[连接 Octavo](octavo.md)。
 
 - 没有选择过模型，也没有连接 OpenRouter 时，图像生成和 Decisions 初筛会自动使用 Octavo 的默认模型。
-- 视频生成模型不会自动选择。Octavo 提供视频模型时，可以在 **Pine 设置（Pine Settings）→ 模型（Models）→ 视频生成模型（Video generation model）** 中选用。
-- 想指定模型，在同一页点对应一行的 **选择模型（Choose model）**，Octavo 的模型排在最前面。如果模型的供应商会把提示词和生成的内容保留一段时间，模型下方会注明。
+- Octavo 目前没有视频模型，生成视频请使用 OpenRouter。
+- 想指定模型，在 **Pine 设置（Pine Settings）→ 模型（Models）** 点对应一行的 **选择模型（Choose model）**，Octavo 的模型排在最前面。如果模型的供应商会把提示词和生成的内容保留一段时间，模型下方会注明。
 
 如果 Octavo 已经满足你的需要，下面的 OpenRouter 步骤可以跳过。
 

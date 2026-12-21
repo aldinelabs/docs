@@ -1,6 +1,6 @@
 ---
 title: "Image and video generation, and automatic approval"
-description: "Use Octavo or OpenRouter to enable image generation, video generation, and the automatic-approval screening model."
+description: "Use Octavo or OpenRouter to enable image generation and the automatic-approval screening model, and OpenRouter for video generation."
 order: 4
 ---
 
@@ -18,11 +18,11 @@ Image generation has another option: if you subscribe to ChatGPT, you can make p
 
 ## Use Octavo
 
-Once you are signed in to an Aldine Account, you can use the image, video and Decisions models Octavo offers without a key. They use your plan's weekly allowance, and then your Usage Credits. To sign in, see [Connect Octavo](octavo.md).
+Once you are signed in to an Aldine Account, you can use the image and Decisions models Octavo offers without a key. They use your plan's weekly allowance, and then your Usage Credits. To sign in, see [Connect Octavo](octavo.md).
 
 - If you haven't picked a model and OpenRouter isn't connected, image generation and Decisions screening use Octavo's default model automatically.
-- A video generation model is never picked automatically. When Octavo offers video models, choose one under **Pine Settings → Models → Video generation model**.
-- To pick a model yourself, click **Choose model** on its row on the same page; Octavo's models come first. If a model's provider keeps prompts and results for a time, a note below the model says so.
+- Octavo has no video models for now; use OpenRouter to generate video.
+- To pick a model yourself, click **Choose model** on its row under **Pine Settings → Models**; Octavo's models come first. If a model's provider keeps prompts and results for a time, a note below the model says so.
 
 If Octavo covers what you need, you can skip the OpenRouter steps below.
 
