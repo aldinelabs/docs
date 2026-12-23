@@ -2,6 +2,7 @@ import { cn } from 'cn';
 import { LanguagesIcon, SearchIcon } from 'lucide-react';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { BubbleMenu, type BubbleMenuItem } from '@/components/react-bits/BubbleMenu';
+import GradualBlur from '@/components/react-bits/GradualBlur';
 import { Button } from '@/components/ui/button';
 import { Kbd } from '@/components/ui/kbd';
 import { ACCOUNT_URL, MAIN_URL } from '@/consts';
@@ -89,6 +90,15 @@ export function Header({ locale, alternates }: Props) {
 
 	return (
 		<div className={cn(container, 'flex h-16 items-center gap-6')}>
+			{/* As on the main site: React Bits' Soft preset, the component's defaults and a 60% tint of the page's color. */}
+			<GradualBlur
+				target="page"
+				position="top"
+				height="var(--header-blur)"
+				tint="color-mix(in srgb, var(--background) 60%, transparent)"
+				autoHide
+				zIndex={-1}
+			/>
 			<a href={main('/')} aria-label={text.home} className="-ml-1 flex rounded-lg p-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/30">
 				<Logo className="h-7" />
 			</a>

@@ -338,13 +338,15 @@
  * Documentation pages.
  */
 
-/* Pages scroll under the header, blurred less and less towards its lower edge. */
-.header-blur {
-	background: linear-gradient(to bottom, color-mix(in oklch, var(--background) 92%, transparent) calc(100% - 2rem), transparent);
-	-webkit-backdrop-filter: blur(12px);
-	backdrop-filter: blur(12px);
-	-webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5rem), transparent);
-	mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5rem), transparent);
+/* How far the blur behind the header reaches: over the page bar too, where there is one. */
+header {
+	--header-blur: 6rem;
+
+	@media (width < 64rem) {
+		&:has([data-page-bar]) {
+			--header-blur: 8.5rem;
+		}
+	}
 }
 
 /* The open menu covers the page bar as well. */
