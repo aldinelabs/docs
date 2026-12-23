@@ -54,18 +54,19 @@ Web search can use Octavo as well; see [Web search and fetching](web-search.md).
 
 ## Plans
 
-Octavo has three plans, **Free**, **Plus** and **Pro**. Compare and change them under **Pine Settings → Octavo → Plan**:
+Octavo has four plans, **Free**, **Plus**, **Pro** and **Max**. Compare and change them under **Pine Settings → Octavo → Plan**:
 
 | Plan | Weekly usage | Sub-sessions at the same time |
 | --- | --- | --- |
 | **Free** | Basic usage | 1 |
 | **Plus** | 10x the usage of Free | 3 |
 | **Pro** | 20x the usage of Free | 8 |
+| **Max** | 40x the usage of Free | 16 |
 
 > [!NOTE]
 > What each plan includes, its price and its limits come from Octavo and can change; what Pine shows is current. The currency and any tax depend on your country and are shown before you pay.
 
-Paid plans renew every month and can be cancelled at any time. To change your plan:
+Paid plans renew every month and can be cancelled at any time. To change your plan (shown for Plus and Pro; any two paid plans work the same way):
 
 - **Subscribe**: on Free, click **Choose Plus** or **Choose Pro** and pay on the page that opens in your browser.
 - **Upgrade**: on Plus, click **Upgrade to Pro**. Pine shows the exact amount first; **Pay** charges the difference for the rest of the month to your saved payment method, and Pro starts within about a minute.
@@ -99,7 +100,7 @@ In a conversation on one of your Aldine Account's Octavo models, the agent knows
 
 - When as many sub-sessions are running as your plan allows, the others wait in line, showing **This sub-session is waiting for its turn.**, and start by themselves. You don't need to do anything.
 - When as many requests are running as your plan allows, a reply waits in the same way and then continues by itself.
-- When you name no model, sub-sessions use the conversation's own model on Pro, and Octavo's default model on Free and Plus.
+- When you name no model, sub-sessions use the conversation's own model on Pro and Max, and Octavo's default model on Free and Plus.
 
 Conversations on other services' models have none of these limits.
 
