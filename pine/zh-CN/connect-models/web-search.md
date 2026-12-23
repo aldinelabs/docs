@@ -56,26 +56,26 @@ order: 3
 
 **第 1 步：打开智能体设置**
 
-- 点 Pine 右上角的齿轮 **打开 Pine 设置（Open Pine settings）**，或按 `Cmd/Ctrl + ,`。
-- 在左侧点 **智能体（Agent）**（①）下面的 **工具（Tools）**，找到 **网页搜索（Web search）** 一行。
+- 点 Pine 右上角的齿轮 **打开 Pine 设置**，或按 `Cmd/Ctrl + ,`。
+- 在左侧点 **智能体**（①）下面的 **工具**，找到 **网页搜索** 一行。
 
-![Pine 设置里的“网页搜索（Web search）”一行](../../images/zh-CN/web-search-row.webp)
+![Pine 设置里的“网页搜索”一行](../../images/zh-CN/web-search-row.webp)
 
 **第 2 步：选择服务并保存**
 
-- 点开关前的 **添加密钥（Add key）**（②）；已经在使用某个服务时，这个按钮是 **更改（Change）**。
-- 在 **设置网页搜索（Set up web search）** 对话框的 **服务（Service）** 里选择 **Parallel**、**TinyFish** 或 **Octavo by Aldine**。
-- 使用 Parallel 或 TinyFish 时，在 **API 密钥（API key）** 里粘贴密钥。使用 Octavo 不需要密钥，但要先登录 Aldine 账户才能选择。
-- 点 **保存（Save）**。
+- 点开关前的 **添加密钥**（②）；已经在使用某个服务时，这个按钮是 **更改**。
+- 在 **设置网页搜索** 对话框的 **服务** 里选择 **Parallel**、**TinyFish** 或 **Octavo by Aldine**。
+- 使用 Parallel 或 TinyFish 时，在 **API 密钥** 里粘贴密钥。使用 Octavo 不需要密钥，但要先登录 Aldine 账户才能选择。
+- 点 **保存**。
 
-![“设置网页搜索（Set up web search）”对话框](../../images/zh-CN/web-search-dialog.webp)
+![“设置网页搜索”对话框](../../images/zh-CN/web-search-dialog.webp)
 
-保存后，这一行的说明末尾会写明正在使用的服务，例如 *正在使用 TinyFish。（Using TinyFish.）*，AI 就可以搜索和读取网页了。试一下：在会话里问"搜索一下今天的某条新闻并总结"。
+保存后，这一行的说明末尾会写明正在使用的服务，例如 *正在使用 TinyFish。*，AI 就可以搜索和读取网页了。试一下：在会话里问"搜索一下今天的某条新闻并总结"。
 
 ## 更换服务与注意事项
 
-- **更换服务或密钥**：回到同一位置点 **更改（Change）**。每个服务各自保存自己的密钥，换回以前用过的服务时，密钥留空直接保存即可。
+- **更换服务或密钥**：回到同一位置点 **更改**。每个服务各自保存自己的密钥，换回以前用过的服务时，密钥留空直接保存即可。
 - **退出 Aldine 账户后**：如果你选择的是 Octavo，网页搜索会停用，直到重新登录或在这里换成其他服务；Pine 不会自动改用已保存的密钥。
-- **暂时不让智能体上网**：关掉 **网页搜索（Web search）** 一行的开关即可，从下一条消息起生效；同一组里也可以分别关闭终端命令、电脑操作等其他工具。
+- **暂时不让智能体上网**：关掉 **网页搜索** 一行的开关即可，从下一条消息起生效；同一组里也可以分别关闭终端命令、电脑操作等其他工具。
 - **TinyFish 的额度**：官方说明 Search 与 Fetch 有免费额度，免费档有每分钟请求数限制，具体额度和价格以 [TinyFish 文档](https://docs.tinyfish.ai/search-api)和定价页为准。
 - **密钥安全**：不要把 API Key 发给别人。如果 TinyFish 的 Key 泄露，在它的 API Keys 页面点 **Regenerate key** 重新生成，再把新 Key 填进 Pine。

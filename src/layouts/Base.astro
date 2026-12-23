@@ -34,7 +34,6 @@ const alternates = given ?? Object.fromEntries(locales.map((l) => [l, localize(p
 			>{text.skip}</a
 		>
 		<header class="sticky top-0 z-40">
-			<div class="header-blur pointer-events-none absolute inset-x-0 top-0 -bottom-6 -z-1" aria-hidden="true"></div>
 			<Header client:load locale={locale} alternates={alternates} />
 			<slot name="bar" />
 		</header>

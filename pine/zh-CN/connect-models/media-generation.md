@@ -10,7 +10,7 @@ Pine 里的下面几项，可以使用 **Octavo** 或 **OpenRouter** 的模型�
 
 - **图片生成**
 - **视频生成**
-- 自动审批里的 **Decisions 初筛模型（Decisions screening model）**
+- 自动审批里的 **Decisions 初筛模型**
 
 如果你只聊天、处理文件，可以跳过这一页。
 
@@ -22,7 +22,7 @@ Pine 里的下面几项，可以使用 **Octavo** 或 **OpenRouter** 的模型�
 
 - 没有选择过模型，也没有连接 OpenRouter 时，图像生成和 Decisions 初筛会自动使用 Octavo 的默认模型。
 - Octavo 目前没有视频模型，生成视频请使用 OpenRouter。
-- 想指定模型，在 **Pine 设置（Pine Settings）→ 模型（Models）** 点对应一行的 **选择模型（Choose model）**，Octavo 的模型排在最前面。如果模型的供应商会把提示词和生成的内容保留一段时间，模型下方会注明。
+- 想指定模型，在 **Pine 设置 → 模型** 点对应一行的 **选择模型**，Octavo 的模型排在最前面。如果模型的供应商会把提示词和生成的内容保留一段时间，模型下方会注明。
 
 如果 Octavo 已经满足你的需要，下面的 OpenRouter 步骤可以跳过。
 
@@ -112,38 +112,38 @@ OpenRouter 是一个统一的模型接入平台：一个账号、一个 Key，�
 
 **第 1 步：看看现在的状态**
 
-- 点 Pine 右上角齿轮 **打开 Pine 设置（Open Pine settings）**，在左侧点 **模型（Models）**（①）。
-- 下面的 **图像生成模型（Image generation model）**（②）和 **视频生成模型（Video generation model）**（③）此时会提示还没有可用的服务（已经可以使用 Octavo 的同类模型时不会提示）。提示里的“管理服务或模型”是链接，点它会直接打开第 2 步的服务列表：
+- 点 Pine 右上角齿轮 **打开 Pine 设置**，在左侧点 **模型**（①）。
+- 下面的 **图像生成模型**（②）和 **视频生成模型**（③）此时会提示还没有可用的服务（已经可以使用 Octavo 的同类模型时不会提示）。提示里的“管理服务或模型”是链接，点它会直接打开第 2 步的服务列表：
 
-![“模型（Models）”设置页：OpenRouter 尚未配置](../../images/zh-CN/media-models.webp)
+![“模型”设置页：OpenRouter 尚未配置](../../images/zh-CN/media-models.webp)
 
 **第 2 步：添加提供商**
 
-- 关闭设置，点输入框右下角的 **选择模型（Choose model）** → **浏览所有模型…（Browse all models…）** → **管理服务或模型（Manage providers and models）**。
+- 关闭设置，点输入框右下角的 **选择模型** → **浏览所有模型…** → **管理服务或模型**。
 - 在搜索框输入 `openrouter`（①），点出现的 **OpenRouter**（②）：
 
 ![搜索 OpenRouter](../../images/zh-CN/provider-openrouter.webp)
 
 **第 3 步：选择认证方式**
 
-- **连接 OpenRouter（Connect OpenRouter）** 对话框里有两种方式：**OpenRouter API key**（①）和 **Sign in with OpenRouter**。
-- 这里以 API key 为例，选中后点 **继续（Continue）**（②）：
+- **连接 OpenRouter** 对话框里有两种方式：**OpenRouter API key**（①）和 **Sign in with OpenRouter**。
+- 这里以 API key 为例，选中后点 **继续**（②）：
 
 ![选择 OpenRouter API key](../../images/zh-CN/openrouter-method.webp)
 
 **第 4 步：粘贴 Key**
 
-- 在 **Enter OpenRouter API key** 里粘贴刚才复制的 Key（①），点 **继续（Continue）**（②）：
+- 在 **Enter OpenRouter API key** 里粘贴刚才复制的 Key（①），点 **继续**（②）：
 
 ![粘贴 OpenRouter API Key](../../images/zh-CN/openrouter-key.webp)
 
 连接成功后：
 
-- 回到 **Pine 设置（Pine Settings） → 模型（Models）**，点 **图像生成模型（Image generation model）** / **视频生成模型（Video generation model）** 旁边的 **选择模型（Choose model）**，选用 OpenRouter 上的图片、视频模型。
+- 回到 **Pine 设置 → 模型**，点 **图像生成模型** / **视频生成模型** 旁边的 **选择模型**，选用 OpenRouter 上的图片、视频模型。
 - 之后在会话里让 AI 生成图片即可。
 
 - 视频、图片生成按次计费，价格因模型而异，选模型前请在 OpenRouter 的模型页面确认单价。
-- 想换 Key：回到 **管理服务或模型（Manage providers and models）**，对 OpenRouter 重新走一遍上面的第 3、4 步。
+- 想换 Key：回到 **管理服务或模型**，对 OpenRouter 重新走一遍上面的第 3、4 步。
 
 ## 用 ChatGPT 订阅生成图片
 
@@ -151,14 +151,14 @@ OpenRouter 是一个统一的模型接入平台：一个账号、一个 Key，�
 
 **第 1 步：登录 OpenAI Codex**
 
-- 点输入框右下角的 **选择模型（Choose model）** → **浏览所有模型…（Browse all models…）** → **管理服务或模型（Manage providers and models）**。
+- 点输入框右下角的 **选择模型** → **浏览所有模型…** → **管理服务或模型**。
 - 搜索 `codex`，选中 **OpenAI Codex**，按提示用你的 ChatGPT 账号登录。
 
 **第 2 步：选用 GPT Image**
 
-- 打开 **Pine 设置（Pine Settings） → 模型（Models）**，点 **图像生成模型（Image generation model）** 旁边的 **选择模型（Choose model）**。
-- 在 **ChatGPT** 分组里选 **GPT Image**。这一行写着 *ChatGPT 订阅里的最新模型 · 消耗 Codex 用量（Newest model on your ChatGPT plan · uses Codex usage）*。
-- 还没登录 OpenAI Codex 时，这一行是灰色的，并提示 *登录 OpenAI Codex 后即可使用（Sign in to OpenAI Codex to use it）*，完成第 1 步后就能选了。
+- 打开 **Pine 设置 → 模型**，点 **图像生成模型** 旁边的 **选择模型**。
+- 在 **ChatGPT** 分组里选 **GPT Image**。这一行写着 *ChatGPT 订阅里的最新模型 · 消耗 Codex 用量*。
+- 还没登录 OpenAI Codex 时，这一行是灰色的，并提示 *登录 OpenAI Codex 后即可使用*，完成第 1 步后就能选了。
 
 选好以后，在会话里让 AI 生成图片即可。审批卡片会注明这张图走的是 ChatGPT 订阅。
 
