@@ -10,6 +10,9 @@ export default defineConfig({
 	site: process.env.SITE_URL || 'http://localhost:4321',
 	output: 'static',
 	trailingSlash: 'ignore',
+	// Astro's own folder, /_astro, is kept by browsers for a year on EdgeOne, even a 404 from the
+	// minute in which a release is still being copied. edgeone.json has this one checked on each visit.
+	build: { assets: 'assets' },
 	integrations: [
 		react(),
 		sitemap({
