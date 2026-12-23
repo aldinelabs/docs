@@ -68,7 +68,7 @@ For title generation, approval, prompt optimization and live translation, if you
 The official service that adds to Pine, used by signing in to an Aldine Account, with no key. For the steps, the plans and common problems, see [Connect Octavo](../connect-models/octavo.md).
 
 - **Aldine Account**: **Sign in**, **Manage account** or **Sign out**.
-- **Plan**: your present plan and its **Weekly allowance**, with the share used, the reset and what the usage went to; **Refresh** fetches them again. Below, compare Free, Plus and Pro, and subscribe, upgrade, switch to a smaller plan or resume a subscription; **Manage subscription** is for cancelling and replacing the payment method.
+- **Plan**: your present plan and its **Weekly allowance**, with the share used, the reset and what the usage went to; **Refresh** fetches them again. Below, compare Free, Plus, Pro and Max, and subscribe, upgrade, switch to a smaller plan or resume a subscription; **Manage subscription** is for cancelling and replacing the payment method.
 - **Usage Credits**: the credits left, those that expire next, and the packs you can buy.
 - **Available models**: the models your account can use, kept up to date automatically. **Use setup** switches Pine's work to the models Octavo recommends, after listing them first.
 - **Key**: shown only if you saved an Octavo key earlier; see its usage, **Replace key** or **Disconnect Octavo**.
