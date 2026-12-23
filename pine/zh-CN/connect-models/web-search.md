@@ -6,7 +6,10 @@ order: 3
 
 # 网页搜索与抓取
 
-模型本身不能上网。要让 Pine 的 AI 能**搜索网页、读取网页内容**，需要一个网页搜索服务。这一步可选，但强烈建议完成。
+模型本身不能上网。要让 Pine 的 AI 能**搜索网页、读取网页内容**，需要一个网页搜索服务。
+
+> [!TIP]
+> 已经[登录 Octavo](../octavo/index.md) 的话，网页搜索已经可以用了，不需要再做任何设置。下面的步骤适合想用自己的 Parallel 或 TinyFish 密钥的人。
 
 ## 选择服务
 
@@ -16,7 +19,7 @@ order: 3
 | **Parallel** | 你自己的 Parallel API 密钥 |
 | **TinyFish** | 你自己的 TinyFish API 密钥 |
 
-- **已经登录 Aldine 账户**：没有添加过其他密钥时，Pine 会自动使用 Octavo，不需要再设置。登录方法见[连接 Octavo](octavo.md)。
+- **已经登录 Aldine 账户**：没有添加过其他密钥时，Pine 会自动使用 Octavo，不需要再设置。登录方法见[开始使用 Octavo](../octavo/index.md)。
 - **使用自己的密钥**：先按下面的步骤获取密钥，再[填进 Pine](#在-pine-里设置)。没有选择过服务时，Pine 会优先使用已保存的密钥。
 - **以前填过 TinyFish 密钥**：继续有效，不需要重新设置。
 
@@ -53,20 +56,19 @@ order: 3
 
 **第 1 步：打开智能体设置**
 
-- 点 Pine 右上角的齿轮 **打开 Pine 设置（Open Pine settings）**（①）：
+- 点 Pine 右上角的齿轮 **打开 Pine 设置（Open Pine settings）**，或按 `Cmd/Ctrl + ,`。
+- 在左侧点 **智能体（Agent）**（①）下面的 **工具（Tools）**，找到 **网页搜索（Web search）** 一行。
 
-![Pine 右上角的设置按钮](../../images/getting-started/pine-tf-01-settings.webp)
-
-在左侧点 **智能体（Agent）**（②）：
-
-![Pine 设置（Pine Settings）左侧的“智能体（Agent）”](../../images/getting-started/pine-tf-02-agent-tab.webp)
+![Pine 设置里的“网页搜索（Web search）”一行](../../images/zh-CN/web-search-row.webp)
 
 **第 2 步：选择服务并保存**
 
-- 滚动到 **工具（Tools）** 一组，找到 **网页搜索（Web search）** 一行，点开关前的 **添加密钥（Add key）**；已经在使用某个服务时，这个按钮是 **更改（Change）**。
+- 点开关前的 **添加密钥（Add key）**（②）；已经在使用某个服务时，这个按钮是 **更改（Change）**。
 - 在 **设置网页搜索（Set up web search）** 对话框的 **服务（Service）** 里选择 **Parallel**、**TinyFish** 或 **Octavo by Aldine**。
 - 使用 Parallel 或 TinyFish 时，在 **API 密钥（API key）** 里粘贴密钥。使用 Octavo 不需要密钥，但要先登录 Aldine 账户才能选择。
 - 点 **保存（Save）**。
+
+![“设置网页搜索（Set up web search）”对话框](../../images/zh-CN/web-search-dialog.webp)
 
 保存后，这一行的说明末尾会写明正在使用的服务，例如 *正在使用 TinyFish。（Using TinyFish.）*，AI 就可以搜索和读取网页了。试一下：在会话里问"搜索一下今天的某条新闻并总结"。
 

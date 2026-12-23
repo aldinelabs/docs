@@ -18,7 +18,7 @@ Pine 里的下面几项，可以使用 **Octavo** 或 **OpenRouter** 的模型�
 
 ## 使用 Octavo
 
-登录 Aldine 账户后，不需要密钥就能使用 Octavo 提供的图像和 Decisions 模型，用量计入套餐的每周用量，用完后使用用量包里的点数。登录方法见[连接 Octavo](octavo.md)。
+登录 Aldine 账户后，不需要密钥就能使用 Octavo 提供的图像和 Decisions 模型，用量计入套餐的每周用量，用完后使用用量包里的点数。登录方法见[开始使用 Octavo](../octavo/index.md)。
 
 - 没有选择过模型，也没有连接 OpenRouter 时，图像生成和 Decisions 初筛会自动使用 Octavo 的默认模型。
 - Octavo 目前没有视频模型，生成视频请使用 OpenRouter。
@@ -113,29 +113,29 @@ OpenRouter 是一个统一的模型接入平台：一个账号、一个 Key，�
 **第 1 步：看看现在的状态**
 
 - 点 Pine 右上角齿轮 **打开 Pine 设置（Open Pine settings）**，在左侧点 **模型（Models）**（①）。
-- 下面的 **图像生成模型（Image generation model）**（②）和 **视频生成模型（Video generation model）**（③）此时会提示还没有可用的服务（已经可以使用 Octavo 的同类模型时不会提示）。新版本里，图像生成模型的提示是 *在“管理服务或模型”中添加 OpenRouter 的 API 密钥，或登录 OpenAI Codex，就能开始生成图片。*，视频生成模型的提示是 *尚未配置 OpenRouter（OpenRouter is not configured yet）*。提示里的“管理服务或模型”是链接，点它会直接打开第 2 步的服务列表：
+- 下面的 **图像生成模型（Image generation model）**（②）和 **视频生成模型（Video generation model）**（③）此时会提示还没有可用的服务（已经可以使用 Octavo 的同类模型时不会提示）。提示里的“管理服务或模型”是链接，点它会直接打开第 2 步的服务列表：
 
-![“模型（Models）”设置页：OpenRouter 尚未配置](../../images/getting-started/pine-or-01-models.webp)
+![“模型（Models）”设置页：OpenRouter 尚未配置](../../images/zh-CN/media-models.webp)
 
 **第 2 步：添加提供商**
 
 - 关闭设置，点输入框右下角的 **选择模型（Choose model）** → **浏览所有模型…（Browse all models…）** → **管理服务或模型（Manage providers and models）**。
 - 在搜索框输入 `openrouter`（①），点出现的 **OpenRouter**（②）：
 
-![搜索 OpenRouter](../../images/getting-started/pine-or-02-search.webp)
+![搜索 OpenRouter](../../images/zh-CN/provider-openrouter.webp)
 
 **第 3 步：选择认证方式**
 
 - **连接 OpenRouter（Connect OpenRouter）** 对话框里有两种方式：**OpenRouter API key**（①）和 **Sign in with OpenRouter**。
 - 这里以 API key 为例，选中后点 **继续（Continue）**（②）：
 
-![选择 OpenRouter API key](../../images/getting-started/pine-or-03-method.webp)
+![选择 OpenRouter API key](../../images/zh-CN/openrouter-method.webp)
 
 **第 4 步：粘贴 Key**
 
 - 在 **Enter OpenRouter API key** 里粘贴刚才复制的 Key（①），点 **继续（Continue）**（②）：
 
-![粘贴 OpenRouter API Key](../../images/getting-started/pine-or-04-key.webp)
+![粘贴 OpenRouter API Key](../../images/zh-CN/openrouter-key.webp)
 
 连接成功后：
 

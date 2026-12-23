@@ -1,12 +1,19 @@
 ---
 title: "Settings reference"
-description: "Every option in the General, Appearance, Models, Octavo, Agent, User profile, Multiple users, Projects and About sections of Pine Settings."
+description: "Every option in the General, Appearance, User profile, Models, Octavo, Agent, Projects, Multiple users and About sections of Pine Settings."
 order: 1
 ---
 
 # Settings reference
 
-Click the gear in the title bar, or press `Mod + ,`, to open **Pine Settings**. The sections are covered one by one below. **Remote control** has more to it and has pages of its own: [Remote control](remote.md) and [WeChat remote](wechat.md).
+Click the gear in the title bar, or press `Mod + ,`, to open **Pine Settings**.
+
+- **The menu on the left** lists every section and the groups inside it. On the right is one continuous page, from **General** down to **About**: choosing an item in the menu goes there, and as you scroll the menu marks where you are. A phone shows the list of sections first, then one section at a time.
+- **Search settings** is at the bottom of the menu. Type what you are looking for, and matching sections and single settings take the menu's place; choose one (Enter takes the first) to go straight to it. `Esc` or the × clears the search.
+
+![Searching Pine Settings for “approval”](../../images/en/settings-search.webp)
+
+The sections are covered one by one below, in the menu's order. **Remote control** has more to it and has pages of its own: [Remote control](remote.md) and [WeChat remote](wechat.md).
 
 ## General
 
@@ -44,9 +51,22 @@ Click the gear in the title bar, or press `Mod + ,`, to open **Pine Settings**. 
 - **Transcript style** (under **Reading**): **Standard** or **Verbose**; Standard by default. Standard folds the agent's work before each answer into a live summary, and Verbose shows every step as it happens; see [Working with sessions](sessions.md#transcript-style). It applies to every open window and does not affect the Orchestrator's conversation.
 - **Invert documents in dark mode**: in dark mode, PDFs, presentations and other documents open with inverted pages for easier reading at night.
 
+## User profile
+
+These details help Pine understand you. Changes save automatically and apply from the next message in every conversation.
+
+- **Name and pronouns**: type the name Pine should call you, and pick pronouns from the dropdown at the field's right end: **Not specified** (the default), **he/him**, **she/her**, **they/them** or **Custom**, which shows a text field below. Pine uses the pronouns when it refers to you in the third person, for example in documents or messages it writes for you.
+- **Communication style**: **Calm & professional**, **Neutral** or **Warm & friendly**.
+- **Technical background**: sets how Pine talks to you and what it asks you about. The plain-language explanations on approval cards follow it too.
+  - **General user**: Pine says in everyday words what it is doing, what came out and what that means for you, both in its replies and in the description of each command, without program names, abbreviations or internal steps; ask if you want the technical details. It makes the implementation choices itself and asks you only about things like your goals, your data, risks, budget, deadlines, sharing outside or deletion. Before a complex task, it first looks up how people in that field usually do it, and tells you in a sentence or two what it found and how that shapes its plan; simple or routine requests skip this step.
+  - **Professional user**: Pine gives technical details directly without over-explaining, and for key technical decisions such as architecture, tools or debugging strategy, it presents the options with its recommendation and lets you decide.
+- **Work style**: **Full takeover** (the default) has Pine drive the task itself and quote or summarize the parts of a file it discusses, so you don't need the file open beside the chat; **Collaborate** assumes you have the file open, so Pine points to sections, paragraphs or line numbers, keeps you in the loop and asks before key decisions. Automations always run as Full takeover.
+- **Other personal details**: your work, interests, preferences or current goals.
+- **Custom instructions**: additional ways you want Pine to work. Safety and approval rules still apply.
+
 ## Models
 
-To connect models, see [Connect models](../connect-models/index.md). These options choose the model new sessions start on and the models that do Pine's supporting work. Once you are signed in to an Aldine Account, Octavo's models come first in every model picker and are marked **Default**, **Light** or **Flagship**; work that uses an Octavo model has Aldine's logo to the left of its name:
+With Octavo, using the optimized setup after you sign in takes care of this section; see [Get started with Octavo](../octavo/index.md). To connect models with your own key, see [Connect other services](../connect-models/index.md). These options choose the model new sessions start on and the models that do Pine's supporting work. Once you are signed in to an Aldine Account, Octavo's models come first in every model picker and are marked **Default**, **Light** or **Flagship**; work that uses an Octavo model has Aldine's logo to the left of its name:
 
 - **Default model**: click **Choose model** to pick the model every new session starts on. You can still switch a new session to another model in its Model menu; that affects only that session, and the next one starts on the default again. It is **Not specified** by default: a new session then starts on the model you last picked in any session's Model menu, or with `.model` in WeChat; if you never picked one and are signed in to an Aldine Account, it starts on Octavo's default chat model. **Clear** goes back to that.
 - **Model catalogs**: **Refresh now** fetches the latest model lists from configured providers.
@@ -65,13 +85,13 @@ For title generation, approval, prompt optimization and live translation, if you
 
 ## Octavo
 
-The official service that adds to Pine, used by signing in to an Aldine Account, with no key. For the steps, the plans and common problems, see [Connect Octavo](../connect-models/octavo.md).
+The official service that adds to Pine, used by signing in to an Aldine Account, with no key. For the steps, see [Get started with Octavo](../octavo/index.md); for the plans, [Plans and usage](../octavo/plans.md); and for common problems, [Account and common problems](../octavo/account.md).
 
 - **Aldine Account**: **Sign in**, **Manage account** or **Sign out**.
 - **Plan**: your present plan and its **Weekly allowance**, with the share used, the reset and what the usage went to; **Refresh** fetches them again. Below, compare Free, Plus, Pro and Max, and subscribe, upgrade, switch to a smaller plan or resume a subscription; **Manage subscription** is for cancelling and replacing the payment method.
 - **Usage Credits**: the credits left, those that expire next, and the packs you can buy.
-- **Available models**: the models your account can use, kept up to date automatically. **Use setup** switches Pine's work to the models Octavo recommends, after listing them first.
-- **Key**: shown only if you saved an Octavo key earlier; see its usage, **Replace key** or **Disconnect Octavo**.
+- **Available models**: the models your account can use, kept up to date automatically. **Use setup** switches Pine's work to the models Octavo recommends, after listing them first. Supporting work that uses Octavo's default model moves to the new one by itself when Octavo changes it.
+- **Key**: shown only while an earlier Octavo key is still saved on this computer. Pine no longer uses it; **Remove key** deletes it.
 
 ## Agent
 
@@ -107,18 +127,13 @@ Choose what Pine can do. Each family of tools has its own switch, all on by defa
 
 Reading and editing files, the to-do list, the clock and asking you questions have no switch and are always available.
 
-## User profile
+## Projects
 
-These details help Pine understand you. Changes save automatically and apply from the next message in every conversation.
+Lists every project with the data Pine keeps for it (sessions, attachments, temporary files, search cache). Project folders themselves are never changed.
 
-- **Name and pronouns**: type the name Pine should call you, and pick pronouns from the dropdown at the field's right end: **Not specified** (the default), **he/him**, **she/her**, **they/them** or **Custom**, which shows a text field below. Pine uses the pronouns when it refers to you in the third person, for example in documents or messages it writes for you.
-- **Communication style**: **Calm & professional**, **Neutral** or **Warm & friendly**.
-- **Technical background**: sets how Pine talks to you and what it asks you about. The plain-language explanations on approval cards follow it too.
-  - **General user**: Pine says in everyday words what it is doing, what came out and what that means for you, both in its replies and in the description of each command, without program names, abbreviations or internal steps; ask if you want the technical details. It makes the implementation choices itself and asks you only about things like your goals, your data, risks, budget, deadlines, sharing outside or deletion. Before a complex task, it first looks up how people in that field usually do it, and tells you in a sentence or two what it found and how that shapes its plan; simple or routine requests skip this step.
-  - **Professional user**: Pine gives technical details directly without over-explaining, and for key technical decisions such as architecture, tools or debugging strategy, it presents the options with its recommendation and lets you decide.
-- **Work style**: **Full takeover** (the default) has Pine drive the task itself and quote or summarize the parts of a file it discusses, so you don't need the file open beside the chat; **Collaborate** assumes you have the file open, so Pine points to sections, paragraphs or line numbers, keeps you in the loop and asks before key decisions. Automations always run as Full takeover.
-- **Other personal details**: your work, interests, preferences or current goals.
-- **Custom instructions**: additional ways you want Pine to work. Safety and approval rules still apply.
+- **New Project** and **Edit**: name, icon, accent color (a row of round swatches; **Pine Default**, with a dashed edge, follows the Appearance setting, or pick a color of its own), default folder, and the access of additional context folders (**Read only** or **Read and write**).
+- **Clear temporary files**: deletes the project's temporary files.
+- **Clear attachments…**: deletes pasted images and long text. Earlier messages that reference them can no longer preview them; Pine asks before clearing.
 
 ## Multiple users
 
@@ -129,14 +144,6 @@ Desktop app only. Each person who shares this computer can have their own Pine, 
 - **Ask who's using Pine when it opens**: shown with more than one user, on by default. Pine opens on **Who's using Pine?**, where arrow keys or `1`–`9` pick a user; turned off, Pine opens as whoever used it last.
 
 Switching restarts Pine as that user, asking first if sessions are running or remote control is on. With more than one user, the user menu at the bottom of the sidebar, below the Aldine Account, and the tray menu can switch users too. Only the current user's automations and WeChat remote run.
-
-## Projects
-
-Lists every project with the data Pine keeps for it (sessions, attachments, temporary files, search cache). Project folders themselves are never changed.
-
-- **New Project** and **Edit**: name, icon, accent color (a row of round swatches; **Pine Default**, with a dashed edge, follows the Appearance setting, or pick a color of its own), default folder, and the access of additional context folders (**Read only** or **Read and write**).
-- **Clear temporary files**: deletes the project's temporary files.
-- **Clear attachments…**: deletes pasted images and long text. Earlier messages that reference them can no longer preview them; Pine asks before clearing.
 
 ## About
 

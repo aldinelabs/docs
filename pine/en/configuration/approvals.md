@@ -15,9 +15,15 @@ Each session has an approval mode at the bottom of the composer that decides whe
 | **Let Me Review** | Every risky action shows an approval card for you to decide |
 | **Auto Approve** | The approval model reviews first; you get a card only when it is unsure or thinks you should confirm |
 | **Autonomous Work** | The approval model reviews and tries not to stop for you, except for the actions listed below |
-| **YOLO** | No permission constraints; asks you to confirm before enabling |
+| **YOLO** | No permission constraints; asks you to confirm the first time you enable it |
 
 For everyday work, **Auto Approve** is the one to pick: the approval model handles most calls for you and stops only when a decision is really yours. The first item of the approval mode menu, **How approval modes work**, opens an illustrated guide to when each mode asks you.
+
+![The approval mode menu, below the text box at the left](../../images/en/approval-menu.webp)
+
+You can also point at the approval mode control and scroll up or down to switch; see [Working with sessions](sessions.md#wheels-for-the-model-and-approval-mode).
+
+**Confirming YOLO**: the first time you choose it in the menu after starting Pine, a dialog asks first, and it takes effect once you click **Enable**; Pine then doesn't ask again until it is restarted. With **Don't show again** ticked, it never asks again. Picking it on the wheel turns it on at once, and a red hint above the text box explains the risk; **Got it** hides the hint, and switching to another mode turns YOLO off.
 
 A session or sub-session the agent starts runs in the same approval mode as the session that started it, or a stricter one, never a looser one. Sessions the [Orchestrator](orchestrator.md) dispatches are likewise never looser than the Orchestrator's own approval mode, and approvals the Orchestrator needs use the usual approval card, which only you can answer.
 
@@ -37,6 +43,8 @@ Every automatic review is recorded. Open a tool call in the conversation, and **
 ## Approval cards
 
 When you need to decide, an **Approval required** card takes the composer's place:
+
+![An Approval required card](../../images/en/approval-card.webp)
 
 - **Approve**, **Reject**, or **Reject with guidance**: type what you want instead; Enter sends, `Shift + Enter` adds a line, and `Esc` returns to the buttons.
 - When automatic review hands a call to you, the card starts with one sentence on what the operation does and a short **Risks** list, worded for your **User profile › Technical background**. The **Explained by the approval model** label reminds you that what actually runs is the original parameters.

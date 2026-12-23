@@ -1,7 +1,7 @@
 ---
 title: "WeChat remote"
 description: "Send Pine tasks from your own WeChat through Tencent's ClawBot: connecting, permission settings and every command."
-order: 8
+order: 9
 ---
 
 # WeChat remote
@@ -15,7 +15,7 @@ order: 8
 
 1. Click **Connect WeChat**, scan the QR code in the dialog with WeChat on your phone, and confirm on the phone. If WeChat asks, enter the verification code it shows on your phone.
 2. In WeChat, send any message (a single dot is enough) to the bot. It replies with a 6-digit pairing code.
-3. Enter the code in the six boxes (pasting fills them all); it is sent as soon as the sixth digit is entered. If the code expires, click **Try again**.
+3. Enter the code in the six boxes (pasting fills them all); it is sent as soon as the sixth digit is entered. A wrong code turns the boxes red and empties them, so you can type it again; a right one shows a check mark. If the code expires, click **Try again**.
 
 Once connected, the settings show **WeChat account XXXX-XXXX** with a status: **Online**, **Connecting**, **Retrying**, **Scan again needed** or **Paused**. When a new scan is needed, click **Scan again**.
 

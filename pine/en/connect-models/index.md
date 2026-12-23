@@ -1,16 +1,36 @@
 ---
-title: "Connect models and services"
-description: "Connect a model, and optionally set up web search and image/video generation."
-order: 20
+title: "Connect other services"
+description: "Use your own key or subscription with DeepSeek, OpenRouter, Command Code and other services, and optionally set up web search and image/video generation."
+order: 37
 ---
 
-# Connect models and services
+# Connect other services
 
-Without a connected model Pine can't answer anything, so connect one first. There are two ways, and you can use both: sign in to an Aldine Account to use Octavo, which needs no key and brings web search and image generation along, or connect another model provider with your own key. Web search and image/video generation are optional: if you only chat and work with files, you can skip them for now.
+The recommended way to use Pine is to [sign in to Octavo](../octavo/index.md): chat models, web search, image generation and automatic approval are ready at once, with no key. **If you already use Octavo, you can skip these pages.**
 
-- [Connect a model: DeepSeek](deepseek.md): connect a model provider with your own API key, with DeepSeek as the example
-- [Connect Octavo](octavo.md): sign in to an Aldine Account to use Octavo's models and web search, and learn about plans, usage and Usage Credits (a new account needs an invitation code for now)
-- [Web search and fetching](web-search.md): choose Octavo, Parallel or TinyFish so Pine can search and fetch web pages
-- [Image and video generation, and automatic approval](media-generation.md): use Octavo or OpenRouter to enable image generation and the automatic-approval screening model, and OpenRouter for video generation
+Connect another service when:
 
-When that's done, continue with [Using Pine](../using-pine.md).
+- you already have an API key from a model provider, or a subscription that supports signing in;
+- you want a model Octavo doesn't offer, such as one that generates video;
+- you have a self-hosted gateway or a third-party compatible endpoint;
+- you don't have an Aldine Account yet.
+
+Other services work side by side with Octavo, and you can switch between them in the Model menu at any time. Each provider charges you under its own terms.
+
+## How to connect
+
+Every service is connected in the same place:
+
+1. Click the model control at the bottom right of the text box → **Browse all models…** → **Manage providers and models**.
+2. Search for the service and click it. Anthropic, OpenAI, Google, DeepSeek, Zhipu, Moonshot, OpenRouter, Command Code and many others are built in.
+3. Paste an API key, or sign in from your browser, as the dialog asks.
+4. For a service that isn't listed, choose **Add custom model** and fill in the endpoint address, the key and the model name.
+
+## Step-by-step guides
+
+- [DeepSeek](deepseek.md): from signing up, topping up and creating an API key to connecting in Pine; other services with a key work the same way
+- [Command Code](command-code.md): connect your own Command Code account by signing in from your browser
+- [Web search and fetching](web-search.md): without an Aldine Account, use Parallel or TinyFish so Pine can search and fetch web pages
+- [Image and video generation, and automatic approval](media-generation.md): generate images and video with OpenRouter, or images with your ChatGPT plan
+
+Once a service is connected, continue with [Using Pine](../using-pine.md).

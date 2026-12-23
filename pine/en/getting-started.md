@@ -1,12 +1,12 @@
 ---
 title: "Getting started"
-description: "From download to first launch: supported systems, downloading the installer, installing, and launching Pine."
+description: "From download to first launch: what you need, downloading the installer, installing, and launching Pine."
 order: 10
 ---
 
 # Getting started
 
-This guide is for **people installing Pine for the first time**. You don't need to know how to code; just follow the steps. If you want to run Pine on a server or build it from source, see [Advanced installs](advanced/index.md).
+This guide is for **people installing Pine for the first time**. You don't need to know how to code; just follow the steps. Install Pine, [sign in to Octavo](octavo/index.md) with an Aldine Account, and you can hand over your first task. If you want to run Pine on a server or build it from source, see [Advanced installs](advanced/index.md).
 
 > [!CAUTION]
 > Pine is an early developer preview. The interface, data formats, and agent behavior may change in incompatible ways. Don't hand it the only copy of an important file; back up first.
@@ -25,11 +25,8 @@ Not sure which chip your Mac has? Click the Apple menu in the top-left corner �
 
 ### What you need
 
-- **A source of AI models.** You need one of these, and you can use several side by side:
-  - An **Aldine Account**: sign in to use Octavo's models and web search without a key. Creating a new account needs an invitation code for now; see [Connect Octavo](connect-models/octavo.md);
-  - An **API key** from a model provider (Anthropic, OpenAI, Google, DeepSeek, Zhipu, Moonshot, and others; Pine has many providers built in);
-  - A subscription account that supports sign-in authorization (OAuth; just click sign in inside Pine);
-  - A self-hosted or third-party **compatible endpoint** (you need its address and key; add it with a custom provider).
+- **An Aldine Account with an Octavo plan** (recommended). Once you sign in, chat models, image generation and web search all work, with no keys to get; see [Get started with Octavo](octavo/index.md). Creating a new account needs an invitation code for now.
+  - Pine works without an Aldine Account too: use your own **API key**, a subscription account that supports sign-in authorization, or a self-hosted or third-party compatible endpoint; see [Connect other services](connect-models/index.md).
 - **A network connection that can reach the model service you choose.** Some providers need a proxy in some regions, so first make sure you can open the provider's website. A proxy has to be set in Pine itself; see **Use a proxy** in the [Settings reference](configuration/settings.md).
 - **A folder you want Pine to work on** (documents, spreadsheets, and reference material all work).
 
@@ -123,4 +120,8 @@ Pine's interface supports Simplified Chinese, Traditional Chinese, English, Japa
 2. Go to **General → Language**.
 3. Pick one from the drop-down.
 
-Once Pine is installed, continue with [Connect models and services](connect-models/index.md). Later, whenever you want to learn how a feature works, open the illustrated guides under **More → Guides** at the top of the left sidebar.
+## Next step
+
+Once Pine is installed, continue with [Get started with Octavo](octavo/index.md): sign in to an Aldine Account, choose a plan, and send your first message. To use your own key instead, see [Connect other services](connect-models/index.md).
+
+Later, whenever you want to learn how a feature works, open the illustrated guides under **More → Guides** at the top of the left sidebar.

@@ -1,0 +1,40 @@
+---
+import { languageTag, locales, type Locale } from '@/i18n';
+
+// The page "Connect Octavo" became the group `octavo/` in Pine 0.41.0; its address stays valid.
+export const getStaticPaths = () => locales.map((locale) => ({ params: { locale }, props: { locale } }));
+
+const { locale } = Astro.props as { locale: Locale };
+const group = `/${locale}/pine/octavo/`;
+/** The page each section of the old one moved to; a section that is not listed is on the group's page. */
+const moved: Record<string, string> = Object.fromEntries([
+	...['套餐', '用量', '用量包', '智能体如何配合套餐', 'plans', 'usage', 'usage-credits', 'how-the-agent-works-with-your-plan'].map((id) => [id, 'plans/']),
+	...['管理账户与退出登录', '以前保存的-octavo-密钥', '遇到问题', 'manage-your-account-and-sign-out', 'octavo-keys-you-saved-earlier', 'if-something-goes-wrong'].map(
+		(id) => [id, 'account/'],
+	),
+]);
+---
+
+<!doctype html>
+<html lang={languageTag[locale]}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<script is:inline define:vars={{ group, moved }}>
+			(() => {
+				let id = location.hash.slice(1);
+				try {
+					id = decodeURIComponent(id);
+				} catch {}
+				location.replace(moved[id] ? `${group}${moved[id]}${location.hash}` : group);
+			})();
+		</script>
+		<meta http-equiv="refresh" content={`0;url=${group}`} />
+		<link rel="canonical" href={new URL(group, Astro.site)} />
+		<meta name="robots" content="noindex" />
+		<title>Octavo</title>
+	</head>
+	<body>
+		<p><a href={group}>Octavo</a></p>
+	</body>
+</html>

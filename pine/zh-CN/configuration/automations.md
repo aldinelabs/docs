@@ -1,7 +1,7 @@
 ---
 title: "自动化、Skills 与 MCP"
 description: "无人值守的自动化任务、可复用的 Skills，以及接入外部工具的 MCP 服务器。"
-order: 5
+order: 6
 ---
 
 # 自动化、Skills 与 MCP

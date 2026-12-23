@@ -1,7 +1,7 @@
 ---
 title: "Orchestrator"
 description: "One lasting conversation: tell it what you need, and it hands the work to a session in the right project, follows up and tells you what came of it."
-order: 6
+order: 7
 ---
 
 # Orchestrator

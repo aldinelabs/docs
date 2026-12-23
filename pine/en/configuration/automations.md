@@ -1,7 +1,7 @@
 ---
 title: "Automations, Skills and MCP"
 description: "Unattended automations, reusable Skills, and MCP servers that connect outside tools."
-order: 5
+order: 6
 ---
 
 # Automations, Skills and MCP

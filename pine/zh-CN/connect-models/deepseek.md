@@ -1,12 +1,15 @@
 ---
-title: "连接模型：DeepSeek"
+title: "DeepSeek"
 description: "以 DeepSeek 为例：获取 API Key、在 Pine 里连接并确认可用。"
 order: 1
 ---
 
-# 连接模型：DeepSeek
+# DeepSeek
 
-没有连接模型时，Pine 无法回答问题，所以这是首次使用最重要的一步。本页用 **DeepSeek** 走一遍完整流程：先在 DeepSeek 平台拿到 API Key，再填进 Pine。其他提供商的流程相同，只是获取 API Key 的网站换成对应服务商的。不想申请密钥的话，可以改为登录 Aldine 账户，见[连接 Octavo](octavo.md)。
+本页以 **DeepSeek** 为例，讲解怎么用自己的 API Key 连接模型服务：先在 DeepSeek 平台拿到 API Key，再填进 Pine。其他用密钥的服务流程相同，只是获取 API Key 的网站换成对应服务商的。
+
+> [!TIP]
+> 不想申请密钥、单独充值的话，推荐直接[登录 Octavo](../octavo/index.md)，它也提供 DeepSeek 的模型。
 
 > [!NOTE]
 > 下文截图里的**红框和数字**表示该步要点击或填写的位置，数字就是操作顺序。截图中的账号、余额和已有 Key 已做脱敏。
@@ -56,35 +59,35 @@ DeepSeek 的 **API 平台**（`platform.deepseek.com`）和它的网页聊天（
 
 **第 1 步：打开模型控件**
 
-- 打开一个新会话，点输入框右下角的 **选择模型（Choose model）**（①）。
+- 打开一个新会话，点输入框右下方的 **选择模型（Choose model）**（①）。已经选过模型时，这里显示的是模型的名字。
 
-![Pine 输入框右下角的“选择模型（Choose model）”](../../images/getting-started/pine-01-choose-model.webp)
+![Pine 输入框右下方的“选择模型（Choose model）”](../../images/zh-CN/model-control.webp)
 
 **第 2 步：浏览全部模型**
 
-- 还没有连接任何提供商时，下拉里只有 **浏览所有模型…（Browse all models…）**（②），点它。（最上面的 **模型怎么选（How models work）** 会打开讲解模型与模型服务的图解教程，想先了解可以点开看看。）
+- 还没有连接任何提供商时，菜单里只有 **浏览所有模型…（Browse all models…）**（②），点它。（最上面的 **模型怎么选（How models work）** 会打开讲解模型与模型服务的图解教程，想先了解可以点开看看。）
 
-![“选择模型（Choose model）”下拉菜单](../../images/getting-started/pine-02-model-picker.webp)
+![“选择模型（Choose model）”下拉菜单](../../images/zh-CN/model-menu-empty.webp)
 
 **第 3 步：管理提供商**
 
 - 在弹出的窗口里点 **管理服务或模型（Manage providers and models）**（③）。
 
-![模型选择窗口](../../images/getting-started/pine-03-manage-providers.webp)
+![模型选择窗口](../../images/zh-CN/model-dialog.webp)
 
 **第 4、5 步：找到 DeepSeek**
 
 - 在顶部搜索框（④）输入 `deepseek`。
 - 点击出现的 **DeepSeek**（⑤）。
 
-![搜索 DeepSeek 提供商](../../images/getting-started/pine-05-search-deepseek.webp)
+![搜索 DeepSeek 提供商](../../images/zh-CN/provider-deepseek.webp)
 
 **第 6、7 步：粘贴 Key**
 
 - 在 **连接 DeepSeek（Connect DeepSeek）** 对话框里，把刚才复制的 API Key 粘贴到输入框（⑥）。
 - 点 **继续（Continue）**（⑦）。
 
-![“连接 DeepSeek（Connect DeepSeek）”对话框](../../images/getting-started/pine-06-connect-deepseek.webp)
+![“连接 DeepSeek（Connect DeepSeek）”对话框](../../images/zh-CN/deepseek-key.webp)
 
 连接成功后，DeepSeek 的模型会出现在模型列表里。回到会话，点 **选择模型（Choose model）** 选一个模型，随便发一句话，收到回答就说明连接成功。
 
