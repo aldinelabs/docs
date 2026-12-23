@@ -1,8 +1,8 @@
 ---
-import { locales, type Locale } from '@aldine/ui/i18n';
-import DocsLayout from '../../layouts/DocsLayout.astro';
-import { docUrl, getDocs, pagesOf } from '../../lib/docs';
-import { ui } from '../../lib/strings';
+import { DocsHome } from '../../components/docs/DocsHome';
+import { locales, localize, t, type Locale } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { docUrl, getDocs, treeOf } from '../../lib/docs';
 import { products } from '../../products';
 
 export function getStaticPaths() {
@@ -10,25 +10,16 @@ export function getStaticPaths() {
 }
 
 const locale = Astro.params.locale as Locale;
-const text = ui[locale];
+const text = t(locale);
 const docs = await getDocs();
-const cards = Object.entries(products).map(([id, product]) => ({ id, product, pages: pagesOf(docs, id, locale) }));
+const summaries = Object.entries(products).map(([id, { name, description }]) => ({
+	title: name,
+	description: description[locale],
+	href: localize(`/${id}/`, locale),
+	sections: treeOf(docs, id, locale).map(({ doc }) => ({ title: doc.title, description: doc.description, href: docUrl(locale, id, doc.slug) })),
+}));
 ---
 
-<DocsLayout title={text.siteTitle} description={text.siteDescription}>
-	<h1 class="mb-3 text-4xl font-medium tracking-tight">{text.docs}</h1>
-	<p class="mb-10 text-xl text-muted-foreground">{text.siteDescription}</p>
-	<ul class="grid gap-4 sm:grid-cols-2">
-		{
-			cards.map(({ id, product, pages }) => (
-				<li class="rounded-3xl border p-6 hover:bg-accent/50">
-					<a href={`/${locale}/${id}/`} class="block outline-none">
-						<span class="block text-2xl font-medium">{product.name}</span>
-						<span class="mt-1.5 block text-base text-muted-foreground">{product.description[locale]}</span>
-						<span class="mt-4 block text-sm text-muted-foreground">{text.pages(pages.length)}</span>
-					</a>
-				</li>
-			))
-		}
-	</ul>
-</DocsLayout>
+<Base title={text.siteTitle} description={text.siteDescription}>
+	<DocsHome locale={locale} products={summaries} />
+</Base>

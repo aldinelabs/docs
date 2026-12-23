@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
-import type { Locale } from '@aldine/ui/i18n';
-import DocsLayout from '../../../layouts/DocsLayout.astro';
+import type { Locale } from '../../../i18n';
+import Docs from '../../../layouts/Docs.astro';
 import { docUrl, getDocs } from '../../../lib/docs';
 
 export async function getStaticPaths() {
@@ -19,6 +19,6 @@ const { doc, alternates } = Astro.props;
 const { Content, headings } = await render(doc.entry);
 ---
 
-<DocsLayout title={doc.title} description={doc.description} product={doc.product} current={doc} headings={headings} alternates={alternates} prose>
+<Docs doc={doc} headings={headings} alternates={alternates}>
 	<Content />
-</DocsLayout>
+</Docs>

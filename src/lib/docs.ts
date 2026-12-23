@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import type { Locale } from '@aldine/ui/i18n';
+import type { Locale } from '@/i18n';
 
 /** Folder name in the repository -> URL prefix. */
 const localeOfDir: Record<string, Locale> = { 'zh-CN': 'zh', en: 'en' };
