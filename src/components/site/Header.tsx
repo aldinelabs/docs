@@ -32,9 +32,9 @@ export function Header({ locale, alternates }: Props) {
 	const text = t(locale);
 	const main = (path: string) => MAIN_URL + localize(path, locale);
 	const links = [
-		{ href: main('/trutina/'), label: 'Trutina', active: false },
 		{ href: main('/pine/'), label: 'Pine', active: false },
 		{ href: main('/octavo/'), label: 'Octavo', active: false },
+		{ href: main('/trutina/'), label: 'Trutina', active: false },
 		{ href: main('/journal/'), label: text.journal, active: false },
 		{ href: localize('/', locale), label: text.docs, active: true },
 	];
