@@ -53,6 +53,8 @@ If you don't want to create a project, you can also just start a new session. Th
 
 **Cost**: next to **Context usage** at the bottom of the input box, Pine shows what the conversation has cost so far (in the currency chosen under Settings → General). Click it to see context usage and set a **Session cost limit**. To hide the cost, turn off **Show cost** under **Settings → General**. To see what every model used and cost over time, open **More → [Usage](configuration/usage.md)** in the sidebar. Once you are signed in to an Aldine Account, the foot of the left sidebar shows your plan and usage; see [Plans and usage](octavo/plans.md).
 
+**Slash commands**: type `/` at the start of the text box to run common actions, such as `/compact` to compact the context or `/model` to switch models. See [Working with sessions](configuration/sessions.md#slash-commands).
+
 **Attachments**: click **Add attachment** in the input box to add files, folders, or other sessions; you can also drag files in or paste images.
 
 **Orchestrator**: when you would rather not pick a project and start a session yourself, click **Orchestrator** at the top of the left sidebar and brief it the way you would brief a colleague. It hands the work to a session in the right project and tells you when it is done or needs your call. See [Orchestrator](configuration/orchestrator.md).

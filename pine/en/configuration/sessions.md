@@ -31,6 +31,26 @@ order: 3
 - **Reply suggestions**: when the agent finishes answering, one suggested next message fades into the composer, or nothing when a suggestion would not help. Press `Tab` or `→` to use it; on a phone or tablet, tap the arrow button beside it (**Use suggestion**). Typing anything sets it aside, and emptying the composer brings it back; an unused suggestion stays with the conversation and is still there when you reopen it. Turn suggestions off in **Pine Settings › Agent › Behavior**.
 - **Scroll to bottom**: scrolled well up in a conversation, this button appears at the bottom right; click it to jump to the latest content and keep following the reply.
 
+## Slash commands
+
+Type `/` at the start of the text box for a list of commands; keep typing to narrow it, and press Enter to run one. They work on a phone too. A command you cannot use right now is grayed out with the reason, and the other names shown in gray, such as `/btw`, do the same as the command itself.
+
+Most commands take what you type after a space:
+
+| Command | What it does | What can follow |
+| --- | --- | --- |
+| `/compact` | Compacts the context now | What the summary should focus on |
+| `/side`, `/btw` | Opens a side chat | A question, asked right away |
+| `/rename` | Renames the session | The new name |
+| `/stop`, `/export` | Stops the response, exports the session | |
+| `/model`, `/effort`, `/mode` | Switches the model, reasoning effort or approval mode | The option to switch to |
+| `/attach` | Adds an attachment | The kind of attachment |
+| `/new` | Starts a session | Its first message, sent right away |
+| `/search` | Searches sessions | What to look for |
+| `/orchestrator` | Opens the Orchestrator | A message for it, sent right away |
+| `/skills`, `/mcp`, `/memory`, `/automations` | Opens the manager | The item to open |
+| `/usage`, `/help`, `/settings` | Opens Usage, Guides or Settings | A time range, a guide or a section |
+
 ## Quotes, follow-ups and side chats
 
 Selecting text in the conversation shows two buttons:
