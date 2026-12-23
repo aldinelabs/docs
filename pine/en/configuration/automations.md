@@ -41,4 +41,4 @@ Each run is a session in the project, marked with a workflow icon. Automation ru
 **MCP servers** (`Mod + /`) connect outside tools to the agent through MCP. Each server is available to **All projects** or to the current **Project** only; add, edit, enable, remove and refresh their status.
 
 > [!WARNING]
-> A local MCP server runs with your user permissions, outside Pine's sandbox. That is why adding, changing, renaming or turning on an MCP server asks you in every approval mode, with a card that shows the command it runs or the address it connects to. Add only servers you trust.
+> A local MCP server runs with your user permissions, outside Pine's sandbox. That is why adding, changing, renaming or turning on an MCP server asks you in every approval mode except YOLO, with a card that shows the command it runs or the address it connects to. Add only servers you trust.

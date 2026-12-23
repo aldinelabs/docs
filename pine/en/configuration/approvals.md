@@ -15,7 +15,7 @@ Each session has an approval mode at the bottom of the composer that decides whe
 | **Let Me Review** | Every risky action shows an approval card for you to decide |
 | **Auto Approve** | The approval model reviews first; you get a card only when it is unsure or thinks you should confirm |
 | **Autonomous Work** | The approval model reviews and tries not to stop for you, except for the actions listed below |
-| **YOLO** | No permission constraints; asks you to confirm the first time you enable it |
+| **YOLO** | No permission constraints and no approval cards, without exception; asks you to confirm the first time you enable it |
 
 For everyday work, **Auto Approve** is the one to pick: the approval model handles most calls for you and stops only when a decision is really yours. The first item of the approval mode menu, **How approval modes work**, opens an illustrated guide to when each mode asks you.
 
@@ -26,6 +26,9 @@ You can also point at the approval mode control and scroll up or down to switch;
 **Confirming YOLO**: the first time you choose it in the menu after starting Pine, a dialog asks first, and it takes effect once you click **Enable**; Pine then doesn't ask again until it is restarted. With **Don't show again** ticked, it never asks again. Picking it on the wheel turns it on at once, and a red hint above the text box explains the risk; **Got it** hides the hint, and switching to another mode turns YOLO off.
 
 A session or sub-session the agent starts runs in the same approval mode as the session that started it, or a stricter one, never a looser one. Sessions the [Orchestrator](orchestrator.md) dispatches are likewise never looser than the Orchestrator's own approval mode, and approvals the Orchestrator needs use the usual approval card, which only you can answer.
+
+> [!WARNING]
+> In **YOLO**, Pine asks you for nothing: adding an MCP server, creating an automation that runs on its own or deleting a session happens without a card. The agent can still ask you questions of its own.
 
 ## Automatic approval path
 
@@ -56,9 +59,12 @@ With **Notify for approvals and questions** on, approvals raise a system notific
 
 ## Actions that always ask you
 
-These actions show a card in every approval mode, YOLO included:
+These actions show a card in every approval mode except YOLO, and the approval model never decides them for you:
 
 - **Adding or changing an MCP server**: adding, changing, renaming or turning on an MCP server. The card names the server, the command it runs on this computer with your permissions outside Pine's sandbox (or the address it connects to), where it applies (**All projects** or this project only), and the names of the credentials it receives (values hidden).
+- **Automations**: creating, changing, turning on or deleting an automation.
+- **Moving a session**: moving the current session into another project.
+- **Live context**: starting to transcribe into the conversation.
 - **Deleting a session**: a session open in a tab stops and its tab closes. Deleting a session also deletes its sub-sessions, and the confirmation says how many.
 - **Changing a project**: creating, renaming, adding or removing folders, changing the working folder, setting the icon and accent color, or deleting it. The card's details list what will change.
 

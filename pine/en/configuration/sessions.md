@@ -151,8 +151,8 @@ The agent can also end another session's current turn, just like its **Stop resp
 
 When you ask, the agent can:
 
-- **Organize sessions**: create, rename and delete session folders, move sessions into or out of folders, and rename sessions. Deleting a session always asks you.
-- **Manage projects**: create a project from folders, rename it, add or remove folders, change the working folder, set its icon and accent color, or delete it. Every change asks you, in every mode. Deleting a project deletes its sessions but keeps its folders on disk; the agent cannot delete the project it runs in, **No Project**, or a project with a session still working.
+- **Organize sessions**: create, rename and delete session folders, move sessions into or out of folders, and rename sessions. Deleting a session asks you in every mode except YOLO.
+- **Manage projects**: create a project from folders, rename it, add or remove folders, change the working folder, set its icon and accent color, or delete it. Every change asks you, in every mode except YOLO. Deleting a project deletes its sessions but keeps its folders on disk; the agent cannot delete the project it runs in, **No Project**, or a project with a session still working.
 
 **Session titles**: Pine names a session after its first exchange; when a later message starts a different task, the agent may update the title to the work it is now doing. A title you set with Rename is never replaced silently: when the agent would like a new title, it suggests one at the end of the conversation ("Rename this session to “…”?"), with **Rename**, **Not now** and **Don't suggest again**.
 
