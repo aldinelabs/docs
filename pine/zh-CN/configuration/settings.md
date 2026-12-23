@@ -68,7 +68,7 @@ order: 1
 Pine 的官方增强服务，登录 Aldine 账户后使用，不需要密钥。步骤、套餐说明和常见问题见[连接 Octavo](../connect-models/octavo.md)。
 
 - **Aldine 账户（Aldine Account）**：**登录（Sign in）**、**管理账户（Manage account）** 或 **退出登录（Sign out）**。
-- **套餐（Plan）**：当前套餐和它的 **每周用量（Weekly allowance）**：已用比例、重置时间，以及用量花在了哪些用途上，**刷新（Refresh）** 重新获取。下面比较 Free、Plus 和 Pro，可以订阅、升级、换到较低的套餐或恢复订阅；**管理订阅（Manage subscription）** 用来取消订阅和更换付款方式。
+- **套餐（Plan）**：当前套餐和它的 **每周用量（Weekly allowance）**：已用比例、重置时间，以及用量花在了哪些用途上，**刷新（Refresh）** 重新获取。下面比较 Free、Plus、Pro 和 Max，可以订阅、升级、换到较低的套餐或恢复订阅；**管理订阅（Manage subscription）** 用来取消订阅和更换付款方式。
 - **用量包（Usage Credits）**：查看剩余点数和最早到期的点数，购买用量包。
 - **可用模型（Available models）**：账户能用的模型，会自动更新。**套用（Use setup）** 把各项工作换成 Octavo 推荐的模型，套用前会先列出这些模型。
 - **密钥（Key）**：只在以前保存过 Octavo 密钥时显示，可以查看用量，**更换密钥（Replace key）** 或 **解绑 Octavo（Disconnect Octavo）**。
