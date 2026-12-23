@@ -1,12 +1,15 @@
 ---
-title: "Connect a model: DeepSeek"
+title: "DeepSeek"
 description: "Using DeepSeek as the example: get an API key, connect it in Pine, and check that it works."
 order: 1
 ---
 
-# Connect a model: DeepSeek
+# DeepSeek
 
-Without a connected model Pine can't answer anything, so this is the most important first step. This page walks through the full flow with **DeepSeek**: first get an API key on the DeepSeek platform, then enter it in Pine. Other providers work the same way; only the website where you get the API key changes to that provider's. If you'd rather not get a key, sign in to an Aldine Account instead; see [Connect Octavo](octavo.md).
+This page shows how to connect a model provider with your own API key, with **DeepSeek** as the example: first get an API key on the DeepSeek platform, then enter it in Pine. Other services with a key work the same way; only the website where you get the API key changes to that provider's.
+
+> [!TIP]
+> If you'd rather not get a key and top up a separate balance, we recommend [signing in to Octavo](../octavo/index.md), which offers DeepSeek models too.
 
 > [!NOTE]
 > In the screenshots below, the **red boxes and numbers** mark where to click or type; the numbers are the order of the steps. Accounts, balances, and existing keys in the screenshots are redacted.
@@ -55,35 +58,35 @@ After it's created, the page shows the full key (starting with `sk-`) **only thi
 
 **Step 1: Open the model control**
 
-- Open a new session and click **Choose model** at the bottom right of the input box (①).
+- Open a new session and click **Choose model** at the bottom right of the text box (①). Once you have picked a model, its name is shown here instead.
 
-![Choose model at the bottom right of Pine's input box](../../images/getting-started/pine-01-choose-model.webp)
+![Choose model at the bottom right of Pine's text box](../../images/en/model-control.webp)
 
 **Step 2: Browse all models**
 
-- Before any provider is connected, the drop-down contains only **Browse all models…** (②). Click it. (**How models work** at the top opens an illustrated guide to models and providers, if you'd like a quick overview first.)
+- Before any provider is connected, the menu contains only **Browse all models…** (②). Click it. (**How models work** at the top opens an illustrated guide to models and providers, if you'd like a quick overview first.)
 
-![Choose model drop-down](../../images/getting-started/pine-02-model-picker.webp)
+![Choose model drop-down](../../images/en/model-menu-empty.webp)
 
 **Step 3: Manage providers**
 
 - In the window that appears, click **Manage providers and models** (③).
 
-![Model picker window](../../images/getting-started/pine-03-manage-providers.webp)
+![Model picker window](../../images/en/model-dialog.webp)
 
 **Steps 4 and 5: Find DeepSeek**
 
 - Type `deepseek` in the search box at the top (④).
 - Click **DeepSeek** when it appears (⑤).
 
-![Searching for the DeepSeek provider](../../images/getting-started/pine-05-search-deepseek.webp)
+![Searching for the DeepSeek provider](../../images/en/provider-deepseek.webp)
 
 **Steps 6 and 7: Paste the key**
 
 - In the **Connect DeepSeek** dialog, paste the API key you just copied into the input (⑥).
 - Click **Continue** (⑦).
 
-![Connect DeepSeek dialog](../../images/getting-started/pine-06-connect-deepseek.webp)
+![Connect DeepSeek dialog](../../images/en/deepseek-key.webp)
 
 Once connected, DeepSeek's models appear in the model list. Go back to the session, click **Choose model**, pick a model, and send any message. If you get an answer, the connection works.
 

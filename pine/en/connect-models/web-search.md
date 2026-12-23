@@ -6,7 +6,10 @@ order: 3
 
 # Web search and fetching
 
-Models can't browse the web on their own. To let Pine's AI **search the web and read page contents**, you need a web search service. This step is optional, but strongly recommended.
+Models can't browse the web on their own. To let Pine's AI **search the web and read page contents**, you need a web search service.
+
+> [!TIP]
+> Once you are [signed in to Octavo](../octavo/index.md), web search already works, with nothing to set up. The steps below are for using your own Parallel or TinyFish key.
 
 ## Choose a service
 
@@ -16,7 +19,7 @@ Models can't browse the web on their own. To let Pine's AI **search the web and 
 | **Parallel** | Your own Parallel API key |
 | **TinyFish** | Your own TinyFish API key |
 
-- **Already signed in to an Aldine Account**: if you haven't added another key, Pine uses Octavo automatically and there is nothing to set up. To sign in, see [Connect Octavo](octavo.md).
+- **Already signed in to an Aldine Account**: if you haven't added another key, Pine uses Octavo automatically and there is nothing to set up. To sign in, see [Get started with Octavo](../octavo/index.md).
 - **Using your own key**: get a key with the steps below, then [enter it in Pine](#set-it-up-in-pine). Until you choose a service, Pine uses a saved key first.
 - **Added a TinyFish key earlier**: it keeps working, with nothing to set up again.
 
@@ -53,20 +56,19 @@ Models can't browse the web on their own. To let Pine's AI **search the web and 
 
 **Step 1: Open the agent settings**
 
-- Click the gear **Open Pine settings** at the top right of Pine (①):
+- Click the gear **Open Pine settings** at the top right of Pine, or press `Cmd/Ctrl + ,`.
+- On the left, click **Tools** under **Agent** (①) and find the **Web search** row.
 
-![Settings button at the top right of Pine](../../images/getting-started/pine-tf-01-settings.webp)
-
-Click **Agent** on the left (②):
-
-![Agent on the left of Pine Settings](../../images/getting-started/pine-tf-02-agent-tab.webp)
+![The Web search row in Pine Settings](../../images/en/web-search-row.webp)
 
 **Step 2: Choose the service and save**
 
-- Scroll to the **Tools** group, find the **Web search** row, and click **Add key** before its switch; when a service is already in use, the button says **Change**.
+- Click **Add key** before the switch (②); when a service is already in use, the button says **Change**.
 - In the **Set up web search** dialog, choose **Parallel**, **TinyFish** or **Octavo by Aldine** under **Service**.
 - For Parallel or TinyFish, paste the key under **API key**. Octavo needs no key, but you can choose it only while signed in to an Aldine Account.
 - Click **Save**.
+
+![The Set up web search dialog](../../images/en/web-search-dialog.webp)
 
 After saving, the row's description ends with the service in use, such as *Using TinyFish.*, and the AI can search and read web pages. Try it: in a session, ask "Search for today's news about something and summarize it."
 

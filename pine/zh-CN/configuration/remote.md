@@ -1,7 +1,7 @@
 ---
 title: "远程控制"
 description: "浏览器访问、经 Aldine 配对手机或其他设备、保持电脑唤醒、后台运行与托盘菜单。"
-order: 7
+order: 8
 ---
 
 # 远程控制

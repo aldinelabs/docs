@@ -17,8 +17,8 @@ export default defineConfig({
 		react(),
 		sitemap({
 			i18n: { defaultLocale: 'en', locales: { en: 'en', zh: 'zh-CN' } },
-			// The root only sends visitors to their locale; it is not a page.
-			filter: (page) => new URL(page).pathname !== '/',
+			// The root only sends visitors to their locale, and a moved page to its new address; neither is a page.
+			filter: (page) => !/^\/$|\/pine\/connect-models\/octavo\/$/.test(new URL(page).pathname),
 		}),
 	],
 	markdown: {

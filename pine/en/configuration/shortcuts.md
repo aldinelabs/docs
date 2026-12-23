@@ -1,7 +1,7 @@
 ---
 title: "Keyboard shortcuts"
 description: "Every keyboard shortcut in Pine: tabs, windows, managers, the composer, the quick composer, enlarged images, preview comments and audio and video playback."
-order: 9
+order: 10
 ---
 
 # Keyboard shortcuts
@@ -47,7 +47,9 @@ order: 9
 | `Mod + R` | Open the approval mode menu |
 | `Mod + I` | Open the model menu |
 | `Mod + .` | Open the project menu in a new session |
-| `⌘ + D` | Start or stop dictation (macOS 26 or later); `Esc` also stops it |
+| `⌘ + D` | Start or stop dictation (macOS 26 or later); `Esc` stops and keeps the text, Enter stops and sends |
+| Scroll on the model or approval mode control | Switch the model / approval mode on a wheel |
+| Two-finger swipe left / right (touchpad) | Open the wheel of models / approval modes; swipe left again for the reasoning effort |
 | `Tab` / `→` | Use the reply suggestion shown in the composer |
 | `Esc` | Return to the buttons from Reject with guidance |
 

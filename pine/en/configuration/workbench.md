@@ -1,7 +1,7 @@
 ---
 title: "Workbench and file previews"
 description: "The workbench panels, artifacts and their versions, live context, file details, preview comments, the audio and video player, and enlarging images."
-order: 4
+order: 5
 ---
 
 # Workbench and file previews

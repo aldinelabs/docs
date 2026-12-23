@@ -1,6 +1,6 @@
 ---
 title: "Working with sessions"
-description: "Steering and stopping, dictation, prompt optimization and reply suggestions, quotes and follow-ups, attachments, interactive answers, tables, context and cost, memory, sub-sessions, and letting the agent organize sessions and projects."
+description: "Steering and stopping, dictation, prompt optimization and reply suggestions, quotes and follow-ups, attachments, interactive answers, tables, context and cost, wheels for the model and approval mode, memory, sub-sessions, and letting the agent organize sessions and projects."
 order: 3
 ---
 
@@ -14,7 +14,7 @@ order: 3
 - **Steer response**: while the agent works, type a new message and press Enter (or click Steer response); the agent reads it at its next step without stopping the task. Staged messages sit above the composer, each with **Withdraw** and **Send now** below it.
 - **Stop response**: stops the turn at any time. Changes made so far are kept, and tool calls that had not finished are marked **Stopped**; just say what's next.
 - **Edit message**: editing one of your messages resends it from that point.
-- **Todos**: when the agent keeps a task list, a progress card sits above the composer and opens **All todos** with a dependency graph. Once every task is completed, the card disappears when the turn ends.
+- **Todos**: when the agent keeps a task list, a progress card sits above the composer and opens **All todos** with a dependency graph. Once every task is completed, the card disappears when the turn ends, and it doesn't come back when you reopen the session.
 - **Retry**: when a response ends on a model or provider error, a **Retry** button below the error repeats the failed request and continues from there: it adds no message, and tool calls that already finished do not run again. It uses the model and approval mode now chosen in the composer, so you can switch models first.
 - **Background processes**: long-running processes the agent starts appear in a card and in the workbench, with their command and output, and can be stopped while running.
 - **Waiting note**: when about 5 seconds pass after sending without any reply, reasoning or tool call, a note says Pine is still waiting for the model provider; if it stays for tens of seconds, check your network and the provider's status.
@@ -22,7 +22,8 @@ order: 3
 ## The composer
 
 - **Sending**: Enter sends and scrolls the conversation to your message; `Alt + Enter` sends without moving the conversation, so you can keep reading earlier messages. `Shift + Enter` adds a line.
-- **Dictate** (macOS 26 or later): click the microphone button in the composer or press `⌘ + D`, and what you say is transcribed on this Mac and appears at the cursor as you speak; grey words may still change. Click the button again, or press `⌘ + D` or `Esc`, to stop and keep the text; press Enter to send once the last words are written. It also stops after a minute without speech. Neither the audio nor a transcript is saved.
+- **Dictate** (macOS 26 or later): click the microphone button in the composer or press `⌘ + D`, and what you say is transcribed on this Mac and appears at the cursor as you speak; grey words may still change. Click the button again, or press `⌘ + D` or `Esc`, to stop and keep the text; press Enter to send once the last words are written. It also stops after a minute without speech. While it listens, the button opens leftwards into a red pill with a waveform that follows your voice, the time so far and a stop square. Neither the audio nor a transcript is saved.
+  - **Hold to talk**: keep the button pressed and Pine listens until you let go, then keeps the text. Slide left to **Cancel** while holding to discard what you said and put back what the text box held before.
   - The microphone takes the place of the send button, so press Enter to send.
   - It uses Pine's interface language and is not available in Russian. The first time, macOS asks for microphone access and may download a speech model.
   - On Windows, Linux, earlier macOS versions, in a browser and on a phone there is no dictation, and the send button stays.
@@ -85,14 +86,42 @@ Interim answers, errors and sub-session markers show directly in the conversatio
 
 **Context usage** at the bottom of the composer shows how much of the context window is in use and, for priced models, what the conversation has cost so far (such as `10%  ¥0.63`), in the currency chosen in **General**; to hide the cost here, turn off **Show cost** in **General**. Click it:
 
-- The top part shows tokens used, the context window, utilization, cache hit rate and **Response speed**; **Compact context now** compacts by hand. The automatic compaction strategy is set in the [Settings reference](settings.md).
+![The Context usage popover](../../images/en/context-popover.webp)
+
+- The **Context usage** part shows the share in use on a round dial, which turns red from 80% or when the session cost limit is reached, with the tokens used, the context window, the cache hit rate and the **Response speed** below it. **Compact context now** compacts by hand. The automatic compaction strategy is set in the [Settings reference](settings.md).
 - **Response speed** is an estimate for the last response (such as `≈ 82 tok/s`). It leaves out the wait before the response starts and any reasoning the provider hides or only summarizes. The row is not shown when the response was too short, stopped or failed, when the provider reports no usable token count, or after restarting Pine until the next response.
-- The bottom part shows this conversation's cost and a **Session cost limit** switch and amount. Reaching the limit stops the run and blocks new messages until you raise or clear it; **Learn why** in the notice opens a guide on cost. You can set it before a session starts.
-- With a DeepSeek model, a red **Peak** badge appears beside the cost while DeepSeek charges double (there is no peak price through Octavo); see [Connect a model: DeepSeek](../connect-models/deepseek.md).
-- While the conversation uses one of your Aldine Account's Octavo models, an **Octavo usage** section follows: the share of the weekly allowance used, when it resets and any credits left. The conversation's cost above already counts towards your plan or credits and is not charged on top. With an Octavo key you saved earlier, it shows the key's usage and limits instead. See [Connect Octavo](../connect-models/octavo.md).
+- The **Conversation cost** part shows this conversation's cost and a **Session cost limit** switch and amount. Reaching the limit stops the run and blocks new messages until you raise or clear it; **Learn why** in the notice opens a guide on cost. You can set it before a session starts.
+- With a DeepSeek model, a red **Peak** badge appears beside the cost while DeepSeek charges double (there is no peak price through Octavo); see [DeepSeek](../connect-models/deepseek.md).
+- With an Octavo model, this cost already counts towards your plan or credits and is not charged on top. To see how much of your plan is used, look at the foot of the left sidebar or **Pine Settings → Octavo**; see [Plans and usage](../octavo/plans.md). For totals over time, see [Usage](usage.md).
 - **How context works**, at the top, opens an illustrated guide to context and tokens.
 
-The composer's footer also switches this session's **Model** (`Mod + I`) and **Reasoning effort**. The Model menu lists your favorites or, without any, Octavo's models or the ones you used recently; when the model in use is not among them, it shows separately under **Current model**. Pine remembers the reasoning effort you last picked for each model and restores it when you switch back to that model or a new session starts on your default model; a model you have never set, or whose remembered level it no longer supports, starts at its usual default. To choose the model new sessions start on, see **Default model** in the [Settings reference](settings.md). In a narrow window the cost, the reasoning effort and the percentage fold away one by one; they are still shown in the popover and the Model menu.
+## Switching the model and reasoning effort
+
+The composer's footer switches this session's **Model** (`Mod + I`) and **Reasoning effort**. The effort is a slider at the bottom of the menu, from **Faster** to **Smarter**, with a dot for each level and the current level's name above it. The Model menu lists your favorites or, without any, Octavo's models or the ones you used recently; when the model in use is not among them, it shows separately under **Current model**. Pine remembers the reasoning effort you last picked for each model and restores it when you switch back to that model or a new session starts on your default model; a model you have never set, or whose remembered level it no longer supports, starts at its usual default. To choose the model new sessions start on, see **Default model** in the [Settings reference](settings.md). In a narrow window the cost, the reasoning effort and the percentage fold away one by one; they are still shown in the popover and the Model menu.
+
+### Wheels for the model and approval mode
+
+You can switch without opening a menu:
+
+- **Scroll up or down**: with the pointer on the model control, a wheel of models appears at the right of the conversation; on the approval mode control, a wheel of approval modes appears at the left. The option it stops on is selected.
+- **Swipe sideways**: anywhere in the conversation, swipe left with two fingers on a touchpad for the models, or right for the approval modes; tilting a mouse wheel works too. Over something that scrolls sideways itself, such as a wide table or a code block, the swipe scrolls that instead.
+- **Pick a reasoning effort**: with the models open, swipe left once more and a wheel of reasoning efforts appears beside them. Swiping the other way goes one step back, and finally closes the wheel.
+- While a wheel is open, scrolling up or down in the conversation turns it, and you can also click or drag its options. It leaves after a moment, or when you click elsewhere or start typing. A Mac trackpad with haptic feedback taps your finger with each option.
+
+![The wheel of models at the right of the conversation, while scrolling on the model control](../../images/en/wheel-model.webp)
+
+![The wheel of approval modes at the left of the conversation, while scrolling on the approval mode control](../../images/en/wheel-approval.webp)
+
+There are no wheels while an approval card or a question waits for you, or in the quick composer.
+
+### Changing models in a long conversation
+
+When a conversation's context is long (from about 130,000 tokens), the new model has to read all of it again, so the next message can be much slower and cost more, or use more of your allowance. That is why:
+
+- Choosing another model in a menu asks **Switch to {model}?** first, and changes it once you click **Switch**.
+- Picking one on the wheel applies at once, with an amber hint above the text box: **Switch back** returns to the model and reasoning effort before, and **Got it** hides the hint.
+
+If the new model doesn't need what came before, starting a new session is the cheapest way.
 
 ## Memory
 
@@ -110,7 +139,7 @@ The agent decides on its own when to start new sessions: for independent work th
 
 If you'd like a new session to use a lighter or a different model, just tell the agent: it picks the model and reasoning effort from the models you've set up, the new session's Model menu shows the choice, and you can change it any time. Otherwise new sessions use your default model.
 
-In a conversation on one of your Aldine Account's Octavo models, your plan sets how many sub-sessions run at the same time: currently 1 on Free, 3 on Plus, 8 on Pro and 16 on Max. More wait in line and start by themselves. When you name no model, sub-sessions use the conversation's own model on Pro and Max, and Octavo's default model on Free and Plus. See [Connect Octavo](../connect-models/octavo.md).
+In a conversation on one of your Aldine Account's Octavo models, your plan sets how many sub-sessions run at the same time: currently 1 on Free, 3 on Plus, 8 on Pro and 16 on Max. More wait in line and start by themselves. When you name no model, sub-sessions use the conversation's own model on Pro and Max, and Octavo's default model on Free and Plus. See [Plans and usage](../octavo/plans.md).
 
 When a sub-session finishes a turn, fails or waits for an approval, the parent shows a marker (for example "Sub-session {name} finished") that opens it; the parent's agent reads the sub-session's reply and continues, even when the parent has no tab open. A sub-session's approvals are answered in its own tab. When you press Stop in a sub-session, the parent shows "You stopped sub-session {name}" and does not carry on by itself; it asks you whether to resume, redirect, take the work over or drop it. A message one session sends another shows in the receiving session under "Started by {name}" or "From {name}", which opens the sender.
 
