@@ -59,7 +59,7 @@ Octavo has three plans, **Free**, **Plus** and **Pro**. Compare and change them 
 | Plan | Weekly usage | Sub-sessions at the same time |
 | --- | --- | --- |
 | **Free** | Basic usage | 1 |
-| **Plus** | 8x the usage of Free | 3 |
+| **Plus** | 10x the usage of Free | 3 |
 | **Pro** | 20x the usage of Free | 8 |
 
 > [!NOTE]
