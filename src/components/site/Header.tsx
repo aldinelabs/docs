@@ -59,7 +59,7 @@ export function Header({ locale, alternates }: Props) {
 				</>
 			),
 		})),
-		{ key: 'account', href: `${ACCOUNT_URL}/account`, children: text.signIn },
+		{ key: 'account', href: `${ACCOUNT_URL}/account`, children: text.account },
 	];
 
 	function search(open: boolean) {
@@ -120,8 +120,8 @@ export function Header({ locale, alternates }: Props) {
 						</a>
 					</Button>
 				))}
-				<Button asChild className="ml-1 max-md:hidden">
-					<a href={`${ACCOUNT_URL}/account`}>{text.signIn}</a>
+				<Button variant="outline" asChild className="ml-1 max-md:hidden">
+					<a href={`${ACCOUNT_URL}/account`}>{text.account}</a>
 				</Button>
 
 				<BubbleMenu label={text.menu} items={menu} className="md:hidden" />
