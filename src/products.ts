@@ -6,7 +6,7 @@ export const products: Record<string, { name: string; description: Record<Locale
 		name: 'Pine',
 		description: {
 			en: 'An agent workspace dedicated to expanding possibilities for everyone.',
-			zh: '致力于为所有人提供更多可能性的 AI 代理工作区。',
+			zh: '致力于为所有人提供更多可能性的 AI 工作伙伴。',
 		},
 	},
 };
