@@ -1,8 +1,9 @@
 // @ts-check
+import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
-import rehypeAlerts from '@aldine/ui/plugins/rehype-alerts.mjs';
+import rehypeAlerts from './src/plugins/rehype-alerts.mjs';
 import rehypeMdLinks from './src/plugins/rehype-md-links.mjs';
 
 export default defineConfig({
@@ -10,6 +11,7 @@ export default defineConfig({
 	output: 'static',
 	trailingSlash: 'ignore',
 	integrations: [
+		react(),
 		sitemap({
 			i18n: { defaultLocale: 'en', locales: { en: 'en', zh: 'zh-CN' } },
 			// The root only sends visitors to their locale; it is not a page.
@@ -23,5 +25,10 @@ export default defineConfig({
 			defaultColor: false,
 		},
 	},
-	vite: { plugins: [tailwindcss()] },
+	vite: {
+		plugins: [tailwindcss()],
+		optimizeDeps: { include: ['react-dom/client'] },
+		// The `/*!` notices of the libraries stay in the scripts, as their licenses ask.
+		build: { rolldownOptions: { output: { comments: { legal: true } } } },
+	},
 });

@@ -1,0 +1,48 @@
+---
+/** The document around every page. Pages are React; Astro makes the files and hydrates the parts that need a browser. */
+import BaseHead from '../components/BaseHead.astro';
+import { Footer } from '../components/site/Footer';
+import { Header } from '../components/site/Header';
+import { ThemeToggle } from '../components/site/ThemeToggle';
+import { languageTag, localeFromUrl, locales, localize, t, unlocalize, type Locale } from '../i18n';
+
+interface Props {
+	title: string;
+	description: string;
+	/** This page in each locale; defaults to the same path in every locale. Omit a locale with no translation. */
+	alternates?: Partial<Record<Locale, string>>;
+	/** Keep this page out of search results (its links are still followed). */
+	noindex?: boolean;
+}
+
+const { title, description, noindex, alternates: given } = Astro.props;
+const locale = localeFromUrl(Astro.url);
+const text = t(locale);
+const path = unlocalize(Astro.url.pathname);
+const alternates = given ?? Object.fromEntries(locales.map((l) => [l, localize(path, l)]));
+---
+
+<!doctype html>
+<html lang={languageTag[locale]}>
+	<head>
+		<BaseHead title={title} description={description} noindex={noindex} alternates={alternates} />
+	</head>
+	<body class="flex min-h-svh flex-col" data-copy-label={text.copy} data-copied-label={text.copied}>
+		<a
+			href="#main"
+			class="sr-only z-50 rounded-2xl bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+			>{text.skip}</a
+		>
+		<header class="sticky top-0 z-40">
+			<div class="header-blur pointer-events-none absolute inset-x-0 top-0 -bottom-6 -z-1" aria-hidden="true"></div>
+			<Header client:load locale={locale} alternates={alternates} />
+			<slot name="bar" />
+		</header>
+		<main id="main" class="flex-1">
+			<slot />
+		</main>
+		<Footer locale={locale}>
+			<ThemeToggle client:idle locale={locale} />
+		</Footer>
+	</body>
+</html>

@@ -1,4 +1,4 @@
-import type { Locale } from '@aldine/ui/i18n';
+import type { Locale } from '@/i18n';
 
 /** Products with documentation. The key is the folder name in the repository and the URL segment. */
 export const products: Record<string, { name: string; description: Record<Locale, string> }> = {
