@@ -59,19 +59,19 @@ DeepSeek 的 **API 平台**（`platform.deepseek.com`）和它的网页聊天（
 
 **第 1 步：打开模型控件**
 
-- 打开一个新会话，点输入框右下方的 **选择模型（Choose model）**（①）。已经选过模型时，这里显示的是模型的名字。
+- 打开一个新会话，点输入框右下方的 **选择模型**（①）。已经选过模型时，这里显示的是模型的名字。
 
-![Pine 输入框右下方的“选择模型（Choose model）”](../../images/zh-CN/model-control.webp)
+![Pine 输入框右下方的“选择模型”](../../images/zh-CN/model-control.webp)
 
 **第 2 步：浏览全部模型**
 
-- 还没有连接任何提供商时，菜单里只有 **浏览所有模型…（Browse all models…）**（②），点它。（最上面的 **模型怎么选（How models work）** 会打开讲解模型与模型服务的图解教程，想先了解可以点开看看。）
+- 还没有连接任何提供商时，菜单里只有 **浏览所有模型…**（②），点它。（最上面的 **模型怎么选** 会打开讲解模型与模型服务的图解教程，想先了解可以点开看看。）
 
-![“选择模型（Choose model）”下拉菜单](../../images/zh-CN/model-menu-empty.webp)
+![“选择模型”下拉菜单](../../images/zh-CN/model-menu-empty.webp)
 
 **第 3 步：管理提供商**
 
-- 在弹出的窗口里点 **管理服务或模型（Manage providers and models）**（③）。
+- 在弹出的窗口里点 **管理服务或模型**（③）。
 
 ![模型选择窗口](../../images/zh-CN/model-dialog.webp)
 
@@ -84,19 +84,19 @@ DeepSeek 的 **API 平台**（`platform.deepseek.com`）和它的网页聊天（
 
 **第 6、7 步：粘贴 Key**
 
-- 在 **连接 DeepSeek（Connect DeepSeek）** 对话框里，把刚才复制的 API Key 粘贴到输入框（⑥）。
-- 点 **继续（Continue）**（⑦）。
+- 在 **连接 DeepSeek** 对话框里，把刚才复制的 API Key 粘贴到输入框（⑥）。
+- 点 **继续**（⑦）。
 
-![“连接 DeepSeek（Connect DeepSeek）”对话框](../../images/zh-CN/deepseek-key.webp)
+![“连接 DeepSeek”对话框](../../images/zh-CN/deepseek-key.webp)
 
-连接成功后，DeepSeek 的模型会出现在模型列表里。回到会话，点 **选择模型（Choose model）** 选一个模型，随便发一句话，收到回答就说明连接成功。
+连接成功后，DeepSeek 的模型会出现在模型列表里。回到会话，点 **选择模型** 选一个模型，随便发一句话，收到回答就说明连接成功。
 
 ## 确认连接可用
 
 - 能正常回答：完成。
 - 提示认证失败、Key 无效：回到“在 DeepSeek 平台获取 API Key” 检查 Key 是否完整复制、有没有多出的空格，必要时重新创建。
 - 提示余额不足：到 DeepSeek 平台的 **Top up** 页面充值，或在 **Usage** 页面查看余额与用量。
-- 一直无响应或网络错误：确认网络能访问 `platform.deepseek.com`；需要代理时，在 **Pine 设置（Pine Settings）→ 通用（General）** 的 **使用代理（Use a proxy）** 一行点 **设置（Set up）** 填写。
+- 一直无响应或网络错误：确认网络能访问 `platform.deepseek.com`；需要代理时，在 **Pine 设置 → 通用** 的 **使用代理** 一行点 **设置** 填写。
 
 ## 使用提示
 
@@ -105,7 +105,7 @@ DeepSeek 的 **API 平台**（`platform.deepseek.com`）和它的网页聊天（
   - `deepseek-v4-pro`：能力更强。
 - 官方的最新模型名与价格见 [DeepSeek API 文档](https://api-docs.deepseek.com/)。Pine 的模型目录随版本更新，列表里看到的名字以 Pine 为准。
 - 先用较便宜的模型把流程跑通，需要更强能力时再切换。
-- DeepSeek 在高峰时段按双倍价格计费：北京时间周一至周五 9:00–12:00 和 14:00–18:00，中国法定节假日除外。这时花费旁会出现红色的 **高峰（Peak）** 标记，不急的任务可以错开这些时段。通过 Octavo 使用 DeepSeek 模型时，没有高峰价格。
-- 输入框底部的 **上下文占用（Context usage）** 旁会显示本次对话目前的花费；点开它可以设置 **会话成本上限（Session cost limit）**，到达上限会自动停止。
-- 如果你使用的是自建网关或第三方聚合服务，不在内置列表里，可以在同一个窗口选择 **添加自定义模型（Add custom model）**，填写接口地址（例如 DeepSeek 的 OpenAI 兼容地址 `https://api.deepseek.com`）、Key 和模型名。
+- DeepSeek 在高峰时段按双倍价格计费：北京时间周一至周五 9:00–12:00 和 14:00–18:00，中国法定节假日除外。这时花费旁会出现红色的 **高峰** 标记，不急的任务可以错开这些时段。通过 Octavo 使用 DeepSeek 模型时，没有高峰价格。
+- 输入框底部的 **上下文占用** 旁会显示本次对话目前的花费；点开它可以设置 **会话成本上限**，到达上限会自动停止。
+- 如果你使用的是自建网关或第三方聚合服务，不在内置列表里，可以在同一个窗口选择 **添加自定义模型**，填写接口地址（例如 DeepSeek 的 OpenAI 兼容地址 `https://api.deepseek.com`）、Key 和模型名。
 - 同一个 Key 想在多台电脑上用，建议为每台电脑分别创建一个 Key（比如 `Pine Mac`、`Pine Windows`），方便单独停用。

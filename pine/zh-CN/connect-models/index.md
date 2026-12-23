@@ -21,10 +21,10 @@ order: 37
 
 所有服务都在同一个地方连接：
 
-1. 点输入框右下方的模型控件 → **浏览所有模型…（Browse all models…）** → **管理服务或模型（Manage providers and models）**。
+1. 点输入框右下方的模型控件 → **浏览所有模型…** → **管理服务或模型**。
 2. 搜索服务的名字并点它。Pine 内置了 Anthropic、OpenAI、Google、DeepSeek、智谱、Moonshot、OpenRouter、Command Code 等多家服务。
 3. 按提示粘贴 API 密钥，或在浏览器里登录。
-4. 列表里没有的服务，选 **添加自定义模型（Add custom model）**，填写接口地址、密钥和模型名。
+4. 列表里没有的服务，选 **添加自定义模型**，填写接口地址、密钥和模型名。
 
 ## 分步教程
 
