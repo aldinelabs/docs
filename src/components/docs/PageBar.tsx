@@ -37,7 +37,7 @@ function Panel({ side, title, description, trigger, closeLabel, children }: { si
 export function PageBar({ locale, name, pages, headings }: Props) {
 	const text = t(locale);
 	return (
-		<div className={cn(container, 'flex h-10 items-center justify-between gap-4 pb-1 lg:hidden')}>
+		<div data-page-bar className={cn(container, 'flex h-10 items-center justify-between gap-4 pb-1 lg:hidden')}>
 			<Panel
 				side="left"
 				title={name}

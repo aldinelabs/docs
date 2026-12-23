@@ -42,6 +42,8 @@ When a change in the software alters the interface or a documented flow, update 
 
 Astro builds static pages; the interface is React with shadcn components (Rhea style, Neutral colors, `components.json`), the same as aldine.cn. The theme in `src/styles/global.css`, the components in `src/components/ui` and the header and footer in `src/components/site` are copies of the main site's, so a change there needs the same change here. Search runs in the browser on `/<locale>/search.json`, which the build makes from the pages.
 
+The phone's menu in `src/components/react-bits` is adapted from [React Bits](https://reactbits.dev) and used here as part of this site. It keeps its own license, MIT + Commons Clause (`src/components/react-bits/LICENSE.md`), which does not allow the component itself to be sold, sublicensed or redistributed.
+
 ### Deploying
 
 The site is static and is hosted on Tencent EdgeOne Pages at **docs.aldine.cn**; every push to `main` is built and published.
@@ -94,6 +96,8 @@ Aldine Labs 软件的用户文档，发布在 **docs.aldine.cn**。
 ### 站点
 
 Astro 生成静态页面，界面用 React 和 shadcn 组件（Rhea 风格、Neutral 配色，见 `components.json`），与 aldine.cn 一致。`src/styles/global.css` 的主题、`src/components/ui` 的组件以及 `src/components/site` 的页头和页脚都是从官网复制来的，官网改动后这里要同步修改。搜索在浏览器里进行，使用构建时从页面生成的 `/<语言>/search.json`。
+
+`src/components/react-bits` 里的手机菜单改编自 [React Bits](https://reactbits.dev)，作为本站的一部分使用。它沿用自己的许可 MIT + Commons Clause（见 `src/components/react-bits/LICENSE.md`），不允许出售、再授权或再分发组件本身。
 
 ### 部署
 

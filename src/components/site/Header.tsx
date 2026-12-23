@@ -1,9 +1,9 @@
 import { cn } from 'cn';
 import { LanguagesIcon, SearchIcon } from 'lucide-react';
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { BubbleMenu, type BubbleMenuItem } from '@/components/react-bits/BubbleMenu';
 import { Button } from '@/components/ui/button';
 import { Kbd } from '@/components/ui/kbd';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { ACCOUNT_URL, MAIN_URL } from '@/consts';
 import { languageName, localize, locales, t, type Locale } from '@/i18n';
 import { container } from '@/lib/ui';
@@ -26,9 +26,6 @@ function rememberLocale(locale: Locale) {
 	}
 }
 
-const line = 'block h-0.5 w-4.5 rounded-full bg-current';
-const menuLink = 'flex min-h-12 items-center gap-2 rounded-2xl px-3 text-xl font-medium tracking-[-0.01em] outline-none focus-visible:ring-3 focus-visible:ring-ring/30 active:bg-muted aria-[current=page]:bg-muted';
-
 /** The main site's header; its links lead there, but for the documentation. */
 export function Header({ locale, alternates }: Props) {
 	const text = t(locale);
@@ -45,6 +42,25 @@ export function Header({ locale, alternates }: Props) {
 	const [searching, setSearching] = useState(false);
 	const [searched, setSearched] = useState(false);
 	const [shortcut, setShortcut] = useState('⌘K');
+
+	/** What a phone's menu holds: the links that the header has no room for. */
+	const menu: BubbleMenuItem[] = [
+		...links.map(({ href, label, active }) => ({ key: href, href, 'aria-current': active ? ('page' as const) : undefined, children: label })),
+		...others.map((other) => ({
+			key: other.locale,
+			href: other.href,
+			hrefLang: other.locale,
+			lang: other.locale,
+			onClick: () => rememberLocale(other.locale),
+			children: (
+				<>
+					<LanguagesIcon className="size-5" aria-hidden="true" />
+					{other.label}
+				</>
+			),
+		})),
+		{ key: 'account', href: `${ACCOUNT_URL}/account`, children: text.signIn },
+	];
 
 	function search(open: boolean) {
 		setSearching(open);
@@ -108,37 +124,7 @@ export function Header({ locale, alternates }: Props) {
 					<a href={`${ACCOUNT_URL}/account`}>{text.signIn}</a>
 				</Button>
 
-				<Sheet>
-					<SheetTrigger
-						aria-label={text.menu}
-						className="flex size-9 flex-col items-center justify-center gap-1.5 rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/30 md:hidden"
-					>
-						<span className={line} />
-						<span className={line} />
-					</SheetTrigger>
-					<SheetContent closeLabel={text.close} className="overflow-y-auto">
-						<SheetHeader className="pb-2">
-							<SheetTitle>{text.menu}</SheetTitle>
-							<SheetDescription className="sr-only">{text.siteTitle}</SheetDescription>
-						</SheetHeader>
-						<nav aria-label={text.menu} className="flex flex-1 flex-col gap-1 px-3 pb-6">
-							{links.map(({ href, label, active }) => (
-								<a key={href} href={href} aria-current={active ? 'page' : undefined} className={menuLink}>
-									{label}
-								</a>
-							))}
-							{others.map((other) => (
-								<a key={other.locale} href={other.href} hrefLang={other.locale} lang={other.locale} onClick={() => rememberLocale(other.locale)} className={menuLink}>
-									<LanguagesIcon className="size-5" aria-hidden="true" />
-									{other.label}
-								</a>
-							))}
-							<Button size="lg" asChild className="mt-auto">
-								<a href={`${ACCOUNT_URL}/account`}>{text.signIn}</a>
-							</Button>
-						</nav>
-					</SheetContent>
-				</Sheet>
+				<BubbleMenu label={text.menu} items={menu} className="md:hidden" />
 			</div>
 			{searched && (
 				<Suspense>
