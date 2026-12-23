@@ -347,6 +347,11 @@
 	mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5rem), transparent);
 }
 
+/* The open menu covers the page bar as well. */
+header:has(.bubble-menu[data-state="open"]) [data-page-bar] {
+	visibility: hidden;
+}
+
 .prose {
 	/* On a phone and a tablet, the page bar sits under the header. */
 	& :where(h1, h2, h3, h4, h5, h6) {
@@ -466,5 +471,83 @@
 		.code-block:not(:hover) &:not(:focus-visible) {
 			opacity: 0;
 		}
+	}
+}
+
+/* The bubble menu (components/react-bits/BubbleMenu.tsx): the bubbles pop up in turn and leave together. */
+.bubble-menu {
+	animation: bubble-fade 0.2s ease-out both;
+
+	.bubble {
+		animation: bubble-pop 0.5s cubic-bezier(0.34, 1.45, 0.64, 1) var(--bubble-delay) both;
+	}
+
+	.bubble-label {
+		animation: bubble-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--bubble-delay) + 0.05s) both;
+	}
+
+	&[data-state="closed"],
+	&[data-state="closed"] :is(.bubble, .bubble-label) {
+		animation-duration: 0.2s;
+		animation-delay: 0s;
+		animation-timing-function: ease-in;
+	}
+
+	&[data-state="closed"] {
+		animation-name: bubble-fade-out;
+	}
+
+	&[data-state="closed"] .bubble {
+		animation-name: bubble-shrink;
+	}
+
+	&[data-state="closed"] .bubble-label {
+		animation-name: bubble-sink;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		& .bubble,
+		& .bubble-label,
+		&[data-state="closed"] :is(.bubble, .bubble-label) {
+			animation: none;
+		}
+	}
+}
+
+@keyframes bubble-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes bubble-fade-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes bubble-pop {
+	from {
+		transform: scale(0);
+	}
+}
+
+@keyframes bubble-shrink {
+	to {
+		transform: scale(0);
+	}
+}
+
+@keyframes bubble-rise {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+}
+
+@keyframes bubble-sink {
+	to {
+		opacity: 0;
+		transform: translateY(24px);
 	}
 }
