@@ -23,11 +23,14 @@ Pine's version shows above the cards; clicking it opens **Pine Settings › Abou
 
 When the agent opens a card or presents a file in Preview, that card pulses in yellow until you hover it. A file the agent presents fullscreen opens as a pulsing tab behind the current one, never taking focus.
 
+While you keep refining one file with the agent, it widens the workbench and gives the preview the whole column, then sets it back when the work moves on. The window grows with it, so the conversation keeps its width; only when the window is maximized or fullscreen, or the screen has no more room, does the extra width come from the conversation. Once you drag the leading edge in a session, the agent leaves that session's width alone unless you ask.
+
 The "Workbench" guide under **More › Guides** in the left sidebar walks through the panels, plus Artifacts' folders, versions and dragging files out, with pictures.
 
 ## Artifacts
 
 - **Folders**: when there are many files, the agent files deliverables into folders (such as "Reports › Week 1"), and the list shows a collapsible folder tree whose open folders are remembered per conversation. Folders only organize the list; the files stay where they are on disk. To group them differently, just tell Pine.
+- **Opening**: point at a file and an **Open** button appears on the right, which opens it with the system's default application. The arrow beside it holds the other actions: **Show in file manager**, **Copy path**, preview, rename and more; right-clicking the file lists them too. In a browser the button is **Download file**; on a touch screen, press and hold the file for the menu.
 - **Dragging out**: drag a file from the list into the composer or the file tree, or onto the desktop, Finder or another app.
 - **Versions**: each time the agent submits a file, Pine keeps a copy as it was at that moment (files up to 25 MB; up to 1 GB per project, the oldest removed first). A file with more than one version shows a clock badge with the count; right-click it and choose **Version history** to look. Clicking a submitted file in the conversation opens it as it was when submitted.
 
