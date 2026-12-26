@@ -6,7 +6,7 @@ order: 9
 
 # WeChat remote
 
-**WeChat remote** (experimental) lets you use your own WeChat, through Tencent's ClawBot, to send tasks to the Pine on this computer, follow their progress, handle approvals and get files back. Its settings are in **Pine Settings › Remote control › WeChat**.
+**WeChat remote** lets you use your own WeChat, through Tencent's ClawBot, to send tasks to the Pine on this computer, follow their progress, handle approvals and get files back. Its settings are in **Pine Settings › Remote control › WeChat**.
 
 > [!WARNING]
 > With WeChat remote on, anyone who gets into your WeChat account can direct Pine on this computer. Messages pass through Tencent's servers, and the connected account can read session titles, search results and replies of every project. Set the limits below with that in mind.
