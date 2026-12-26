@@ -51,7 +51,7 @@ Pine 会打开浏览器。在浏览器里完成登录，看到 **登录成功** 
 **Free** 套餐可以直接开始用。想把 Pine 用在日常工作里，推荐订阅付费套餐：**Plus** 的用量是 Free 的 10 倍，**Pro** 是 20 倍，**Max** 是 40 倍，同时运行的子会话也更多。有两个地方可以订阅：
 
 - **在 Pine 里**：打开 **Pine 设置 → Octavo → 套餐**，点 **选择 Plus** 等按钮，在浏览器的付款页完成付款。
-- **在网站上**：打开 [Octavo 页面](https://aldine.cn/zh/octavo/)，点 **订阅 Plus** 等按钮，用同一个 Aldine 账户登录后付款。
+- **在网站上**：打开 [Octavo 页面](https://aldinelabs.com/zh/octavo/)，点 **订阅 Plus** 等按钮，用同一个 Aldine 账户登录后付款。
 
 ![Pine 设置里的 Octavo 套餐](../../images/zh-CN/octavo-plans.webp)
 

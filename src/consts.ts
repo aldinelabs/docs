@@ -6,6 +6,9 @@ export const CONTACT = {
 };
 /** The main site. Brand files stay there; this repository does not ship them. */
 export const MAIN_URL = 'https://aldine.cn';
+
+/** Octavo is on a site of its own; the main site does not serve it. */
+export const OCTAVO_SITE_URL = 'https://aldinelabs.com';
 export const BRAND = {
 	logoOnLight: `${MAIN_URL}/brand/logo-dark.svg`,
 	logoOnDark: `${MAIN_URL}/brand/logo-light.svg`,

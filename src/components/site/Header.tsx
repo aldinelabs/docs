@@ -5,7 +5,7 @@ import { BubbleMenu, type BubbleMenuItem } from '@/components/react-bits/BubbleM
 import GradualBlur from '@/components/react-bits/GradualBlur';
 import { Button } from '@/components/ui/button';
 import { Kbd } from '@/components/ui/kbd';
-import { ACCOUNT_URL, MAIN_URL } from '@/consts';
+import { ACCOUNT_URL, MAIN_URL, OCTAVO_SITE_URL } from '@/consts';
 import { languageName, localize, locales, t, type Locale } from '@/i18n';
 import { container } from '@/lib/ui';
 import { Logo } from './Logo';
@@ -33,7 +33,7 @@ export function Header({ locale, alternates }: Props) {
 	const main = (path: string) => MAIN_URL + localize(path, locale);
 	const links = [
 		{ href: main('/pine/'), label: 'Pine', active: false },
-		{ href: main('/octavo/'), label: 'Octavo', active: false },
+		{ href: OCTAVO_SITE_URL + localize('/octavo/', locale), label: 'Octavo', active: false },
 		{ href: main('/trutina/'), label: 'Trutina', active: false },
 		{ href: main('/journal/'), label: text.journal, active: false },
 		{ href: localize('/', locale), label: text.docs, active: true },

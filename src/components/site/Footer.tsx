@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import { MailIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { CONTACT, ICP, MAIN_URL, ORG_NAME } from '@/consts';
+import { CONTACT, ICP, MAIN_URL, OCTAVO_SITE_URL, ORG_NAME } from '@/consts';
 import { localize, t, type Locale } from '@/i18n';
 import { container } from '@/lib/ui';
 import { products } from '@/products';
@@ -41,7 +41,7 @@ export function Footer({ locale, children }: { locale: Locale; children?: ReactN
 			links: [
 				{ href: main('/trutina/'), label: 'Trutina' },
 				{ href: main('/pine/'), label: 'Pine' },
-				{ href: main('/octavo/'), label: 'Octavo' },
+				{ href: OCTAVO_SITE_URL + localize('/octavo/', locale), label: 'Octavo' },
 			],
 		},
 		{

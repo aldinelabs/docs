@@ -30,7 +30,7 @@ Octavo 有 **Free**、**Plus**、**Pro** 和 **Max** 四种套餐。每种套餐
 
 ![Pine 设置里的 Octavo 套餐](../../images/zh-CN/octavo-plans.webp)
 
-- **订阅**：在 Free 上点 **选择 Plus** 或 **选择 Pro**，在浏览器的付款页完成付款。也可以在网站的 [Octavo 页面](https://aldine.cn/zh/octavo/)订阅，登录同一个 Aldine 账户即可。
+- **订阅**：在 Free 上点 **选择 Plus** 或 **选择 Pro**，在浏览器的付款页完成付款。也可以在网站的 [Octavo 页面](https://aldinelabs.com/zh/octavo/)订阅，登录同一个 Aldine 账户即可。
 - **升级**：在 Plus 上点 **升级到 Pro**。Pine 会先显示准确金额，点 **支付** 后从已保存的付款方式扣除本月剩余时间的差价，大约一分钟内生效。
 - **换到较低的套餐**：在 Pro 上点 **改为 Plus**。现在不会扣款，下次续订前仍可使用 Pro；改变主意时点 **继续使用 Pro**。
 - **取消或更换付款方式**：点 **管理订阅**，在浏览器打开的页面里操作。取消后，付费套餐用到当期结束，之后变为 Free。
