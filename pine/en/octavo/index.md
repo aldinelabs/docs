@@ -51,7 +51,7 @@ After you sign in, Pine asks **Use Octavo's optimized setup?** and lists the mod
 You can start right away on **Free**. For everyday work with Pine, we recommend a paid plan: **Plus** has 10x the usage of Free, **Pro** 20x and **Max** 40x, and they run more sub-sessions at the same time. You can subscribe in two places:
 
 - **In Pine**: open **Pine Settings → Octavo → Plan**, click **Choose Plus** or another plan's button, and pay on the page that opens in your browser.
-- **On the website**: open the [Octavo page](https://aldine.cn/en/octavo/), click **Subscribe to Plus** or another plan's button, sign in with the same Aldine Account, and pay.
+- **On the website**: open the [Octavo page](https://aldinelabs.com/en/octavo/), click **Subscribe to Plus** or another plan's button, sign in with the same Aldine Account, and pay.
 
 ![Octavo's plans in Pine Settings](../../images/en/octavo-plans.webp)
 

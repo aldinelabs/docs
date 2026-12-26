@@ -30,7 +30,7 @@ Paid plans renew every month and can be cancelled at any time. Change your plan 
 
 ![Octavo's plans in Pine Settings](../../images/en/octavo-plans.webp)
 
-- **Subscribe**: on Free, click **Choose Plus** or **Choose Pro** and pay on the page that opens in your browser. You can also subscribe on the website's [Octavo page](https://aldine.cn/en/octavo/), signed in with the same Aldine Account.
+- **Subscribe**: on Free, click **Choose Plus** or **Choose Pro** and pay on the page that opens in your browser. You can also subscribe on the website's [Octavo page](https://aldinelabs.com/en/octavo/), signed in with the same Aldine Account.
 - **Upgrade**: on Plus, click **Upgrade to Pro**. Pine shows the exact amount first; **Pay** charges the difference for the rest of the month to your saved payment method, and Pro starts within about a minute.
 - **Switch to a smaller plan**: on Pro, click **Switch to Plus**. Nothing is charged now, and you keep Pro until the next renewal. If you change your mind, click **Stay on Pro**.
 - **Cancel, or replace the payment method**: click **Manage subscription** and use the page that opens in your browser. After you cancel, the paid plan lasts until the end of the period you paid for, and your plan is Free after that.
