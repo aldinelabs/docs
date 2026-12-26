@@ -96,7 +96,7 @@ DeepSeek 的 **API 平台**（`platform.deepseek.com`）和它的网页聊天（
 - 能正常回答：完成。
 - 提示认证失败、Key 无效：回到“在 DeepSeek 平台获取 API Key” 检查 Key 是否完整复制、有没有多出的空格，必要时重新创建。
 - 提示余额不足：到 DeepSeek 平台的 **Top up** 页面充值，或在 **Usage** 页面查看余额与用量。
-- 一直无响应或网络错误：确认网络能访问 `platform.deepseek.com`；需要代理时，在 **Pine 设置 → 通用** 的 **使用代理** 一行点 **设置** 填写。
+- 一直无响应或网络错误：确认网络能访问 `platform.deepseek.com`；Pine 默认跟随系统代理，要用别的代理时，在 **Pine 设置 → 通用** 的 **代理** 一行点 **设置** 填写。
 
 ## 使用提示
 

@@ -34,11 +34,14 @@ The sections are covered one by one below, in the menu's order. **Remote control
 
 - **Quick composer**: a global shortcut that opens a floating composer from any app to start a new conversation. Besides your projects, its project picker offers **Orchestrator**, which hands the message, with its attachments and context, to the [Orchestrator](orchestrator.md). With the screen recording and accessibility permissions, it can also take the frontmost app's window and selected text as context, which the × at its right end removes; files, pasted images and long text can be added before the main window opens. Enter opens the conversation in a window; `⌃ + Enter` (`Alt + Enter` on Windows and Linux) sends it in the background without bringing a Pine window forward, and a system notification tells you when the answer is ready; clicking it opens the conversation.
 - **Keep running in the background** (macOS and Windows desktop app): closing the last window keeps Pine in the menu bar (macOS) or notification area (Windows), so automations, remote control and the quick composer stay available. To quit completely, choose **Quit Pine** from the tray icon. The tray menu is described in [Remote control](remote.md).
-- **Use a proxy**: sends Pine's own requests through an HTTP or HTTPS proxy. Off by default. The row shows the current address or **Off**, and **Set up** opens the **Proxy settings** dialog: turn on **Use a proxy**, enter the **Proxy address** (such as `127.0.0.1:7890`) and click **Save**; after that, the switch in the dialog turns it on and off at once. SOCKS proxies and proxies that need a user name and password are not supported.
-  - **Connect directly to**: hosts that skip the proxy, separated by commas; their subdomains are included. This computer (localhost) is always reached directly.
+- **Proxy**: how Pine's own requests connect. The row shows the choice in use, and **Set up** opens the **Proxy settings** dialog with three choices, each applied at once:
+  - **Follow system** (default): uses the proxy from the system settings, PAC files and exceptions included, and follows a change without a restart. HTTP, HTTPS and SOCKS5 proxies work. On a [Pine server](../advanced/server.md) it uses the `HTTP_PROXY`, `HTTPS_PROXY` and `NO_PROXY` variables the server was started with.
+  - **Set manually**: always uses the **Proxy address** you enter (such as `127.0.0.1:7890`); click **Save** to apply it. HTTP and HTTPS proxies only, not SOCKS.
+  - **Don't use a proxy**: always connects directly.
+  - Proxies that need a user name and password are not supported.
+  - **Connect directly to** (with **Set manually**): hosts that skip the proxy, separated by commas; their subdomains are included. This computer (localhost) is always reached directly.
   - It covers model requests and provider sign-in, web search, remote MCP servers, setting up Remote control connections, WeChat, web images in replies, and checking for and downloading updates.
   - It does not cover commands the agent runs, local MCP servers or Amazon Bedrock models.
-  - While it is off, Pine's model requests connect directly and do not follow the system proxy.
 - **Diagnostic logging**: records errors and sleep recovery events on this computer to help troubleshoot. Keeps the two most recent logs, about 2 MB in total; conversation text is excluded and logs are never uploaded automatically. Turning it off stops recording and keeps existing logs.
 
 ## Appearance

@@ -27,7 +27,7 @@ Not sure which chip your Mac has? Click the Apple menu in the top-left corner â†
 
 - **An Aldine Account with an Octavo plan** (recommended). Once you sign in, chat models, image generation and web search all work, with no keys to get; see [Get started with Octavo](octavo/index.md). Creating a new account needs an invitation code for now.
   - Pine works without an Aldine Account too: use your own **API key**, a subscription account that supports sign-in authorization, or a self-hosted or third-party compatible endpoint; see [Connect other services](connect-models/index.md).
-- **A network connection that can reach the model service you choose.** Some providers need a proxy in some regions, so first make sure you can open the provider's website. A proxy has to be set in Pine itself; see **Use a proxy** in the [Settings reference](configuration/settings.md).
+- **A network connection that can reach the model service you choose.** Some providers need a proxy in some regions, so first make sure you can open the provider's website. Pine follows the system proxy by default; to set another one, see **Proxy** in the [Settings reference](configuration/settings.md).
 - **A folder you want Pine to work on** (documents, spreadsheets, and reference material all work).
 
 ### About data and privacy

@@ -58,7 +58,7 @@ The first launch sets up the sandbox, which needs you to click "Yes" in the UAC 
 Click the model control at the bottom of the input box and confirm a model is selected. With Octavo, check under **Pine Settings → Octavo** that you are signed in and your usage isn't used up, see [Account and common problems](octavo/account.md); with your own key, check the API key is correct and the account has balance. Finally, make sure your network can reach the provider.
 
 **A network error or timeout after sending.**
-If a response ended on an error, first try **Retry** below the error. It is usually a network problem: make sure you can open the provider's website. If you need a proxy, click **Set up** beside **Use a proxy** under **Pine Settings → General** and enter it there; Pine's model requests do not follow the system proxy.
+If a response ended on an error, first try **Retry** below the error. It is usually a network problem: make sure you can open the provider's website. Pine follows the system proxy by default; to use another one, or none, click **Set up** beside **Proxy** under **Pine Settings → General**.
 
 **Costs are rising faster than expected.**
 The conversation's cost so far is shown next to **Context usage** at the bottom of the input box; click it to set a **Session cost limit**. To find out which model, kind of work or project the cost comes from, open **More → [Usage](configuration/usage.md)** in the sidebar. For long sessions, click **Compact context now** to compress the context, or start a new session.

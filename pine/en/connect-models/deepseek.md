@@ -95,7 +95,7 @@ Once connected, DeepSeek's models appear in the model list. Go back to the sessi
 - It answers normally: you're done.
 - It reports an authentication failure or invalid key: go back to “Get an API key on the DeepSeek platform” and check that the key was copied in full with no extra spaces; create a new one if needed.
 - It reports insufficient balance: top up on the **Top up** page of the DeepSeek platform, or check your balance and usage on the **Usage** page.
-- It never responds, or shows a network error: make sure your network can reach `platform.deepseek.com`; if you need a proxy, click **Set up** beside **Use a proxy** under **Pine Settings → General** and enter it there.
+- It never responds, or shows a network error: make sure your network can reach `platform.deepseek.com`; Pine follows the system proxy by default; to use another one, click **Set up** beside **Proxy** under **Pine Settings → General**.
 
 ## Tips
 

@@ -109,7 +109,7 @@ None of these are required; come back to them when you need them. For a full exp
 | Global shortcut to bring up the quick composer | Gear → **General → Quick composer** |
 | Keep running in the background after closing the window (so automations keep working) | Gear → **General → Keep running in the background** |
 | Share one computer with family or colleagues, each with their own conversations, projects and model connections | Gear → **Multiple users** |
-| Send Pine's requests through a proxy | Gear → **General → Use a proxy** |
+| Send Pine's requests through a proxy | Gear → **General → Proxy** |
 | See the version, check for updates | Gear → **About** |
 | Automations (scheduled or folder-change-triggered unattended tasks) | Top of the left sidebar: **More → Automations** |
 | Skills (reusable ways of working) | Top of the left sidebar: **More → Skills** |
