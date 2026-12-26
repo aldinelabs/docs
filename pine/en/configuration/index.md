@@ -41,6 +41,6 @@ Click the gear in the title bar or press `Mod + ,` to open **Pine Settings**. Th
 | **Projects** | Every project and its data usage; clearing temporary files and attachments | [Settings reference](settings.md) |
 | **Remote control** | Keeping awake, pairing devices through Aldine, Browser access, WeChat | [Remote control](remote.md), [WeChat remote](wechat.md) |
 | **Multiple users** | Adding, switching and deleting users, and whether Pine asks who's using it at launch (desktop app only) | [Settings reference](settings.md) |
-| **About** | Version, Check for updates, links to the docs and source code, license and open-source software | [Settings reference](settings.md) |
+| **About** | Version, Check for updates, Download updates automatically, links to the docs and source code, license and open-source software | [Settings reference](settings.md) |
 
 The Orchestrator sits at the top of the left sidebar; see [Orchestrator](orchestrator.md). Automations, Skills, MCP servers, memory and Usage are not in the settings dialog but in the **More** menu at the top of the left sidebar; see [Automations, Skills and MCP](automations.md), [Working with sessions](sessions.md#memory) and [Usage](usage.md).

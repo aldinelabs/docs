@@ -10,7 +10,16 @@ order: 40
 
 ### Updates
 
-Pine checks for updates every two hours. When a new version is available, Pine shows an **update dialog** with what's new and lets you install it. When an update spans several versions, the dialog lists the notes of each one, newest first. While downloading, it shows the percentage; at 100% it says "Preparing update". When the update is ready, click **Restart and install** in the dialog; Pine restarts and finishes installing only after you do. **Download in background**, or closing the dialog, lets you keep using Pine while it downloads; the foot of the left sidebar shows the progress.
+Pine checks for updates by itself: when it starts, every hour, and when you come back to it or the network returns. It downloads a new version in the background without interrupting you. A ring above your picture in the left sidebar shows the progress, and then **Update ready to install**: click it to open the update dialog, and then **Restart and install**. Usually only what changed is downloaded. An interrupted download is tried again by itself and continues where it stopped.
+
+The first time the new version opens, it shows the release notes. To read them before updating, click the update line above your picture; when an update spans several versions, the notes of each are listed, newest first.
+
+On a Mac, installing an update asks for an administrator's password only when you are not allowed to replace Pine yourself.
+
+To download updates yourself, turn off **Download updates automatically** in **Pine Settings → About**. Pine still checks, tells you above your picture when there is a new version, and leaves the download to you.
+
+> [!NOTE]
+> This applies from 0.43.0 on. Earlier versions check every two hours, open the update dialog for a new version and wait for you to download it, and ask for an administrator's password when installing on a Mac.
 
 To check right away, or to see which version you have, open **Pine Settings → About**: it shows "Version X.Y.Z"; click **Check for updates**. Clicking the version above the workbench on the right opens the same page and checks for you. If you already have the latest version, it says "Pine is up to date." The same page links to the documentation, release notes and issue reporting.
 

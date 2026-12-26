@@ -151,6 +151,7 @@ Switching restarts Pine as that user, asking first if sessions are running or re
 The last section of Settings, showing Pine's version. Clicking the version above the workbench on the right also opens it and checks for updates.
 
 - **Check for updates** (desktop app only): opens the update dialog when a release is available, and otherwise says **Pine is up to date.**
+- **Download updates automatically** (desktop app only): on by default. New versions download in the background, and you decide when to restart into them. It applies to every user on this computer. See [Updates](../maintenance.md#updates).
 - **Links**: **Documentation**, **Source code**, **Release notes** and **Report an issue** open in the browser.
 - **License**: Pine is released under the GNU Affero General Public License v3.0 or later; selecting it opens the full license.
 - **Open-source software**: the open-source software Pine ships or adapted, searchable by name or license, with packages grouped by license; selecting any entry opens its project page in the browser.
