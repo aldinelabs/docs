@@ -1,6 +1,6 @@
 ---
 title: "Use Octavo in other agents"
-description: "Connect Octavo to OpenCode, Cline, Kilo Code, Zed and other agents with an API key: create the key, enter the base URL and model, and handle usage and common errors."
+description: "Connect Octavo to agents other than Pine with an API key: create the key, enter the base URL and model, and handle usage and common errors."
 order: 3
 ---
 
@@ -43,197 +43,26 @@ If a key gets out, or you no longer need it, click **Revoke** beside it. New req
 
 ## Choose a model
 
-The steps below all use Octavo's default chat model, `deepseek-v4.1-flash`. To use another one, there are two ways to see the models offered now:
+Start with Octavo's default chat model, `deepseek-v4.1-flash`. To use another one, there are two ways to see the models offered now:
 
 - Open the [Octavo page](https://aldinelabs.com/en/octavo/) on the website and copy a chat model's ID. The page also shows the context length and whether the model can see images.
-- Set the environment variable as described in the next section, then run this command in a terminal. Each `id` in the result is a model you can enter:
+- Run this command in a terminal, with your own key in place of `your-key`. Each `id` in the result is a model you can enter:
 
 ```sh
 curl https://octavo.aldinelabs.com/v1/models \
-  -H "Authorization: Bearer $OCTAVO_API_KEY"
+  -H "Authorization: Bearer your-key"
 ```
 
 A key works with chat models only. For image generation, web search and the rest, use Pine.
 
-## Set the environment variable
-
-The configurations for OpenCode, Qwen Code and Pi read the key from the environment variable `OCTAVO_API_KEY`, which keeps it out of the configuration file. For the other agents, you can skip this section.
-
-In a terminal on macOS or Linux:
-
-```sh
-export OCTAVO_API_KEY="your-key"
-```
-
-In PowerShell on Windows:
-
-```powershell
-$env:OCTAVO_API_KEY = "your-key"
-```
-
-This lasts only for the current terminal window, so start the agent from the same one.
-
 ## Connect your agent
 
-If a configuration file already has content, merge the example into it instead of replacing the file. These agents can change their interface at any time; their own documentation is what counts.
+1. In the agent's model or provider settings, find an option such as **OpenAI Compatible**, **Custom provider** or "custom endpoint".
+2. Enter the base URL, key and model from the [connection details](#connection-details). If you can choose the API format, choose Chat Completions.
+3. If it asks for a context length, enter the one shown on the [Octavo page](https://aldinelabs.com/en/octavo/).
+4. Send any message. If you get an answer, the agent is connected.
 
-### OpenCode
-
-This configuration is for OpenCode 2.
-
-1. Set the environment variable `OCTAVO_API_KEY`.
-2. Add this to `~/.config/opencode/opencode.json`:
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "model": "octavo/deepseek-v4.1-flash",
-  "providers": {
-    "octavo": {
-      "name": "Octavo",
-      "env": ["OCTAVO_API_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
-      "settings": {
-        "baseURL": "https://octavo.aldinelabs.com/v1"
-      },
-      "models": {
-        "deepseek-v4.1-flash": {}
-      }
-    }
-  }
-}
-```
-
-3. Start OpenCode and run `/models` to check that Octavo's model is selected.
-
-OpenCode 1 is configured differently; see its [migration guide](https://opencode.ai/docs/migrate-v1/) first. Official documentation: [Providers](https://opencode.ai/docs/providers/).
-
-### Cline
-
-1. Open the Cline panel and click the gear icon for its settings.
-2. Set **API Provider** to **OpenAI Compatible**.
-3. Enter `https://octavo.aldinelabs.com/v1` as the **Base URL**, paste your key under **API Key**, and enter `deepseek-v4.1-flash` as the **Model**.
-
-Official documentation: [OpenAI Compatible](https://docs.cline.bot/provider-config/openai-compatible).
-
-### Kilo Code
-
-These are the steps in the VS Code extension:
-
-1. Click the gear icon to open the settings, go to **Providers**, and click **Custom provider** at the bottom.
-2. Enter `octavo` as the **Provider ID** and `Octavo` as the **Display name**, and set **Provider API** to **OpenAI Compatible**.
-3. Enter `https://octavo.aldinelabs.com/v1` as the **Base URL** and paste your key under **API key**.
-4. Under **Models**, pick from the list Kilo fetches or enter `deepseek-v4.1-flash` yourself, then click **Submit**.
-
-Official documentation: [OpenAI Compatible](https://kilo.ai/docs/ai-providers/openai-compatible).
-
-### Zed
-
-1. Run `agent: open settings` from the command palette, click **Add Provider** in the **LLM Providers** section, and add an OpenAI-compatible provider.
-2. Enter `Octavo` as the provider name and `https://octavo.aldinelabs.com/v1` as the API URL, and paste your key.
-3. Enter `deepseek-v4.1-flash` as the model ID, and the context length shown on the Octavo page as the context window.
-
-Official documentation: [Use API Access](https://zed.dev/docs/ai/use-api-access).
-
-### Qwen Code
-
-1. Set the environment variable `OCTAVO_API_KEY`.
-2. Add this to `~/.qwen/settings.json`:
-
-```json
-{
-  "modelProviders": {
-    "openai": [
-      {
-        "id": "deepseek-v4.1-flash",
-        "name": "Octavo",
-        "baseUrl": "https://octavo.aldinelabs.com/v1",
-        "envKey": "OCTAVO_API_KEY"
-      }
-    ]
-  },
-  "security": { "auth": { "selectedType": "openai" } },
-  "model": { "name": "deepseek-v4.1-flash" }
-}
-```
-
-3. Start Qwen Code and run `/model` to check that Octavo's model is selected.
-
-Official documentation: [Model Providers](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/model-providers/).
-
-### Pi
-
-1. Set the environment variable `OCTAVO_API_KEY`.
-2. Add this to `~/.pi/agent/models.json`:
-
-```json
-{
-  "providers": {
-    "octavo": {
-      "baseUrl": "https://octavo.aldinelabs.com/v1",
-      "api": "openai-completions",
-      "apiKey": "$OCTAVO_API_KEY",
-      "models": [{ "id": "deepseek-v4.1-flash" }]
-    }
-  }
-}
-```
-
-3. Start Pi and choose Octavo's model with `/model`.
-
-Official documentation: [Choose a Model](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/models.md).
-
-### goose
-
-These are the steps in goose Desktop:
-
-1. Open **Settings → Models** from the sidebar, click **Configure providers**, then **Add Custom Provider** at the bottom.
-2. Set **Provider Type** to **OpenAI Compatible** and enter `Octavo` as the **Display Name**.
-3. Enter `https://octavo.aldinelabs.com/v1` as the **API URL**, paste your key under **API Key**, and enter `deepseek-v4.1-flash` under **Available Models**.
-4. Turn on **Streaming Support** and click **Create Provider**.
-
-If a message fails with a 404, change the API URL to `https://octavo.aldinelabs.com/v1/chat/completions` and try again. Official documentation: [Configure LLM Provider](https://goose-docs.ai/docs/getting-started/providers/).
-
-### Hermes Agent
-
-1. Leave any running session and run `hermes model` in a terminal.
-2. Choose **Custom endpoint**.
-3. Enter the base URL `https://octavo.aldinelabs.com/v1`, your key and the model `deepseek-v4.1-flash`. If it asks for the API mode, choose Chat Completions.
-
-Official documentation: [Custom & Self-Hosted LLM Providers](https://hermesagent.com/docs/integrations/providers).
-
-### OpenClaw
-
-1. Add the line `OCTAVO_API_KEY=your-key` to `~/.openclaw/.env`.
-2. Add this to `~/.openclaw/openclaw.json`:
-
-```json5
-{
-  agents: {
-    defaults: {
-      model: { primary: "octavo/deepseek-v4.1-flash" },
-    },
-  },
-  models: {
-    providers: {
-      octavo: {
-        baseUrl: "https://octavo.aldinelabs.com/v1",
-        apiKey: "${OCTAVO_API_KEY}",
-        api: "openai-completions",
-        models: [{ id: "deepseek-v4.1-flash", name: "Octavo" }],
-      },
-    },
-  },
-}
-```
-
-3. Restart OpenClaw's Gateway so that it reads the new key.
-
-Official documentation: [Custom providers](https://docs.openclaw.ai/concepts/model-providers/custom-providers).
-
-### Other agents and apps
-
-Look for an option such as **OpenAI Compatible**, **Custom provider** or "custom endpoint" in the model or provider settings, and enter the [connection details](#connection-details) at the top of this page. Apps that support only the Responses or Anthropic Messages format can't connect.
+For where to enter these, see the agent's own documentation: [OpenCode](https://opencode.ai/docs/providers/), [Cline](https://docs.cline.bot/provider-config/openai-compatible), [Kilo Code](https://kilo.ai/docs/ai-providers/openai-compatible), [Zed](https://zed.dev/docs/ai/use-api-access), [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/model-providers/), [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/models.md), [goose](https://goose-docs.ai/docs/getting-started/providers/), [Hermes Agent](https://hermesagent.com/docs/integrations/providers) and [OpenClaw](https://docs.openclaw.ai/concepts/model-providers/custom-providers). Any other agent works the same way, as long as it supports a custom OpenAI-compatible endpoint.
 
 ## Usage and limits
 

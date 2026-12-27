@@ -1,6 +1,6 @@
 ---
 title: "在其他 Agent 中使用 Octavo"
-description: "用 API 密钥把 Octavo 连接到 OpenCode、Cline、Kilo Code、Zed 等 Agent：创建密钥、填写接口地址和模型，以及用量和常见错误。"
+description: "用 API 密钥把 Octavo 连接到 Pine 以外的 Agent：创建密钥、填写接口地址和模型，以及用量和常见错误。"
 order: 3
 ---
 
@@ -43,197 +43,26 @@ order: 3
 
 ## 选择模型
 
-下面的步骤都使用 Octavo 的默认对话模型 `deepseek-v4.1-flash`。想换成别的，有两种方法查看现在提供的模型：
+先用 Octavo 的默认对话模型 `deepseek-v4.1-flash` 就好。想换成别的，有两种方法查看现在提供的模型：
 
 - 打开网站的 [Octavo 页面](https://aldinelabs.com/zh/octavo/)，复制对话模型的 ID。那里也列出了上下文长度，以及能否看图片。
-- 先按下一节设置环境变量，再在终端里运行下面的命令。结果中每个 `id` 就是一个可以填写的模型：
+- 在终端里运行下面的命令，把 `你的密钥` 换成真实的密钥。结果中每个 `id` 就是一个可以填写的模型：
 
 ```sh
 curl https://octavo.aldinelabs.com/v1/models \
-  -H "Authorization: Bearer $OCTAVO_API_KEY"
+  -H "Authorization: Bearer 你的密钥"
 ```
 
 密钥只能使用对话模型。图像生成、网页搜索等功能请在 Pine 里使用。
 
-## 设置环境变量
+## 连接 Agent
 
-OpenCode、Qwen Code 和 Pi 的配置从环境变量 `OCTAVO_API_KEY` 读取密钥，这样密钥不必写进配置文件。使用其他 Agent 可以跳过这一节。
+1. 在 Agent 的模型或服务设置里，找到 **OpenAI Compatible**、**Custom provider** 或“自定义接口”这类选项。
+2. 填写[连接信息](#连接信息)里的接口地址、密钥和模型。如果要选择接口格式，选 Chat Completions。
+3. 如果要填写上下文长度，按 [Octavo 页面](https://aldinelabs.com/zh/octavo/)上标出的填写。
+4. 发一句话，收到回答就说明连接好了。
 
-在 macOS 或 Linux 的终端里：
-
-```sh
-export OCTAVO_API_KEY="你的密钥"
-```
-
-在 Windows 的 PowerShell 里：
-
-```powershell
-$env:OCTAVO_API_KEY = "你的密钥"
-```
-
-这样设置只在当前终端窗口有效，请在同一个窗口里启动 Agent。
-
-## 连接各个 Agent
-
-配置文件里已有其他内容时，把示例合并进去，不要整个替换。各 Agent 的界面可能会变化，以它们自己的文档为准。
-
-### OpenCode
-
-以下配置适用于 OpenCode 2。
-
-1. 设置环境变量 `OCTAVO_API_KEY`。
-2. 在 `~/.config/opencode/opencode.json` 中加入：
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "model": "octavo/deepseek-v4.1-flash",
-  "providers": {
-    "octavo": {
-      "name": "Octavo",
-      "env": ["OCTAVO_API_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
-      "settings": {
-        "baseURL": "https://octavo.aldinelabs.com/v1"
-      },
-      "models": {
-        "deepseek-v4.1-flash": {}
-      }
-    }
-  }
-}
-```
-
-3. 启动 OpenCode，用 `/models` 确认选中了 Octavo 的模型。
-
-OpenCode 1 的配置写法不同，请先参考它的[升级说明](https://opencode.ai/docs/migrate-v1/)。官方文档：[Providers](https://opencode.ai/docs/providers/)。
-
-### Cline
-
-1. 打开 Cline 面板，点齿轮图标进入设置。
-2. **API Provider** 选择 **OpenAI Compatible**。
-3. **Base URL** 填 `https://octavo.aldinelabs.com/v1`，**API Key** 粘贴密钥，**Model** 填 `deepseek-v4.1-flash`。
-
-官方文档：[OpenAI Compatible](https://docs.cline.bot/provider-config/openai-compatible)。
-
-### Kilo Code
-
-以下是 VS Code 扩展里的步骤：
-
-1. 点齿轮图标打开设置，进入 **Providers**，在最下方点 **Custom provider**。
-2. **Provider ID** 填 `octavo`，**Display name** 填 `Octavo`，**Provider API** 选择 **OpenAI Compatible**。
-3. **Base URL** 填 `https://octavo.aldinelabs.com/v1`，**API key** 粘贴密钥。
-4. 在 **Models** 里从自动获取的列表中选择模型，或手动填写 `deepseek-v4.1-flash`，然后点 **Submit**。
-
-官方文档：[OpenAI Compatible](https://kilo.ai/docs/ai-providers/openai-compatible)。
-
-### Zed
-
-1. 在命令面板中运行 `agent: open settings`，在 **LLM Providers** 部分点 **Add Provider**，添加 OpenAI 兼容的服务。
-2. 服务名称填 `Octavo`，API URL 填 `https://octavo.aldinelabs.com/v1`，并粘贴密钥。
-3. 模型 ID 填 `deepseek-v4.1-flash`，上下文长度按 Octavo 页面上标出的填写。
-
-官方文档：[Use API Access](https://zed.dev/docs/ai/use-api-access)。
-
-### Qwen Code
-
-1. 设置环境变量 `OCTAVO_API_KEY`。
-2. 在 `~/.qwen/settings.json` 中加入：
-
-```json
-{
-  "modelProviders": {
-    "openai": [
-      {
-        "id": "deepseek-v4.1-flash",
-        "name": "Octavo",
-        "baseUrl": "https://octavo.aldinelabs.com/v1",
-        "envKey": "OCTAVO_API_KEY"
-      }
-    ]
-  },
-  "security": { "auth": { "selectedType": "openai" } },
-  "model": { "name": "deepseek-v4.1-flash" }
-}
-```
-
-3. 启动 Qwen Code，用 `/model` 确认选中了 Octavo 的模型。
-
-官方文档：[Model Providers](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/model-providers/)。
-
-### Pi
-
-1. 设置环境变量 `OCTAVO_API_KEY`。
-2. 在 `~/.pi/agent/models.json` 中加入：
-
-```json
-{
-  "providers": {
-    "octavo": {
-      "baseUrl": "https://octavo.aldinelabs.com/v1",
-      "api": "openai-completions",
-      "apiKey": "$OCTAVO_API_KEY",
-      "models": [{ "id": "deepseek-v4.1-flash" }]
-    }
-  }
-}
-```
-
-3. 启动 Pi，用 `/model` 选择 Octavo 的模型。
-
-官方文档：[Choose a Model](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/models.md)。
-
-### goose
-
-以下是 goose Desktop 里的步骤：
-
-1. 打开侧栏的 **Settings → Models**，点 **Configure providers**，再点最下方的 **Add Custom Provider**。
-2. **Provider Type** 选择 **OpenAI Compatible**，**Display Name** 填 `Octavo`。
-3. **API URL** 填 `https://octavo.aldinelabs.com/v1`，**API Key** 粘贴密钥，**Available Models** 填 `deepseek-v4.1-flash`。
-4. 打开 **Streaming Support**，点 **Create Provider**。
-
-如果发消息时提示 404，把 API URL 改为 `https://octavo.aldinelabs.com/v1/chat/completions` 再试。官方文档：[Configure LLM Provider](https://goose-docs.ai/docs/getting-started/providers/)。
-
-### Hermes Agent
-
-1. 退出正在进行的会话，在终端里运行 `hermes model`。
-2. 选择 **Custom endpoint**。
-3. 依次填写接口地址 `https://octavo.aldinelabs.com/v1`、密钥和模型 `deepseek-v4.1-flash`。如果询问接口模式，选择 Chat Completions。
-
-官方文档：[Custom & Self-Hosted LLM Providers](https://hermesagent.com/docs/integrations/providers)。
-
-### OpenClaw
-
-1. 在 `~/.openclaw/.env` 中加入一行 `OCTAVO_API_KEY=你的密钥`。
-2. 在 `~/.openclaw/openclaw.json` 中加入：
-
-```json5
-{
-  agents: {
-    defaults: {
-      model: { primary: "octavo/deepseek-v4.1-flash" },
-    },
-  },
-  models: {
-    providers: {
-      octavo: {
-        baseUrl: "https://octavo.aldinelabs.com/v1",
-        apiKey: "${OCTAVO_API_KEY}",
-        api: "openai-completions",
-        models: [{ id: "deepseek-v4.1-flash", name: "Octavo" }],
-      },
-    },
-  },
-}
-```
-
-3. 重新启动 OpenClaw 的 Gateway，让它读到新的密钥。
-
-官方文档：[Custom providers](https://docs.openclaw.ai/concepts/model-providers/custom-providers)。
-
-### 其他 Agent 和应用
-
-在模型或服务设置里找 **OpenAI Compatible**、**Custom provider** 或“自定义接口”这类选项，按本页开头的[连接信息](#连接信息)填写。只支持 Responses 或 Anthropic Messages 格式的应用不能连接。
+具体在哪里填写，见各 Agent 的官方文档：[OpenCode](https://opencode.ai/docs/providers/)、[Cline](https://docs.cline.bot/provider-config/openai-compatible)、[Kilo Code](https://kilo.ai/docs/ai-providers/openai-compatible)、[Zed](https://zed.dev/docs/ai/use-api-access)、[Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/model-providers/)、[Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/models.md)、[goose](https://goose-docs.ai/docs/getting-started/providers/)、[Hermes Agent](https://hermesagent.com/docs/integrations/providers)、[OpenClaw](https://docs.openclaw.ai/concepts/model-providers/custom-providers)。其他 Agent 也一样，只要支持自定义的 OpenAI 兼容接口即可。
 
 ## 用量与限制
 
