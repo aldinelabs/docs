@@ -45,11 +45,11 @@ The links below **always point to the latest version**. When a new version is re
 
 | Your system | Direct download |
 | --- | --- |
-| macOS, Apple silicon (M1 / M2 / M3 / M4, etc.) | [Pine-darwin-arm64.dmg](https://dl.phosphoros.works/pine/latest/Pine-darwin-arm64.dmg) |
-| macOS, Intel | [Pine-darwin-x64.dmg](https://dl.phosphoros.works/pine/latest/Pine-darwin-x64.dmg) |
-| Windows, 64-bit | [Pine-win32-x64.exe](https://dl.phosphoros.works/pine/latest/Pine-win32-x64.exe) |
+| macOS, Apple silicon (M1 / M2 / M3 / M4, etc.) | [Pine-darwin-arm64.dmg](https://dl.aldinelabs.com/pine/latest/Pine-darwin-arm64.dmg) |
+| macOS, Intel | [Pine-darwin-x64.dmg](https://dl.aldinelabs.com/pine/latest/Pine-darwin-x64.dmg) |
+| Windows, 64-bit | [Pine-win32-x64.exe](https://dl.aldinelabs.com/pine/latest/Pine-win32-x64.exe) |
 
-To check that your download isn't corrupted, open the [SHA256SUMS checksum file](https://dl.phosphoros.works/pine/latest/SHA256SUMS) and compare the SHA-256 values listed there with the value of the file you downloaded.
+To check that your download isn't corrupted, open the [SHA256SUMS checksum file](https://dl.aldinelabs.com/pine/latest/SHA256SUMS) and compare the SHA-256 values listed there with the value of the file you downloaded.
 
 ### Option 2: GitHub Releases
 

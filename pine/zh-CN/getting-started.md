@@ -45,11 +45,11 @@ Pine 的安装包有两个下载来源，内容相同，任选其一。
 
 | 你的系统 | 直接下载 |
 | --- | --- |
-| macOS，Apple 芯片（M1 / M2 / M3 / M4 等） | [Pine-darwin-arm64.dmg](https://dl.phosphoros.works/pine/latest/Pine-darwin-arm64.dmg) |
-| macOS，Intel | [Pine-darwin-x64.dmg](https://dl.phosphoros.works/pine/latest/Pine-darwin-x64.dmg) |
-| Windows 64 位 | [Pine-win32-x64.exe](https://dl.phosphoros.works/pine/latest/Pine-win32-x64.exe) |
+| macOS，Apple 芯片（M1 / M2 / M3 / M4 等） | [Pine-darwin-arm64.dmg](https://dl.aldinelabs.com/pine/latest/Pine-darwin-arm64.dmg) |
+| macOS，Intel | [Pine-darwin-x64.dmg](https://dl.aldinelabs.com/pine/latest/Pine-darwin-x64.dmg) |
+| Windows 64 位 | [Pine-win32-x64.exe](https://dl.aldinelabs.com/pine/latest/Pine-win32-x64.exe) |
 
-想确认下载的文件没有损坏，可以打开[校验文件 SHA256SUMS](https://dl.phosphoros.works/pine/latest/SHA256SUMS)，对照里面的 SHA-256 值与自己下载文件的值是否一致。
+想确认下载的文件没有损坏，可以打开[校验文件 SHA256SUMS](https://dl.aldinelabs.com/pine/latest/SHA256SUMS)，对照里面的 SHA-256 值与自己下载文件的值是否一致。
 
 ### 方式二：GitHub Releases
 
