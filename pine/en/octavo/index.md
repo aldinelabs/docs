@@ -15,12 +15,10 @@ This page takes you from getting an account to sending your first message.
 
 ## Step 1: Get an Aldine Account
 
-- **If you don't have one**, open [account.aldine.cn/sign-up](https://account.aldine.cn/sign-up), enter your invitation code, and follow the page to sign up with your email address or GitHub. Creating a new account needs an invitation code for now.
+- **If you don't have one**, open [account.aldine.cn/sign-up](https://account.aldine.cn/sign-up), and follow the page to sign up with your email address or GitHub.
 - **If you already have one**, go straight to the next step.
 
-![The Aldine Account sign-up page, with the invitation code at the top](../../images/en/account-sign-up.webp)
-
-No invitation code yet? You can [connect another service](../connect-models/index.md) with your own key for now, and sign in later.
+You can also [connect another service](../connect-models/index.md) with your own key first, and sign in later.
 
 ## Step 2: Sign in from Pine
 

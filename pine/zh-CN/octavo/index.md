@@ -15,12 +15,10 @@ order: 20
 
 ## 第 1 步：准备 Aldine 账户
 
-- **还没有账户**：打开 [account.aldine.cn/sign-up](https://account.aldine.cn/sign-up)，填写邀请码，再用邮箱或 GitHub 按页面提示完成注册。注册新账户目前需要邀请码。
+- **还没有账户**：打开 [account.aldine.cn/sign-up](https://account.aldine.cn/sign-up)，用邮箱或 GitHub 按页面提示完成注册。
 - **已有账户**：直接进行下一步。
 
-![Aldine 账户的注册页，最上方填写邀请码](../../images/zh-CN/account-sign-up.webp)
-
-暂时没有邀请码，也可以先用自己的密钥[连接其他服务](../connect-models/index.md)，以后再登录。
+也可以先用自己的密钥[连接其他服务](../connect-models/index.md)，以后再登录。
 
 ## 第 2 步：在 Pine 里登录
 
