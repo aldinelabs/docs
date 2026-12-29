@@ -13,7 +13,7 @@ order: 35
 
 ## Find by topic
 
-- [Settings reference](settings.md): every option in the General, Appearance, User profile, Models, Octavo, Agent, Projects, Multiple users and About sections of **Pine Settings**, and how to search them
+- [Settings reference](settings.md): every option in the General, Appearance, User profile, Models, Octavo, Agent, Projects, Sync, Multiple users and About sections of **Pine Settings**, and how to search them
 - [Approvals and automatic review](approvals.md): the four approval modes, the automatic approval path, what an approval card shows, and which actions always ask you
 - [Working with sessions](sessions.md): steering, dictation, quotes and follow-ups, attachments, interim answers, interactive answers, tables, context and cost, wheels for the model and approval mode, sub-sessions, and letting the agent organize sessions and projects
 - [Usage](usage.md): the cost, tokens and requests of every model over a period of time
@@ -39,6 +39,7 @@ Click the gear in the title bar or press `Mod + ,` to open **Pine Settings**. Th
 | **Octavo** | Aldine Account, plan, usage, Usage Credits, available models, anonymous analytics data | [Get started with Octavo](../octavo/index.md), [Plans and usage](../octavo/plans.md) |
 | **Agent** | Behavior: Interactive answers, Interim answers, Reply suggestions, memory, approximate location, automatic approval path, context compaction; Tools: a switch for each tool family and the web search service | [Settings reference](settings.md) |
 | **Projects** | Every project and its data usage; clearing temporary files and attachments | [Settings reference](settings.md) |
+| **Sync** | Keeping settings the same on all your devices; private mode (shown once you are signed in to Aldine Account) | [Settings reference](settings.md#sync) |
 | **Remote control** | Keeping awake, pairing devices through Aldine, Browser access, WeChat | [Remote control](remote.md), [WeChat remote](wechat.md) |
 | **Multiple users** | Adding, switching and deleting users, and whether Pine asks who's using it at launch (desktop app only) | [Settings reference](settings.md) |
 | **About** | Version, Check for updates, Download updates automatically, links to the docs and source code, license and open-source software | [Settings reference](settings.md) |

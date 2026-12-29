@@ -1,6 +1,6 @@
 ---
 title: "Settings reference"
-description: "Every option in the General, Appearance, User profile, Models, Octavo, Agent, Projects, Multiple users and About sections of Pine Settings."
+description: "Every option in the General, Appearance, User profile, Models, Octavo, Agent, Projects, Sync, Multiple users and About sections of Pine Settings."
 order: 1
 ---
 
@@ -148,6 +148,26 @@ Lists every project with the data Pine keeps for it (sessions, attachments, temp
 - **New Project** and **Edit**: name, icon, accent color (a row of round swatches; **Pine Default**, with a dashed edge, follows the Appearance setting, or pick a color of its own), default folder, and the access of additional context folders (**Read only** or **Read and write**).
 - **Clear temporary files**: deletes the project's temporary files.
 - **Clear attachments…**: deletes pasted images and long text. Earlier messages that reference them can no longer preview them; Pine asks before clearing.
+
+## Sync
+
+Shown once you are signed in to Aldine Account. It keeps your settings the same on all your devices.
+
+- **Sync settings**: on by default once you are signed in. Appearance, language, user profile, model choices and agent switches follow your account, and a change on one device shows on the others at once. API keys, the microphone, the proxy and folder locations stay on each device. Turn it off, and this device no longer syncs.
+- **When the settings differ**: if the account already has different settings, Pine replaces nothing by itself. **Choose which settings to use** appears above your avatar in the sidebar: open it and pick **Use the account's** or **Use this device's**. The other set is replaced.
+
+### Private mode
+
+What you sync is always encrypted before it is uploaded. By default Aldine keeps the key for you, so signing in on a new device is enough; this also means that Aldine is technically able to open it. With **Private mode** on, only you can.
+
+- **Turning it on**: choose **Turn on**, save the **recovery code**, which is shown only once, and type it back. Pine changes to a key that only you have, then encrypts everything again and uploads it.
+- **Unlocking a new device**: type the recovery code; or choose **Ask another device**, then type the code it shows on the same page of a device that is unlocked; or, once you have added a passkey, choose **Unlock with a passkey**.
+- **Adding a passkey**: Pine opens a page of Aldine Account in your browser. Follow it, then type the code from that page into the request that appears in Pine. Some browsers and password managers cannot do this; the page tells you if so.
+- **Removing a lost device**: remove it from the list of ways to unlock. Pine puts a new key and a new recovery code in place. The old code and your passkeys stop working, and your other devices stay unlocked. The lost device keeps the settings it already has and stays signed in to your account.
+- **When sync stops and needs you**: if the key in your account changes, Pine stops first and uploads nothing. If you did not make that change, do not go on.
+
+> [!WARNING]
+> If you lose the recovery code and every unlocked device, nobody can open what is in the cloud again, and Aldine cannot help. Keep the code in a password manager or on paper.
 
 ## Multiple users
 
