@@ -98,7 +98,7 @@ Notes:
 
 ### First open on macOS
 
-Pine opens straight to the main window. If you later use screen-related features (such as the quick composer capturing the current window, or Computer Use), the system will ask for "Screen Recording" or "Accessibility" permission. Allow it in **System Settings → Privacy & Security** when needed; if you don't use those features, you can leave it ungranted.
+Pine opens directly, with no system setup first. If you later use screen-related features (such as the quick composer capturing the current window, or Computer Use), the system will ask for "Screen Recording" or "Accessibility" permission. Allow it in **System Settings → Privacy & Security** when needed; if you don't use those features, you can leave it ungranted.
 
 ### Windows: sandbox setup
 
@@ -108,9 +108,24 @@ On first launch, Pine first sets up the **Windows sandbox** (it keeps the agent'
 - This step needs administrator rights and only happens once. If you decline, Pine can't start working; close it and start it again to be prompted again.
 - The main window doesn't open until setup finishes, so waiting a few dozen seconds is normal.
 
+### Windows: PowerShell 7
+
+On Windows, the agent runs its commands in PowerShell 7. If your computer doesn't have it, Pine downloads a copy in the background (about 110 MB) for its own use only, and leaves the system's PowerShell alone. You can work as usual meanwhile; sessions you open after the download use it.
+
+### Set up Pine
+
+The first time you open Pine, a full-window page takes you through a few short steps. You can **Skip** any of them:
+
+1. **Connect a model**: sign in to an **Aldine Account**, or choose **My own subscription or API key**. If you sign in here, Pine applies Octavo's optimized setup right away and lists the models it uses; to keep your own settings, click **I'll use my own settings later**.
+2. **How should Pine talk with you?**: your name, and the communication style, technical background and work style you prefer.
+3. **Choose how Pine works**: when Pine asks you first. **Auto Approve** is recommended.
+4. **Start a conversation**: create a project first, or start right away.
+
+To go through it again, open **More → Guides** in the left sidebar and click **Set up Pine**, the first row, or click **Run again** under **Pine Settings → General → Setup assistant**. If you skipped connecting a model, a **Connect a model** button stays above the text box until you have connected one.
+
 ### Sharing one computer
 
-Pine starts with a single user and opens straight to the main window. If family members or colleagues also want to use Pine on this computer, add them under **Pine Settings → Multiple users**; each person keeps their own conversations, projects, memory and model connections. Once there are several users, Pine opens on **Who's using Pine?** first: click your avatar. Tick **Remember my choice on this computer** to open as the last user from then on.
+Pine starts with a single user and does not ask who is using it. If family members or colleagues also want to use Pine on this computer, add them under **Pine Settings → Multiple users**; each person keeps their own conversations, projects, memory and model connections. Once there are several users, Pine opens on **Who's using Pine?** first: click your avatar. Tick **Remember my choice on this computer** to open as the last user from then on.
 
 ### Choose a language
 
@@ -122,6 +137,6 @@ Pine's interface supports Simplified Chinese, Traditional Chinese, English, Japa
 
 ## Next step
 
-Once Pine is installed, continue with [Get started with Octavo](octavo/index.md): sign in to an Aldine Account, choose a plan, and send your first message. To use your own key instead, see [Connect other services](connect-models/index.md).
+Once Pine is installed, continue with [Get started with Octavo](octavo/index.md): sign in to an Aldine Account (skip this if you already have), choose a plan, and send your first message. To use your own key instead, see [Connect other services](connect-models/index.md).
 
 Later, whenever you want to learn how a feature works, open the illustrated guides under **More → Guides** at the top of the left sidebar.

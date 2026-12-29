@@ -104,7 +104,7 @@ Once connected, DeepSeek's models appear in the model list. Go back to the sessi
   - `deepseek-v4-pro`: more capable.
 - For the latest model names and prices, see the [DeepSeek API docs](https://api-docs.deepseek.com/). Pine's model catalog updates with each release, and the names you see in the list are the ones Pine knows.
 - Get the flow working with a cheaper model first, and switch to a stronger one when you need it.
-- DeepSeek charges double during its peak hours: 9:00–12:00 and 14:00–18:00 Beijing time, Monday to Friday, except China's public holidays. A red **Peak** badge then appears beside the cost; work that isn't urgent can wait for other hours. DeepSeek models used through Octavo have no peak price.
+- DeepSeek charges double during its peak hours: 9:00–12:00 and 14:00–18:00 Beijing time, Monday to Friday, except China's public holidays. An amber **Peak** badge then appears beside the cost; work that isn't urgent can wait for other hours. DeepSeek models used through Octavo have no peak price.
 - The conversation's cost so far appears next to **Context usage** at the bottom of the input box; click it to set a **Session cost limit**. When the limit is reached, the session stops automatically.
 - If you use a self-hosted gateway or a third-party aggregator that isn't in the built-in list, choose **Add custom model** in the same window and fill in the endpoint address (for example DeepSeek's OpenAI-compatible address `https://api.deepseek.com`), the key, and the model name.
 - To use the same key on several computers, create one key per computer (for example `Pine Mac` and `Pine Windows`) so you can disable them individually.

@@ -11,7 +11,7 @@ order: 3
 
 ## Working alongside a running agent
 
-- **Steer response**: while the agent works, type a new message and press Enter (or click Steer response); the agent reads it at its next step without stopping the task. Staged messages sit above the composer, each with **Withdraw** and **Send now** below it.
+- **Steer response**: while the agent works, type a new message and press Enter (or click Steer response); the agent reads it at its next step without stopping the task. Staged messages sit above the composer, each with **Withdraw** and **Send now** below it. To send all waiting messages right away, in order, press Enter in the empty text box.
 - **Stop response**: stops the turn at any time. Changes made so far are kept, and tool calls that had not finished are marked **Stopped**; just say what's next.
 - **Edit message**: editing one of your messages resends it from that point.
 - **Delete message**: point at one of your messages and click the Delete button at the far left, then click again once it reads **Confirm delete**. The message goes, together with the agent's work and replies up to your next message, from the conversation, its saved file and what the agent knows; it cannot be undone. Move the pointer away or press `Esc` to cancel. Files the agent already changed and the conversation's cost stay as they are, and a summary from an earlier compaction may still mention what was deleted. You can't delete while a reply is running, and side chats have no Delete button.
@@ -65,15 +65,18 @@ The **Conversation outline** is the column of short bars at the right edge of a 
 
 ## Attachments
 
-**Add attachment** in the composer adds a **File**, **Folder** or **Conversation**; you can also drop files and paste images and long text.
+**Add attachment** in the composer adds files, folders, a **Conversation** or a **Project**; you can also drop files and paste images and long text.
 
 - **Attaching a conversation**: drag a session from the left sidebar into the composer, or choose Conversation in the attachment menu. The agent reads that conversation without asking for approval. Once sent, clicking the chip opens it.
+- **Adding a project**: choose **Project** in the menu, then another project. Once the message is sent, the agent can work in that project's folders as well as the current one's for the rest of the conversation, with the access set in that project, so read-only folders stay read-only. The conversation stays in its own project, with that project's memory and Skills. Deleting the message that added the project takes the access away.
 - **Sending from a file preview**: **Send to tab…** and **Send selection to tab…** in a file preview attach the whole file or the selection to a session; preview comments can also go to a session in one step. See [Workbench and file previews](workbench.md).
 - In a new session with no project, typing `@` chooses the project; in any new session, `Mod + .` opens the project menu.
 
 ### Audio and video
 
-With GPT-6.3 Astra, the agent can listen to attached audio and watch attached video itself. This needs the model through an OpenAI API key or the ChatGPT sign-in (OpenAI Codex); with the same model on OpenRouter or another service, or with any other model, the agent works from the file's name and any transcript.
+With Kimi K3.2 Flash from Octavo, the agent can watch an attached video (MP4, MOV, WebM) directly. The whole file is sent, up to 14 MB and 500 seconds, and the videos of one conversation share those 500 seconds. For a longer or larger video, the agent makes a shorter or smaller copy first.
+
+With GPT-6.3 Astra, the agent can listen to attached audio and watch attached video itself. This needs the model through an OpenAI API key or the ChatGPT sign-in (OpenAI Codex); with the same model on OpenRouter or another service, or with any other model, the agent works from the file's name and any transcript. With GPT-6.3 Astra:
 
 - **Audio** (WAV, MP3, M4A, OGG): sent whole, up to 20 minutes. With an OpenAI API key the file is uploaded to OpenAI, up to 100 MiB; with the ChatGPT sign-in the audio is sent with the request, up to 36 MiB.
 - **Video** (MP4, M4V, MOV, WebM; desktop app only): on your computer, Pine takes frames spread evenly over the video (at most one per second and 32 at a time) and sends them to the model with up to 20 minutes of the soundtrack; the video file itself is not sent. A video file can be up to 512 MiB. In a longer video the frames are further apart, so to have it look closely at one part, tell it roughly when that part is and it looks at just that stretch.
@@ -112,7 +115,8 @@ Interim answers, errors and sub-session markers show directly in the conversatio
 - The **Context usage** part shows the share in use on a round dial, which turns red from 80% or when the session cost limit is reached, with the tokens used, the context window, the cache hit rate and the **Response speed** below it. **Compact context now** compacts by hand. The automatic compaction strategy is set in the [Settings reference](settings.md).
 - **Response speed** is an estimate for the last response (such as `≈ 82 tok/s`). It leaves out the wait before the response starts and any reasoning the provider hides or only summarizes. The row is not shown when the response was too short, stopped or failed, when the provider reports no usable token count, or after restarting Pine until the next response.
 - The **Conversation cost** part shows this conversation's cost and a **Session cost limit** switch and amount. Reaching the limit stops the run and blocks new messages until you raise or clear it; **Learn why** in the notice opens a guide on cost. You can set it before a session starts.
-- With a DeepSeek model, a red **Peak** badge appears beside the cost while DeepSeek charges double (there is no peak price through Octavo); see [DeepSeek](../connect-models/deepseek.md).
+- With a DeepSeek model, an amber **Peak** badge appears beside the cost while DeepSeek charges double (there is no peak price through Octavo); see [DeepSeek](../connect-models/deepseek.md).
+- An amber warning icon at the end of the Context usage button means the next message may be slower and use more, because the model has to process the whole conversation again. It can appear after a conversation with an Octavo model has been idle for a while, or after you switch the model or reasoning effort in a long conversation. Click it to see **Cache expired** and the reason; the icon goes once you send a message.
 - With an Octavo model, this cost already counts towards your plan or credits and is not charged on top. To see how much of your plan is used, look at the foot of the left sidebar or **Pine Settings → Octavo**; see [Plans and usage](../octavo/plans.md). For totals over time, see [Usage](usage.md).
 - **How context works**, at the top, opens an illustrated guide to context and tokens.
 
@@ -133,13 +137,13 @@ You can switch without opening a menu:
 
 ![The wheel of approval modes at the left of the conversation, while scrolling on the approval mode control](../../images/en/wheel-approval.webp)
 
-There are no wheels while an approval card or a question waits for you, or in the quick composer.
+There are no wheels while an approval card or a question waits for you, or in the quick composer. If you would rather not use them, turn off **Swipe gestures** in **Pine Settings › General**, and switch from the menus only.
 
 ### Changing models in a long conversation
 
 When a conversation's context is long (from about 130,000 tokens), the new model has to read all of it again, so the next message can be much slower and cost more, or use more of your allowance. That is why:
 
-- Choosing another model in a menu asks **Switch to {model}?** first, and changes it once you click **Switch**.
+- Choosing another model in a menu asks **Switch to {model}?** first, and changes it once you click **Switch**. Tick **Don’t show again** before switching, and Pine no longer asks, nor shows the hint described next.
 - Picking one on the wheel applies at once, with an amber hint above the text box: **Switch back** returns to the model and reasoning effort before, and **Got it** hides the hint.
 
 If the new model doesn't need what came before, starting a new session is the cheapest way.
@@ -162,7 +166,7 @@ If you'd like a new session to use a lighter or a different model, just tell the
 
 In a conversation on one of your Aldine Account's Octavo models, your plan sets how many sub-sessions run at the same time: currently 1 on Free, 3 on Plus, 8 on Pro and 16 on Max. More wait in line and start by themselves. When you name no model, sub-sessions use the conversation's own model on Pro and Max, and Octavo's default model on Free and Plus. See [Plans and usage](../octavo/plans.md).
 
-When a sub-session finishes a turn, fails or waits for an approval, the parent shows a marker (for example "Sub-session {name} finished") that opens it; the parent's agent reads the sub-session's reply and continues, even when the parent has no tab open. A sub-session's approvals are answered in its own tab. When you press Stop in a sub-session, the parent shows "You stopped sub-session {name}" and does not carry on by itself; it asks you whether to resume, redirect, take the work over or drop it. A message one session sends another shows in the receiving session under "Started by {name}" or "From {name}", which opens the sender.
+When a sub-session finishes a turn, fails or waits for an approval, the parent shows a marker (for example "Sub-session {name} finished") that opens it; the parent's agent reads the sub-session's reply and continues, even when the parent has no tab open. When you write in a sub-session yourself, the parent shows no marker and does not start working because of it; it is told briefly what was said when you next send it a message, or before its next step if it is working. A sub-session's approvals are answered in its own tab. When you press Stop in a sub-session, the parent shows "You stopped sub-session {name}" and does not carry on by itself; it asks you whether to resume, redirect, take the work over or drop it. A message one session sends another shows in the receiving session under "Started by {name}" or "From {name}", which opens the sender.
 
 The agent can read and message its sub-sessions and siblings. Ask how a sub-session is doing, and it can see what that session is doing at that moment and read the message it is still writing. It can also search your sessions in every project. Reading a session unrelated to the current work is reviewed first: a card in Let Me Review, the approval model in Auto Approve and Autonomous Work, and no review in YOLO. It can message those sessions too, with every message reviewed the same way; when a message of yours clearly belongs to another session, it forwards it there and tells you where it went.
 

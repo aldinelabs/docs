@@ -37,7 +37,9 @@ Pine opens your browser. Finish signing in there, and return to Pine once it say
 
 ## Step 3: Use the optimized setup
 
-After you sign in, Pine asks **Use Octavo's optimized setup?** and lists the models it would use. We recommend **Use setup**:
+If you signed in on the **Set up Pine** page that opens the first time you start Pine, the optimized setup is already on and you can skip this step.
+
+When you sign in anywhere else, Pine asks **Use Octavo's optimized setup?** and lists the models it would use. We recommend **Use setup**:
 
 ![The Use Octavo's optimized setup? dialog](../../images/en/octavo-setup.webp)
 

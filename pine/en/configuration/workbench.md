@@ -1,6 +1,6 @@
 ---
 title: "Workbench and file previews"
-description: "The workbench panels, artifacts and their versions, live context, file details, preview comments, the audio and video player, and enlarging images."
+description: "The workbench panels, artifacts and their versions, live context, file details, comments on previews, the audio and video player, and enlarging images."
 order: 5
 ---
 
@@ -16,7 +16,7 @@ Pine's version shows above the cards; clicking it opens **Pine Settings › Abou
 | --- | --- |
 | **Artifacts** | The session's deliverables: the result files the agent submitted, newest first, with a title and a one-line description, optionally in folders, with a version kept from each submission (see below). Files the agent only showed to report progress or compare are not listed |
 | **Background processes** | Processes the agent started, with their output |
-| **Preview** | The file the agent last presented, or one picked from Artifacts |
+| **Preview** | The file the agent last presented, or one picked from Artifacts. Below it are **Open with default application** and **Comment**, which opens the file in a tab with its list of comments beside it |
 | **Files** | The project's file tree, with each folder's access |
 | **Live context** | Beta, macOS 26 or later. Transcribes a meeting or class as context for the current conversation; see below |
 | **Side chat** | A read-only conversation about the current session; see [Working with sessions](sessions.md) |
@@ -48,12 +48,13 @@ While a file tab shows a version, **Save as…** at the right end of the footer 
 
 ## Live context (Beta)
 
-On macOS 26 or later, the workbench's **Live context** card transcribes the microphone and/or system audio on this Mac into text for the current conversation; only the text is saved, never the audio. It is not available on Windows yet.
+On macOS 26 or later, the workbench's **Live context** card transcribes the microphone and/or system audio into text for the current conversation; only the text is saved, never the audio. It is not available on Windows yet.
 
-- **Starting**: choose **Microphone** and/or **System audio** and the spoken language, then click **Start**. While it runs, the card shows the time and a waveform of the last few seconds, and you can pause, resume and stop; only one conversation captures at a time. Clicking **Start** on a new session's page creates a conversation in the project the composer shows and starts capturing into it.
-- **Identify speakers**: when on, the transcript labels who is talking as "Speaker 1", "Speaker 2" and so on, using models that run on this Mac; labels arrive a few seconds late. Click a label to rename it or merge it into another speaker; **Speakers** in the card's "…" menu manages them all in one place.
+- **Starting**: choose **Microphone** and/or **System audio**, then click **Start**. While it runs, the card shows the time and a waveform of the last few seconds, and you can pause, resume and stop; only one conversation captures at a time. Clicking **Start** on a new session's page creates a conversation in the project the composer shows and starts capturing into it.
+- **Transcribe with**: when you are signed in to an Aldine Account, **Octavo** transcribes by default: it recognizes the language by itself, also when several are mixed, and labels who is talking as "Speaker 1", "Speaker 2" and so on. The audio is sent to Octavo to be transcribed, is never saved, and counts towards your Octavo usage. When you are signed out, or choose **On this Mac** under **Transcribe with** in the language menu, this Mac transcribes: free, offline, and the audio stays on your computer, but you choose the spoken language first and speakers are not told apart. When your Octavo usage is used up or Octavo can't be reached, this Mac takes over, and hands back by itself later.
+- **Speakers**: with Octavo, click a speaker's label to rename it or merge it into another speaker; **Speakers** in the card's "…" menu manages them all in one place.
 - **Live translation**: with translation on, each finished line gets its translation underneath; the target defaults to the interface language and can be changed in the language menu. The model it uses is chosen under **Pine Settings › Models › Live translation model**.
-- **With the agent**: each message you send carries the new transcript since your last one, and the agent can read earlier parts itself, so just ask "what are they discussing?". Ask it to "take notes of this class" and it asks for your approval before it starts capturing, then can pause, resume or stop on its own.
+- **With the agent**: each message you send carries the new transcript since your last one, including what is being said right then, and the agent can read earlier parts itself, so just ask "what are they discussing?". Ask it to "take notes of this class" and it asks for your approval before it starts capturing, then can pause, resume or stop on its own.
 - **Deleting**: **Delete live context** in the card's "…" menu permanently deletes this conversation's transcript, speaker names and translations; it can't be undone.
 
 > [!NOTE]
@@ -97,15 +98,16 @@ In a preview of a project file, you can write change requests on parts of the fi
 ### How to comment
 
 - **Text and cells**: select, then choose **Comment** in the floating menu or press `Mod + Alt + M`, and type. Enter saves, `Shift + Enter` adds a line, `Esc` cancels.
-- **Areas**: click **Comment on area** in the preview's footer and drag a box on an image, page or slide; `Esc` cancels.
+- **Areas**: click **Comment on area**, which floats at the bottom right of the preview, drag a box on an image, page or slide, and type; `Esc` cancels. It works with the sidebar closed too.
 - **Time spans**: **Comment on this moment** in the player comments on the current time; to comment on a span, Shift-drag along the timeline, or press `I` at its start and `O` at its end.
 
 Commented text is highlighted in amber, and commented cells and areas are boxed in amber; clicking one shows its comment in the right sidebar.
 
 ### Managing and sending
 
-- The **Comments** card lists every comment in document order with its location (such as "Line 12", "Page 3", "B2:D5" or "0:12–0:30"), the quoted text and the comment, with Edit and Delete. A comment whose passage is no longer in the file after it changed is marked **Original text changed**.
+- The **Comments** card lists every comment in document order with its location (such as "Line 12", "Page 3", "B2:D5" or "0:12–0:30"), the quoted text and the comment, with Edit and Delete. A comment whose passage is no longer in the file after it changed is marked **Original text changed**, and one on an area boxed before the file changed is marked **File changed**.
 - **Send N comments** at the bottom lists the project's session tabs and a new session. Choose one, and the comments go into that session's composer as comment chips (file, location and comment) and are cleared from the preview.
+- Comments on areas also carry pictures, so the agent sees what you mean: the whole page with your boxes marked, and a close-up of each area, plus the text inside the box where it can be selected. Several boxes on one page are numbered and share pictures. If the file changed after you drew a box, the agent goes by the pictures.
 - **Clear all** asks before removing them.
 
 > [!NOTE]

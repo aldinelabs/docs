@@ -142,6 +142,8 @@ Once connected:
 - Go back to **Pine Settings → Models** and click **Choose model** next to **Image generation model** / **Video generation model** to pick image and video models on OpenRouter.
 - After that, just ask the AI to generate an image in a session.
 
+- The agent makes one image for each picture you need. When comparing versions would help, it asks you first.
+- Where the video model supports it, the agent can also edit or extend an existing video, or work from images, video and audio. Most models take video and audio only from a public link; the agent tells you so before it submits anything.
 - Image and video generation are billed per use, and prices vary by model. Check the unit price on OpenRouter's model page before choosing.
 - To change the key, go back to **Manage providers and models** and repeat steps 3 and 4 above for OpenRouter.
 

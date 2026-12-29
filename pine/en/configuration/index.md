@@ -17,7 +17,7 @@ order: 35
 - [Approvals and automatic review](approvals.md): the four approval modes, the automatic approval path, what an approval card shows, and which actions always ask you
 - [Working with sessions](sessions.md): steering, dictation, quotes and follow-ups, attachments, interim answers, interactive answers, tables, context and cost, wheels for the model and approval mode, sub-sessions, and letting the agent organize sessions and projects
 - [Usage](usage.md): the cost, tokens and requests of every model over a period of time
-- [Workbench and file previews](workbench.md): the workbench panels, file details, preview comments, the audio and video player, and enlarging images
+- [Workbench and file previews](workbench.md): the workbench panels, file details, comments on previews, the audio and video player, and enlarging images
 - [Automations, Skills and MCP](automations.md): unattended automations, reusable Skills, and MCP servers that connect outside tools
 - [Orchestrator](orchestrator.md): one lasting conversation that hands work to sessions in the right projects and reports back, and what it can and cannot do
 - [Remote control](remote.md): Browser access, pairing a phone or other device through Aldine, keeping the computer awake, running in the background and the tray menu
@@ -32,11 +32,11 @@ Click the gear in the title bar or press `Mod + ,` to open **Pine Settings**. Th
 
 | Section | Main contents | See |
 | --- | --- | --- |
-| **General** | Language, currency, show cost, guide buttons, one-time tips, completion signal, notifications, quick composer, running in the background, proxy, diagnostic logging | [Settings reference](settings.md) |
-| **Appearance** | Color mode, default color theme, Working glow, sidebar material, Monet font, transcript style, inverted documents | [Settings reference](settings.md) |
+| **General** | Language, currency, show cost, swipe gestures, guide buttons, one-time tips, setup assistant, completion signal, notifications, quick composer, dictation microphone, running in the background, keeping awake, proxy, diagnostic logging | [Settings reference](settings.md) |
+| **Appearance** | Color mode, font size, default color theme, Working glow, startup animation, sidebar material, Monet font, transcript style, inverted documents | [Settings reference](settings.md) |
 | **User profile** | Name and pronouns, communication style, technical background, work style, personal details, custom instructions | [Settings reference](settings.md) |
 | **Models** | Default model, model catalog refresh, Pi providers, title generation, approval, prompt optimization, live translation, image and video generation, Decisions screening model | [Settings reference](settings.md) |
-| **Octavo** | Aldine Account, plan, usage, Usage Credits, available models | [Get started with Octavo](../octavo/index.md), [Plans and usage](../octavo/plans.md) |
+| **Octavo** | Aldine Account, plan, usage, Usage Credits, available models, anonymous analytics data | [Get started with Octavo](../octavo/index.md), [Plans and usage](../octavo/plans.md) |
 | **Agent** | Behavior: Interactive answers, Interim answers, Reply suggestions, memory, approximate location, automatic approval path, context compaction; Tools: a switch for each tool family and the web search service | [Settings reference](settings.md) |
 | **Projects** | Every project and its data usage; clearing temporary files and attachments | [Settings reference](settings.md) |
 | **Remote control** | Keeping awake, pairing devices through Aldine, Browser access, WeChat | [Remote control](remote.md), [WeChat remote](wechat.md) |

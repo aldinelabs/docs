@@ -10,7 +10,7 @@ order: 40
 
 ### Updates
 
-Pine checks for updates by itself: when it starts, every hour, and when you come back to it or the network returns. It downloads a new version in the background without interrupting you. A ring above your picture in the left sidebar shows the progress, and then **Update ready to install**: click it to open the update dialog, and then **Restart and install**. Usually only what changed is downloaded. An interrupted download is tried again by itself and continues where it stopped.
+Pine checks for updates by itself: when it starts, every hour, and when you come back to it or the network returns. It downloads a new version in the background without interrupting you. A ring above your picture in the left sidebar shows the progress, and then **Update ready to install**: click it to open the update dialog, and then **Restart and install**. On a Mac, quitting Pine also installs an update that is ready, and the new version opens the next time. Usually only what changed is downloaded. An interrupted download is tried again by itself and continues where it stopped.
 
 The first time the new version opens, it shows the release notes. To read them before updating, click the update line above your picture; when an update spans several versions, the notes of each are listed, newest first.
 

@@ -22,8 +22,10 @@ The sections are covered one by one below, in the menu's order. **Remote control
 - **Language**: the interface language. Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish, French, German and Russian are available.
 - **Currency**: the currency for conversation cost and cost limits. Defaults to **Follow system**; converted at the European Central Bank's daily rate, and shown in US dollars when rates are unavailable. Octavo's plans and Usage Credits are also shown in this currency when they have a price set for it, and otherwise in US dollars.
 - **Show cost**: shows the conversation's cost next to context usage at the bottom left of the composer. On by default. Turned off, the cost is hidden there in every window, and you can still see it by clicking **Context usage**.
+- **Swipe gestures**: on by default. Swipe sideways in a conversation, or scroll over the model or approval mode control, to switch on a wheel; see [Working with sessions](sessions.md#wheels-for-the-model-and-approval-mode). Turned off, you switch from the menus only.
 - **Guide buttons**: on by default. Pine puts question-mark buttons in the approval mode menu, the model menu, the Context usage popover and beside each manager's title; they open illustrated guides with animated pictures and plain-language steps. **Guides** in the sidebar's **More** menu lists every guide by topic. Turned off, every guide button and one-time tip is hidden in every window.
 - **One-time tips**: shown while Guide buttons is on. The first time you meet an approval card, a context compaction, sub-sessions, an automation run, memory, a Skill, an MCP tool and a few other features, a short tip appears beside it and stays away once you click **Got it**. **Show again** brings every tip back.
+- **Setup assistant**: **Run again** reopens the **Set up Pine** page, to go through connecting a model, how Pine talks with you and how it works again; see [Getting started](../getting-started.md#set-up-pine).
 
 ### Notifications
 
@@ -33,7 +35,10 @@ The sections are covered one by one below, in the menu's order. **Remote control
 ### System
 
 - **Quick composer**: a global shortcut that opens a floating composer from any app to start a new conversation. Besides your projects, its project picker offers **Orchestrator**, which hands the message, with its attachments and context, to the [Orchestrator](orchestrator.md). With the screen recording and accessibility permissions, it can also take the frontmost app's window and selected text as context, which the × at its right end removes; files, pasted images and long text can be added before the main window opens. Enter opens the conversation in a window; `⌃ + Enter` (`Alt + Enter` on Windows and Linux) sends it in the background without bringing a Pine window forward, and a system notification tells you when the answer is ready; clicking it opens the conversation.
+- **Quick composer captures the app in front** (macOS desktop app): on by default. Turned off, opening the quick composer takes no screenshot, reads no selected text and doesn't ask for the permissions to do so.
+- **Dictation microphone** (macOS 26 or later): the microphone used for dictation. It follows the system by default, and also while the one you chose is not connected.
 - **Keep running in the background** (macOS and Windows desktop app): closing the last window keeps Pine in the menu bar (macOS) or notification area (Windows), so automations, remote control and the quick composer stay available. To quit completely, choose **Quit Pine** from the tray icon. The tray menu is described in [Remote control](remote.md).
+- **Keep the computer awake while an agent works** (desktop app only): on by default, so the computer does not go to sleep by itself in the middle of the work; the display can still turn off, and closing the lid still puts the computer to sleep. Turned off, the computer sleeps as your system is set. Remote control has [its own setting](remote.md#keeping-the-computer-awake).
 - **Proxy**: how Pine's own requests connect. The row shows the choice in use, and **Set up** opens the **Proxy settings** dialog with three choices, each applied at once:
   - **Follow system** (default): uses the proxy from the system settings, PAC files and exceptions included, and follows a change without a restart. HTTP, HTTPS and SOCKS5 proxies work. On a [Pine server](../advanced/server.md) it uses the `HTTP_PROXY`, `HTTPS_PROXY` and `NO_PROXY` variables the server was started with.
   - **Set manually**: always uses the **Proxy address** you enter (such as `127.0.0.1:7890`); click **Save** to apply it. HTTP and HTTPS proxies only, not SOCKS.
@@ -47,8 +52,10 @@ The sections are covered one by one below, in the menu's order. **Remote control
 ## Appearance
 
 - **Color mode**: **System**, **Light** or **Dark**.
+- **Font size**: 85% to 130%, 100% by default. Text, controls and spacing scale together across Pine, at once in every open window; pages in file previews are not affected and have their own zoom.
 - **Pine default color theme**: the app's default theme color: Neutral, Olive, Red, Rose, Orange, Green, Blue, Yellow or Violet (Neutral by default). A project's own accent color takes precedence.
 - **Working glow**: while the agent works, a thin light runs clockwise along the composer's border in the project's accent color. On by default and applies to every open window. With the system's reduced motion on, the light stays still at the bottom-right corner.
+- **Startup animation** (macOS and Windows desktop app): plays the logo animation when Pine opens. On by default; turned off, the window simply fades in.
 - **Native sidebar material** (macOS): draws the sidebar with the native translucent macOS material.
 - **Monet font family**: off by default. Turned on, replies, session titles, headings, input placeholders and the model picker use a serif reading font; your own messages, buttons, menus and the sidebar keep the interface font. It only changes how Pine looks, not how it writes.
 - **Transcript style** (under **Reading**): **Standard** or **Verbose**; Standard by default. Standard folds the agent's work before each answer into a live summary, and Verbose shows every step as it happens; see [Working with sessions](sessions.md#transcript-style). It applies to every open window and does not affect the Orchestrator's conversation.
@@ -86,6 +93,8 @@ With Octavo, using the optimized setup after you sign in takes care of this sect
 
 For title generation, approval, prompt optimization and live translation, if you never picked a model and Pine would otherwise use one of your account's Octavo models or none at all, it uses the model Octavo recommends for that work; it never replaces another service's model you are using. To pick all the models at once, click **Use setup** in the **Octavo** section.
 
+Work you have not chosen a model for has a badge after its name that says where its model comes from: **Follows title generation**, **Follows new sessions**, **Recommended by Octavo** or **Default**. A model you chose yourself has no badge, except that Decisions screening may also show **Default** when you picked the default model.
+
 ## Octavo
 
 The official service that adds to Pine, used by signing in to an Aldine Account, with no key. For the steps, see [Get started with Octavo](../octavo/index.md); for the plans, [Plans and usage](../octavo/plans.md); and for common problems, [Account and common problems](../octavo/account.md).
@@ -94,6 +103,7 @@ The official service that adds to Pine, used by signing in to an Aldine Account,
 - **Plan**: your present plan and its **Weekly allowance**, with the share used, the reset and what the usage went to; **Refresh** fetches them again. Below, compare Free, Plus, Pro and Max, and subscribe, upgrade, switch to a smaller plan or resume a subscription; **Manage subscription** is for cancelling and replacing the payment method.
 - **Usage Credits**: the credits left, those that expire next, and the packs you can buy.
 - **Available models**: the models your account can use, kept up to date automatically. **Use setup** switches Pine's work to the models Octavo recommends, after listing them first. Supporting work that uses Octavo's default model moves to the new one by itself when Octavo changes it.
+- **Share anonymous analytics data**: on by default. At most once a day, Pine tells Octavo which of its addresses this computer could reach and how fast, to help Octavo choose addresses that work better. Nothing about your account or conversations is included; Octavo reads the province and carrier from the connection but does not store the IP address.
 - **Key**: shown only while an earlier Octavo key is still saved on this computer. Pine no longer uses it; **Remove key** deletes it.
 
 ## Agent

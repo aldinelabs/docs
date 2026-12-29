@@ -26,7 +26,7 @@ Brief it in the composer the way you would brief a colleague. It picks a suitabl
 - A dispatched session that needs approval still shows its own approval card and notification, and you decide there.
 - When a dispatched session reports and there is nothing you need to know yet (other sessions of the same request are still running, say), the Orchestrator sends nothing and tells you the next time it writes. When you write to it, it always answers.
 
-**Attachments**: you can attach files, folders, sessions and images through the **+** menu, drag and drop or paste (there is no folder picker and no @ mentions). The Orchestrator does not open attachments itself: it sees each one's name, type and size and hands them to the session it dispatches.
+**Attachments**: you can attach files, folders, sessions, projects and images through the **+** menu, drag and drop or paste (there is no folder picker and no @ mentions). The Orchestrator does not open attachments itself: it sees each one's name, type and size and hands them to the session it dispatches.
 
 **Model and approval mode**: the model and approval mode menus below the composer work as in any session and are kept with the conversation, but **YOLO** is not offered. That approval mode is also the most permissive one its dispatched sessions may use. **Auto Approve** is recommended.
 

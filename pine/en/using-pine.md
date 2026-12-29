@@ -55,7 +55,7 @@ If you don't want to create a project, you can also just start a new session. Th
 
 **Slash commands**: type `/` at the start of the text box to run common actions, such as `/compact` to compact the context or `/model` to switch models. See [Working with sessions](configuration/sessions.md#slash-commands).
 
-**Attachments**: click **Add attachment** in the input box to add files, folders, or other sessions; you can also drag files in or paste images.
+**Attachments**: click **Add attachment** in the input box to add files, folders, or other sessions; you can also drag files in or paste images. Choose **Project** to let the agent use another project's folders in the same conversation; see [Working with sessions](configuration/sessions.md#attachments).
 
 **Orchestrator**: when you would rather not pick a project and start a session yourself, click **Orchestrator** at the top of the left sidebar and brief it the way you would brief a colleague. It hands the work to a session in the right project and tells you when it is done or needs your call. See [Orchestrator](configuration/orchestrator.md).
 
@@ -100,7 +100,7 @@ None of these are required; come back to them when you need them. For a full exp
 | --- | --- |
 | Find a setting when you don't know where it is | Gear → **Search settings** at the bottom left |
 | Change interface language, display currency, completion sound, notifications, guide buttons and one-time tips | Gear → **General** |
-| Light / dark mode, accent color, reading font, transcript style | Gear → **Appearance** |
+| Light / dark mode, font size, accent color, reading font, transcript style | Gear → **Appearance** |
 | Models for title generation, approval, prompt optimization, and image generation | Gear → **Models** |
 | Interactive answers, reply suggestions, memory across sessions, approximate location, context compaction | Gear → **Agent → Behavior** |
 | Sign in to an Aldine Account; see your plan, usage and Usage Credits | Foot of the left sidebar, or gear → **Octavo** |

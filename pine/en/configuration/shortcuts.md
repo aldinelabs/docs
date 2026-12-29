@@ -41,6 +41,7 @@ order: 10
 | Shortcut | What it does |
 | --- | --- |
 | Enter | Send the message and scroll the conversation to it |
+| Enter in the empty text box, while the agent works | Send all waiting messages right away |
 | `Alt + Enter` (`Option + Enter` on macOS) | Send the message without moving the conversation, so you can keep reading earlier parts |
 | `Shift + Enter` | New line |
 | `Mod + Enter` | Optimize prompt; `Esc` cancels it while it runs |
