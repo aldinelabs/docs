@@ -61,19 +61,6 @@ The sections are covered one by one below, in the menu's order. **Remote control
 - **Transcript style** (under **Reading**): **Standard** or **Verbose**; Standard by default. Standard folds the agent's work before each answer into a live summary, and Verbose shows every step as it happens; see [Working with sessions](sessions.md#transcript-style). It applies to every open window and does not affect the Orchestrator's conversation.
 - **Invert documents in dark mode**: in dark mode, PDFs, presentations and other documents open with inverted pages for easier reading at night.
 
-## User profile
-
-These details help Pine understand you. Changes save automatically and apply from the next message in every conversation.
-
-- **Name and pronouns**: type the name Pine should call you, and pick pronouns from the dropdown at the field's right end: **Not specified** (the default), **he/him**, **she/her**, **they/them** or **Custom**, which shows a text field below. Pine uses the pronouns when it refers to you in the third person, for example in documents or messages it writes for you.
-- **Communication style**: **Calm & professional**, **Neutral** or **Warm & friendly**.
-- **Technical background**: sets how Pine talks to you and what it asks you about. The plain-language explanations on approval cards follow it too.
-  - **General user**: Pine says in everyday words what it is doing, what came out and what that means for you, both in its replies and in the description of each command, without program names, abbreviations or internal steps; ask if you want the technical details. It makes the implementation choices itself and asks you only about things like your goals, your data, risks, budget, deadlines, sharing outside or deletion. Before a complex task, it first looks up how people in that field usually do it, and tells you in a sentence or two what it found and how that shapes its plan; simple or routine requests skip this step.
-  - **Professional user**: Pine gives technical details directly without over-explaining, and for key technical decisions such as architecture, tools or debugging strategy, it presents the options with its recommendation and lets you decide.
-- **Work style**: **Full takeover** (the default) has Pine drive the task itself and quote or summarize the parts of a file it discusses, so you don't need the file open beside the chat; **Collaborate** assumes you have the file open, so Pine points to sections, paragraphs or line numbers, keeps you in the loop and asks before key decisions. Automations always run as Full takeover.
-- **Other personal details**: your work, interests, preferences or current goals.
-- **Custom instructions**: additional ways you want Pine to work. Safety and approval rules still apply.
-
 ## Models
 
 With Octavo, using the optimized setup after you sign in takes care of this section; see [Get started with Octavo](../octavo/index.md). To connect models with your own key, see [Connect other services](../connect-models/index.md). These options choose the model new sessions start on and the models that do Pine's supporting work. Once you are signed in to an Aldine Account, Octavo's models come first in every model picker and are marked **Default**, **Light** or **Flagship**; work that uses an Octavo model has Aldine's logo to the left of its name:
@@ -94,17 +81,6 @@ With Octavo, using the optimized setup after you sign in takes care of this sect
 For title generation, approval, prompt optimization and live translation, if you never picked a model and Pine would otherwise use one of your account's Octavo models or none at all, it uses the model Octavo recommends for that work; it never replaces another service's model you are using. To pick all the models at once, click **Use setup** in the **Octavo** section.
 
 Work you have not chosen a model for has a badge after its name that says where its model comes from: **Follows title generation**, **Follows new sessions**, **Recommended by Octavo** or **Default**. A model you chose yourself has no badge, except that Decisions screening may also show **Default** when you picked the default model.
-
-## Octavo
-
-The official service that adds to Pine, used by signing in to an Aldine Account, with no key. For the steps, see [Get started with Octavo](../octavo/index.md); for the plans, [Plans and usage](../octavo/plans.md); and for common problems, [Account and common problems](../octavo/account.md).
-
-- **Aldine Account**: **Sign in**, **Manage account** or **Sign out**.
-- **Plan**: your present plan and its **Weekly allowance**, with the share used, the reset and what the usage went to; **Refresh** fetches them again. Below, compare Free, Plus, Pro and Max, and subscribe, upgrade, switch to a smaller plan or resume a subscription; **Manage subscription** is for cancelling and replacing the payment method.
-- **Usage Credits**: the credits left, those that expire next, and the packs you can buy.
-- **Available models**: the models your account can use, kept up to date automatically. **Use setup** switches Pine's work to the models Octavo recommends, after listing them first. Supporting work that uses Octavo's default model moves to the new one by itself when Octavo changes it.
-- **Share anonymous analytics data**: on by default. At most once a day, Pine tells Octavo which of its addresses this computer could reach and how fast, to help Octavo choose addresses that work better. Nothing about your account or conversations is included; Octavo reads the province and carrier from the connection but does not store the IP address.
-- **Key**: shown only while an earlier Octavo key is still saved on this computer. Pine no longer uses it; **Remove key** deletes it.
 
 ## Agent
 
@@ -141,6 +117,19 @@ Choose what Pine can do. Each family of tools has its own switch, all on by defa
 
 Reading and editing files, the to-do list, the clock and asking you questions have no switch and are always available.
 
+## User profile
+
+These details help Pine understand you. Changes save automatically and apply from the next message in every conversation.
+
+- **Name and pronouns**: type the name Pine should call you, and pick pronouns from the dropdown at the field's right end: **Not specified** (the default), **he/him**, **she/her**, **they/them** or **Custom**, which shows a text field below. Pine uses the pronouns when it refers to you in the third person, for example in documents or messages it writes for you.
+- **Communication style**: **Calm & professional**, **Neutral** or **Warm & friendly**.
+- **Technical background**: sets how Pine talks to you and what it asks you about. The plain-language explanations on approval cards follow it too.
+  - **General user**: Pine says in everyday words what it is doing, what came out and what that means for you, both in its replies and in the description of each command, without program names, abbreviations or internal steps; ask if you want the technical details. It makes the implementation choices itself and asks you only about things like your goals, your data, risks, budget, deadlines, sharing outside or deletion. Before a complex task, it first looks up how people in that field usually do it, and tells you in a sentence or two what it found and how that shapes its plan; simple or routine requests skip this step.
+  - **Professional user**: Pine gives technical details directly without over-explaining, and for key technical decisions such as architecture, tools or debugging strategy, it presents the options with its recommendation and lets you decide.
+- **Work style**: **Full takeover** (the default) has Pine drive the task itself and quote or summarize the parts of a file it discusses, so you don't need the file open beside the chat; **Collaborate** assumes you have the file open, so Pine points to sections, paragraphs or line numbers, keeps you in the loop and asks before key decisions. Automations always run as Full takeover.
+- **Other personal details**: your work, interests, preferences or current goals.
+- **Custom instructions**: additional ways you want Pine to work. Safety and approval rules still apply.
+
 ## Projects
 
 Lists every project with the data Pine keeps for it (sessions, attachments, temporary files, search cache). Project folders themselves are never changed.
@@ -148,6 +137,17 @@ Lists every project with the data Pine keeps for it (sessions, attachments, temp
 - **New Project** and **Edit**: name, icon, accent color (a row of round swatches; **Pine Default**, with a dashed edge, follows the Appearance setting, or pick a color of its own), default folder, and the access of additional context folders (**Read only** or **Read and write**).
 - **Clear temporary files**: deletes the project's temporary files.
 - **Clear attachments…**: deletes pasted images and long text. Earlier messages that reference them can no longer preview them; Pine asks before clearing.
+
+## Octavo
+
+The official service that adds to Pine, used by signing in to an Aldine Account, with no key. For the steps, see [Get started with Octavo](../octavo/index.md); for the plans, [Plans and usage](../octavo/plans.md); and for common problems, [Account and common problems](../octavo/account.md).
+
+- **Aldine Account**: **Sign in**, **Manage account** or **Sign out**.
+- **Plan**: your present plan and its **Weekly allowance**, with the share used, the reset and what the usage went to; **Refresh** fetches them again. Below, compare Free, Plus, Pro and Max, and subscribe, upgrade, switch to a smaller plan or resume a subscription; **Manage subscription** is for cancelling and replacing the payment method.
+- **Usage Credits**: the credits left, those that expire next, and the packs you can buy.
+- **Available models**: the models your account can use, kept up to date automatically. **Use setup** switches Pine's work to the models Octavo recommends, after listing them first. Supporting work that uses Octavo's default model moves to the new one by itself when Octavo changes it.
+- **Share anonymous analytics data**: on by default. At most once a day, Pine tells Octavo which of its addresses this computer could reach and how fast, to help Octavo choose addresses that work better. Nothing about your account or conversations is included; Octavo reads the province and carrier from the connection but does not store the IP address.
+- **Key**: shown only while an earlier Octavo key is still saved on this computer. Pine no longer uses it; **Remove key** deletes it.
 
 ## Sync
 
