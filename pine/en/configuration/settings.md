@@ -94,6 +94,8 @@ Work you have not chosen a model for has a badge after its name that says where 
 - **Share approximate location with AI**: Pine gets this computer's public IP address from Cloudflare and estimates your city on this device with its built-in GeoIP database; only the city, region and country reach the AI. A VPN or proxy can make the location inaccurate.
 - **Automatic approval path**: who decides during automatic approval: **Model review** or **Decision model** (Beta). See [Approvals and automatic review](approvals.md) for the difference.
 
+While you are signed in to an Aldine Account, the defaults of the automatic approval path, context compaction, memory across sessions and most tool switches improve over time without a Pine update. Settings you never changed follow on their own. For those you changed, Pine opens **New default settings available** with your present settings and the new ones, and you choose **Use new defaults** or **Keep mine**.
+
 When a conversation grows close to the model's context limit, Pine compacts the earlier part and keeps the essentials so work can continue:
 
 - **Context compaction strategy**: **Use recommended settings** compacts at 80% context usage, capped at 400K tokens; **Passive compaction** keeps the default behavior and compacts only near the context limit.

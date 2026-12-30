@@ -37,6 +37,8 @@ In **Auto Approve** and **Autonomous Work**, choose who reviews in **Pine Settin
 - **Model review**: every review goes to the approval model set in **Models**.
 - **Decision model** (Beta): the **Decisions screening model** screens first. Calls it allows proceed directly, and calls that need you open a card; denied calls, or calls the screening could not handle, go to the approval model for the final decision and rationale. The screening model comes from Octavo (once you are signed in to an Aldine Account) or OpenRouter; while the service of the chosen model is not connected, model review is used.
 
+While you are signed in to an Aldine Account, **Decision model** is the default, with Octavo's decision model for the screening; otherwise it is **Model review**. A path you chose yourself is not replaced. If your approval model comes from another provider, Pine also asks before it switches to the decision model.
+
 When web pages, files or tool output contain instructions aimed at the agent, automatic review does not let a high-risk call through on its own, such as sending data to an address you never named; it asks you instead, and denies the call in Autonomous Work.
 
 A command that deletes, overwrites, moves or sends something is denied outright when its real target differs from the agent's description (a path split by a space, or a variable that is unset or empty, say): the approval model neither lets it through nor hands it to you, and its reason names the mismatch so the agent can fix the command. The approval model also sees where a command runs: the OS, the shell, whether it is sandboxed and the working directory.
