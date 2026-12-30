@@ -72,6 +72,22 @@ In **Let Me Review**, organizing session folders and starting new sessions also 
 
 When the agent reads an unrelated session, messages another session or stops another session's current turn, each one is reviewed: a card in Let Me Review, the approval model in Auto Approve and Autonomous Work, and no review in YOLO. Stopping its own sub-sessions needs no approval.
 
+## Opening folders outside the project
+
+When a task needs to keep reading or writing in a folder outside the project, the agent can ask for it once instead of asking at every step. In Let Me Review and Auto Approve this shows a card that only you can answer; the approval model never decides it for you:
+
+- The card gives the reason and the full path of each folder. Clear the checkbox of a folder you don't want to open, or change one requested for reading and writing to read only.
+- **Allow in this conversation** opens them for this conversation only. The agent then works there as in the project itself, so Let Me Review still asks before it writes a file or runs a command.
+- **Add to project** also makes them folders of the project once the reply ends. Conversations outside a project don't have this button.
+
+The open folders show above the text box, and **×** takes one back at once. They stay open when you reopen the conversation or restart Pine, but don't carry over to a copy of the conversation or to another device.
+
+The agent doesn't ask again in the same conversation for a folder you refused or took back. Whole disks, your whole home folder, places that hold keys or sign-ins, and Pine's own data can't be requested.
+
+Autonomous Work and automations don't show this card: the approval model goes on reviewing each call. In YOLO every folder is accessible already.
+
+While Pine is in the background, a system notification lets you know, and on macOS the Dock icon bounces once. The notification has no approve button, so you read the card in Pine before deciding.
+
 ## Computer Use
 
 The first time the agent controls a desktop app or browser tab, it asks for control **for the current task**: one card in Let Me Review, and an automatic review in Auto Approve and Autonomous Work. Once granted, ordinary clicks, typing, scrolling, app switching and navigation continue without per-action reviews. The grant ends when the run finishes, you click **Stop response**, or the approval mode changes, and it is not restored when you reopen the session. OS permission requests and browser extension installation are approved separately. Each time the agent attaches files from this computer to a web page, a card lists the files, even after the task's control was approved (except in YOLO).
