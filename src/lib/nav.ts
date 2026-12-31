@@ -6,6 +6,8 @@ export interface NavPage {
 	title: string;
 	href: string;
 	current: boolean;
+	/** Listed only while this flag is on. */
+	flag?: string;
 	children: NavPage[];
 }
 
@@ -13,6 +15,7 @@ const page = (doc: Doc, current: string | undefined, children: NavPage[] = []): 
 	title: doc.title,
 	href: docUrl(doc.locale, doc.product, doc.slug),
 	current: doc.slug === current,
+	flag: doc.flag,
 	children,
 });
 

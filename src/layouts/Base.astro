@@ -13,9 +13,11 @@ interface Props {
 	alternates?: Partial<Record<Locale, string>>;
 	/** Keep this page out of search results (its links are still followed). */
 	noindex?: boolean;
+	/** The flag the page is behind, if any. */
+	flag?: string;
 }
 
-const { title, description, noindex, alternates: given } = Astro.props;
+const { title, description, noindex, flag, alternates: given } = Astro.props;
 const locale = localeFromUrl(Astro.url);
 const text = t(locale);
 const path = unlocalize(Astro.url.pathname);
@@ -25,7 +27,7 @@ const alternates = given ?? Object.fromEntries(locales.map((l) => [l, localize(p
 <!doctype html>
 <html lang={languageTag[locale]}>
 	<head>
-		<BaseHead title={title} description={description} noindex={noindex} alternates={alternates} />
+		<BaseHead title={title} description={description} noindex={noindex} flag={flag} alternates={alternates} />
 	</head>
 	<body class="flex min-h-svh flex-col" data-copy-label={text.copy} data-copied-label={text.copied}>
 		<a

@@ -8,6 +8,8 @@ interface Entry {
 	title: string;
 	description: string;
 	href: string;
+	/** Listed only while this flag is on. */
+	flag?: string;
 }
 
 /** Opens the header's search (see Header). */
@@ -112,7 +114,7 @@ export function ProductIndex({ locale, name, description, sections }: { locale: 
 						</div>
 						<ul className={cn('-mx-4 grid content-start gap-x-1 sm:grid-cols-2', pages.length > 0 ? '-my-3' : '-my-1')}>
 							{pages.map((page) => (
-								<li key={page.href}>
+								<li key={page.href} data-flag={page.flag}>
 									<a href={page.href} className={item}>
 										<span className="font-medium">{page.title}</span>
 										<span className="text-sm text-muted-foreground">{page.description}</span>

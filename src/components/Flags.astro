@@ -1,0 +1,67 @@
+---
+/**
+ * Parts of the documentation follow a flag of Aldine Account. What has `data-flag` is shown only while the flag is on, what
+ * has `data-flag-closed` only while it is not (styles/global.css). This goes in the head of every page, after the title.
+ */
+import { FEATURES_URL } from '../consts';
+
+interface Props {
+	/** The title and description of a page behind a flag, which it takes while the flag is on. */
+	page: { title: string; description: string } | null;
+}
+
+const { page } = Astro.props;
+---
+
+<script is:inline define:vars={{ url: FEATURES_URL, page }}>
+	(() => {
+		const root = document.documentElement;
+		const meta = () => document.querySelector('meta[name="description"]');
+		const built = { title: document.title, description: meta()?.getAttribute('content') };
+		// What this tab was told last is used at once, so that nothing moves under the reader, and then it is asked again.
+		let state = 'pending';
+		try {
+			const stored = sessionStorage.getItem('api-keys');
+			if (stored === 'open' || stored === 'closed') state = stored;
+		} catch {}
+		root.dataset.apiKeys = state;
+
+		const ready = (then) => (document.readyState === 'loading' ? addEventListener('DOMContentLoaded', then, { once: true }) : then());
+		const rename = () => {
+			if (!page) return;
+			const own = state === 'open' ? page : built;
+			document.title = own.title;
+			meta()?.setAttribute('content', own.description);
+		};
+		if (state === 'open') ready(rename);
+
+		const settle = (next) => {
+			const appeared = next === 'open' && state !== 'open';
+			state = next;
+			root.dataset.apiKeys = next;
+			ready(() => {
+				rename();
+				// The table of contents works out anew where the reader is.
+				dispatchEvent(new Event('resize'));
+				// The browser could not go to a section while it was hidden.
+				if (!appeared || !location.hash) return;
+				let id = location.hash.slice(1);
+				try {
+					id = decodeURIComponent(id);
+				} catch {}
+				document.getElementById(id)?.scrollIntoView();
+			});
+		};
+		fetch(url, { credentials: 'omit', signal: AbortSignal.timeout?.(8000) })
+			.then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+			.then((body) => {
+				const next = body?.flags?.['api-keys'] === true ? 'open' : 'closed';
+				try {
+					sessionStorage.setItem('api-keys', next);
+				} catch {}
+				settle(next);
+			})
+			// Not to be had: off, unless this tab was told before.
+			.catch(() => state === 'pending' && settle('closed'));
+	})();
+</script>

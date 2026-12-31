@@ -6,6 +6,8 @@ export interface SearchEntry {
 	heading: string;
 	url: string;
 	text: string;
+	/** The flag the page is behind: it is found only while the flag is on. */
+	flag?: string;
 }
 
 const entities: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
@@ -23,15 +25,19 @@ function plain(html: string): string {
 		.trim();
 }
 
-/** Splits a rendered page at its headings, whose ids are the anchors on the page. */
-export function sectionsOf(page: string, url: string, html: string): SearchEntry[] {
-	const entries: SearchEntry[] = [{ page, heading: '', url, text: '' }];
+/** A block behind a flag, which holds paragraphs and no other block. */
+const FLAGGED = /<div data-flag="[^"]*">[\s\S]*?<\/div>/g;
+
+/** Splits a rendered page at its headings, whose ids are the anchors on the page. Blocks behind a flag are left out. */
+export function sectionsOf(page: string, url: string, rendered: string, flag?: string): SearchEntry[] {
+	const html = rendered.replace(FLAGGED, '');
+	const entries: SearchEntry[] = [{ page, heading: '', url, text: '', flag }];
 	let from = 0;
 	for (const match of html.matchAll(/<h([1-6]) id="([^"]*)"[^>]*>([\s\S]*?)<\/h\1>/g)) {
 		entries.at(-1)!.text += plain(html.slice(from, match.index));
 		from = match.index + match[0].length;
 		// The page's own title starts no section.
-		if (match[1] !== '1') entries.push({ page, heading: plain(match[3]), url: `${url}#${match[2]}`, text: '' });
+		if (match[1] !== '1') entries.push({ page, heading: plain(match[3]), url: `${url}#${match[2]}`, text: '', flag });
 	}
 	entries.at(-1)!.text += plain(html.slice(from));
 	return entries;

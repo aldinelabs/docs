@@ -12,7 +12,7 @@ export function getStaticPaths() {
 
 const { locale, product } = Astro.params as { locale: Locale; product: string };
 const { name, description } = products[product];
-const entry = (doc: Doc) => ({ title: doc.title, description: doc.description, href: docUrl(locale, product, doc.slug) });
+const entry = (doc: Doc) => ({ title: doc.title, description: doc.description, href: docUrl(locale, product, doc.slug), flag: doc.flag });
 const headingsOf = (doc: Doc) =>
 	((doc.entry.rendered?.metadata?.headings ?? []) as Heading[])
 		.filter(({ depth }) => depth === 2)

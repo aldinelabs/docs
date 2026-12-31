@@ -10,7 +10,7 @@ This page covers Octavo's plans, the weekly allowance and Usage Credits. If you 
 
 ## Plans
 
-Octavo has four plans, **Free**, **Plus**, **Pro** and **Max**. Every plan includes Octavo's models and web search in Pine; they differ in how much you can use and how much can run at the same time. Paid plans also work [in other agents](agents.md):
+Octavo has four plans, **Free**, **Plus**, **Pro** and **Max**. Every plan includes Octavo's models and web search in Pine; they differ in how much you can use and how much can run at the same time:
 
 | Plan | Weekly usage | Sub-sessions at the same time |
 | --- | --- | --- |
@@ -18,6 +18,12 @@ Octavo has four plans, **Free**, **Plus**, **Pro** and **Max**. Every plan inclu
 | **Plus** | 10x the usage of Free | 3 |
 | **Pro** | 20x the usage of Free | 8 |
 | **Max** | 40x the usage of Free | 16 |
+
+<div data-flag="api-keys">
+
+Paid plans also work [in other agents](agents.md).
+
+</div>
 
 > [!NOTE]
 > What each plan includes, its price and its limits come from Octavo and can change; what Pine shows is current. The currency and any tax depend on your country and are shown before you pay.

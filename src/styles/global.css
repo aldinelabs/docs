@@ -553,3 +553,13 @@ header:has(.bubble-menu[data-state="open"]) [data-page-bar] {
 		transform: translateY(24px);
 	}
 }
+
+/*
+ * What follows a flag of Aldine Account, see components/Flags.astro. While the answer is awaited, neither a page behind the
+ * flag nor the notice that takes its place shows.
+ */
+html:not([data-api-keys='open']) [data-flag='api-keys'],
+html[data-api-keys='open'] [data-flag-closed='api-keys'],
+html[data-api-keys='pending'] [data-flag-notice] {
+	display: none !important;
+}

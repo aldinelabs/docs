@@ -9,14 +9,14 @@ export function PageTree({ pages }: { pages: NavPage[] }) {
 	return (
 		<ul className="flex flex-col gap-4">
 			{pages.map((page) => (
-				<li key={page.href}>
+				<li key={page.href} data-flag={page.flag}>
 					<a href={page.href} aria-current={page.current ? 'page' : undefined} className={cn(link, 'font-medium')}>
 						{page.title}
 					</a>
 					{page.children.length > 0 && (
 						<ul className="mt-0.5 flex flex-col gap-0.5">
 							{page.children.map((child) => (
-								<li key={child.href}>
+								<li key={child.href} data-flag={child.flag}>
 									<a href={child.href} aria-current={child.current ? 'page' : undefined} className={cn(link, 'text-muted-foreground')}>
 										{child.title}
 									</a>

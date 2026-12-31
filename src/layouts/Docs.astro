@@ -1,6 +1,6 @@
 ---
 /** A page of a product's documentation: the product's pages on the left, the page's sections on the right. */
-import { PageFooter, Trail } from '../components/docs/DocsPage';
+import { PageFooter, Trail, type Neighbour } from '../components/docs/DocsPage';
 import { PageBar } from '../components/docs/PageBar';
 import { PageTree } from '../components/docs/PageTree';
 import { Toc, type Heading } from '../components/docs/Toc';
@@ -26,15 +26,23 @@ const pages = navOf(treeOf(docs, product, locale), slug);
 
 const link = (page: Doc | undefined) => page && { title: page.title, href: docUrl(locale, product, page.slug) };
 const order = pagesOf(docs, product, locale);
-const position = order.findIndex((page) => page.slug === slug);
+// The pages there are while every flag is off, which the links to the page before and after then follow.
+const always = order.filter((page) => !page.flag || page.slug === slug);
+const neighbour = (step: number): Neighbour | undefined => {
+	const at = (pages: Doc[]) => pages[pages.findIndex((page) => page.slug === slug) + step];
+	const open = at(order);
+	if (!open) return;
+	const flag = open.slug === slug ? undefined : open.flag;
+	return { ...link(open)!, flag, instead: flag ? link(at(always)) : undefined };
+};
 const group = groupSlug(slug) === slug ? undefined : link(order.find((page) => page.slug === groupSlug(slug)));
 const trail = [{ title: name, href: localize(`/${product}/`, locale) }, ...(group ? [group] : [])];
 const sections = headings.filter(({ depth }) => depth === 2 || depth === 3);
 const column = 'sticky top-20 max-h-[calc(100svh-6rem)] self-start overflow-y-auto overscroll-contain pb-8 no-scrollbar';
 ---
 
-<Base title={doc.title} description={doc.description} alternates={alternates}>
-	<PageBar slot="bar" client:idle locale={locale} name={text.productDocs(name)} pages={pages} headings={sections} />
+<Base title={doc.title} description={doc.description} alternates={alternates} flag={doc.flag}>
+	<PageBar slot="bar" client:idle locale={locale} name={text.productDocs(name)} pages={pages} headings={sections} flag={doc.flag} />
 	<div class={`${container} grid gap-x-12 pt-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:pt-10 xl:grid-cols-[15rem_minmax(0,1fr)_14rem]`}>
 		<nav data-pages aria-label={text.contents} class={`-ml-3 max-lg:hidden ${column}`}>
 			<p class="mb-4 px-3 text-sm text-muted-foreground">{text.productDocs(name)}</p>
@@ -42,12 +50,25 @@ const column = 'sticky top-20 max-h-[calc(100svh-6rem)] self-start overflow-y-au
 		</nav>
 		<article class="mx-auto w-full max-w-3xl min-w-0">
 			<Trail links={trail} />
-			<div class="prose"><slot /></div>
-			<PageFooter locale={locale} source={doc.source} previous={link(order[position - 1])} next={link(order[position + 1])} />
+			<div data-flag={doc.flag}>
+				<div class="prose"><slot /></div>
+				<PageFooter locale={locale} source={doc.source} previous={neighbour(-1)} next={neighbour(1)} />
+			</div>
+			{
+				doc.flag && (
+					<div class="prose" data-flag-closed={doc.flag} data-flag-notice>
+						<h1>{text.unavailable}</h1>
+						<p>{text.unavailableHint}</p>
+						<p>
+							<a href={trail.at(-1)!.href}>{trail.at(-1)!.title}</a>
+						</p>
+					</div>
+				)
+			}
 		</article>
 		{
 			sections.length > 0 && (
-				<aside aria-label={text.onThisPage} class={`max-xl:hidden ${column}`}>
+				<aside aria-label={text.onThisPage} class={`max-xl:hidden ${column}`} data-flag={doc.flag}>
 					<p class="mb-3 text-sm font-medium">{text.onThisPage}</p>
 					<Toc client:idle headings={sections} />
 				</aside>

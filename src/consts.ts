@@ -18,6 +18,11 @@ export const BRAND = {
 };
 /** Aldine Account. Its account page sends a signed-out visitor to sign in. */
 export const ACCOUNT_URL = 'https://account.aldine.cn';
+/**
+ * The flags of Aldine Account that pages anyone can read follow, each as its default is. Parts of the documentation are
+ * behind one (see components/Flags.astro), so that switching it there changes the site without a deploy.
+ */
+export const FEATURES_URL = `${import.meta.env.PUBLIC_ACCOUNT_URL || ACCOUNT_URL}/api/features/public`;
 /** ICP filing number, shown in the footer and linked to the MIIT filing system. */
 export const ICP = { number: '沪ICP备2026052918号', href: 'https://beian.miit.gov.cn/' };
 /** Where a page's `source` is edited. */

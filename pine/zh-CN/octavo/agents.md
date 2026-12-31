@@ -2,6 +2,7 @@
 title: "在其他 Agent 中使用 Octavo"
 description: "用 API 密钥把 Octavo 连接到 Pine 以外的 Agent：创建密钥、填写接口地址和模型，以及用量和常见错误。"
 order: 3
+flag: api-keys
 ---
 
 # 在其他 Agent 中使用 Octavo

@@ -2,6 +2,7 @@
 title: "Use Octavo in other agents"
 description: "Connect Octavo to agents other than Pine with an API key: create the key, enter the base URL and model, and handle usage and common errors."
 order: 3
+flag: api-keys
 ---
 
 # Use Octavo in other agents

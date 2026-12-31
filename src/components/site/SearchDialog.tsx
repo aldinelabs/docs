@@ -47,7 +47,14 @@ export default function SearchDialog({ locale, open, onOpenChange }: Props) {
 	}, [open, entries, locale]);
 
 	const words = wordsOf(wanted);
-	const matches = useMemo(() => find(entries ?? [], wanted), [entries, wanted]);
+	// Read again whenever the dialog opens: the answer about a flag may have come meanwhile (components/Flags.astro).
+	const matches = useMemo(() => {
+		const isOn = (flag: string) => document.documentElement.getAttribute(`data-${flag}`) === 'open';
+		return find(
+			(entries ?? []).filter(({ flag }) => !flag || isOn(flag)),
+			wanted,
+		);
+	}, [entries, wanted, open]);
 
 	// The first result is chosen whenever the results change, so that Enter opens it.
 	const [chosen, setChosen] = useState('');

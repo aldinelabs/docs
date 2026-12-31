@@ -36,6 +36,7 @@ Keep pages small and focused (one task or topic each). Group related pages in a 
 - Never put API keys, passwords, or personal data in a page or a screenshot.
 - Use relative links inside this repository. Link to source files in other repositories with absolute GitHub URLs.
 - Callouts use GitHub's syntax: `> [!NOTE]`, `> [!WARNING]`, `> [!CAUTION]`.
+- What is not open to everyone yet follows a flag of Aldine Account: a page inside a group with `flag: api-keys` in its front matter, or plain paragraphs in `<div data-flag="api-keys">`, with a blank line inside and outside each tag. The site shows them only while the flag's default is on, which it asks Aldine Account in the browser, so switching takes no deploy. A page behind a flag stays `noindex` and out of the sitemap until the line is removed. This hides nothing from someone who looks at the source.
 
 ### Keeping docs in step with the software
 
@@ -94,6 +95,7 @@ Aldine Labs 软件的用户文档，发布在 **docs.aldine.cn**。
 - 页面和截图里不要出现 API Key、密码或个人数据。
 - 仓库内部用相对链接；指向其他仓库源码的链接用 GitHub 绝对地址。
 - 提示块使用 GitHub 语法：`> [!NOTE]`、`> [!WARNING]`、`> [!CAUTION]`。
+- 还没有对所有人开放的内容跟随 Aldine 账户的 flag：分组内的页面在 front matter 写 `flag: api-keys`，或把普通段落放进 `<div data-flag="api-keys">`（标签前后和内侧都空一行）。只有 flag 的默认值打开时站点才显示，浏览器访问时向 Aldine 账户查询，切换无需部署。带 flag 的页面在删掉这一行之前一直是 `noindex`，也不进站点地图。这不能对查看源码的人隐藏内容。
 
 ### 与软件保持同步
 

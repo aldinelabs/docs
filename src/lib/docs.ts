@@ -12,6 +12,8 @@ export interface Doc {
 	title: string;
 	description: string;
 	order: number;
+	/** The flag the page is behind, if any. */
+	flag?: string;
 	/** Path in the repository, for the edit link. */
 	source: string;
 }
@@ -32,6 +34,7 @@ export async function getDocs(): Promise<Doc[]> {
 			title: entry.data.title,
 			description: entry.data.description,
 			order: entry.data.order,
+			flag: entry.data.flag,
 			source,
 		};
 	});

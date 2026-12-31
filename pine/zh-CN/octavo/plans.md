@@ -10,7 +10,7 @@ order: 1
 
 ## 套餐
 
-Octavo 有 **Free**、**Plus**、**Pro** 和 **Max** 四种套餐。每种套餐都能在 Pine 里使用 Octavo 的模型和网页搜索，区别在于用量和能同时进行的工作；付费套餐还可以[在其他 Agent 中使用](agents.md)：
+Octavo 有 **Free**、**Plus**、**Pro** 和 **Max** 四种套餐。每种套餐都能在 Pine 里使用 Octavo 的模型和网页搜索，区别在于用量和能同时进行的工作：
 
 | 套餐 | 每周用量 | 同时运行的子会话 |
 | --- | --- | --- |
@@ -18,6 +18,12 @@ Octavo 有 **Free**、**Plus**、**Pro** 和 **Max** 四种套餐。每种套餐
 | **Plus** | Free 的 10 倍 | 3 个 |
 | **Pro** | Free 的 20 倍 | 8 个 |
 | **Max** | Free 的 40 倍 | 16 个 |
+
+<div data-flag="api-keys">
+
+付费套餐还可以[在其他 Agent 中使用](agents.md)。
+
+</div>
 
 > [!NOTE]
 > 套餐内容、价格和上限由 Octavo 提供，可能会调整，以 Pine 里显示的为准。实际扣款的货币和税费取决于你所在的国家或地区，以付款页为准。

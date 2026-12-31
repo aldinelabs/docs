@@ -3,6 +3,7 @@ import '../styles/global.css';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import { BRAND, CONTACT, ORG_NAME } from '../consts';
 import { defaultLocale, languageTag, localeFromUrl, locales, localize, t, type Locale } from '../i18n';
+import Flags from './Flags.astro';
 
 interface Props {
 	title: string;
@@ -11,13 +12,20 @@ interface Props {
 	alternates: Partial<Record<Locale, string>>;
 	/** Keep this page out of search results (its links are still followed). */
 	noindex?: boolean;
+	/** The flag the page is behind, if any. */
+	flag?: string;
 }
 
-const { title, description, alternates, noindex = false } = Astro.props;
+const { alternates, noindex = false, flag } = Astro.props;
 const locale = localeFromUrl(Astro.url);
-const { siteTitle } = t(locale);
+const { siteTitle, siteDescription } = t(locale);
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const pageTitle = title === siteTitle ? title : `${title} · ${siteTitle}`;
+const titleOf = (title: string) => (title === siteTitle ? title : `${title} · ${siteTitle}`);
+// A page behind a flag is built as if the flag were off, and no search engine keeps it. Its own title and description
+// come from the script below once the flag is on.
+const { title, description } = flag ? { title: siteTitle, description: siteDescription } : Astro.props;
+const pageTitle = titleOf(title);
+const behind = flag ? { title: titleOf(Astro.props.title), description: Astro.props.description } : null;
 const languages = Object.entries(alternates) as [Locale, string][];
 const ogLocale = (l: Locale) => languageTag[l].replace('-', '_');
 
@@ -54,7 +62,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 <link rel="icon" type="image/svg+xml" href={BRAND.iconDark} media="(prefers-color-scheme: dark)" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="canonical" href={canonicalURL} />
-{noindex && <meta name="robots" content="noindex, follow" />}
+{(noindex || flag) && <meta name="robots" content="noindex, follow" />}
 {
 	languages.length > 1 &&
 		languages.map(([l, href]) => (
@@ -146,3 +154,5 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 		};
 	})();
 </script>
+
+<Flags page={behind} />

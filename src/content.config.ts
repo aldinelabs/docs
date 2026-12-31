@@ -10,6 +10,8 @@ const docs = defineCollection({
 		description: z.string(),
 		/** Position in the product's sidebar; lower comes first. */
 		order: z.number().default(100),
+		/** The page is shown only while this flag of Aldine Account is on. For a page inside a group. */
+		flag: z.enum(['api-keys']).optional(),
 	}),
 });
 

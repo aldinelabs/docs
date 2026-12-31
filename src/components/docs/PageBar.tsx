@@ -15,6 +15,8 @@ interface Props {
 	name: string;
 	pages: NavPage[];
 	headings: Heading[];
+	/** The flag this page is behind, and so its sections. */
+	flag?: string;
 }
 
 function Panel({ side, title, description, trigger, closeLabel, children }: { side: 'left' | 'right'; title: string; description: string; trigger: ReactNode; closeLabel: string; children(close: () => void): ReactNode }) {
@@ -34,7 +36,7 @@ function Panel({ side, title, description, trigger, closeLabel, children }: { si
 }
 
 /** Under the header where there is no room for the columns beside the text: the pages, and the sections of this one. */
-export function PageBar({ locale, name, pages, headings }: Props) {
+export function PageBar({ locale, name, pages, headings, flag }: Props) {
 	const text = t(locale);
 	return (
 		<div data-page-bar className={cn(container, 'flex h-10 items-center justify-between gap-4 pb-1 lg:hidden')}>
@@ -63,7 +65,7 @@ export function PageBar({ locale, name, pages, headings }: Props) {
 					description={text.onThisPage}
 					closeLabel={text.close}
 					trigger={
-						<Button variant="ghost" className="text-muted-foreground">
+						<Button variant="ghost" className="text-muted-foreground" data-flag={flag}>
 							<ListTreeIcon aria-hidden="true" />
 							{text.onThisPage}
 						</Button>

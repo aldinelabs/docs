@@ -11,5 +11,5 @@ export function getStaticPaths() {
 export const GET: APIRoute = async ({ props }) => {
 	const docs = await getDocs();
 	const pages = Object.keys(products).flatMap((product) => pagesOf(docs, product, props.locale));
-	return Response.json(pages.flatMap((doc) => sectionsOf(doc.title, docUrl(doc.locale, doc.product, doc.slug), doc.entry.rendered?.html ?? '')));
+	return Response.json(pages.flatMap((doc) => sectionsOf(doc.title, docUrl(doc.locale, doc.product, doc.slug), doc.entry.rendered?.html ?? '', doc.flag)));
 };
