@@ -48,7 +48,7 @@ The **Weekly allowance** is shared by conversations, images, web searches and so
 
 You can see your usage in these places:
 
-- **The foot of the left sidebar**: your picture, name, plan and a usage ring. Point at it for the share used, the usage **Projected by now**, the time of the **Next reset** and any credits left. Clicking it opens **Pine Settings → Octavo**.
+- **The foot of the left sidebar**: your picture, name, plan and a usage ring. Point at it for the share used, the usage **Projected by now**, the time of the **Next reset** and any credits left. Clicking it opens **Pine Settings → Octavo**. Once the plan is used up and you have credits left, the plan name and the ring give way to a credits icon and the number of credits.
 - **Pine Settings → Octavo**: below the bar, badges also mark what the usage went to, such as conversations, images and web search. These percentages split up what was used, so together they make 100%. **Refresh** fetches the figures again.
 - **Usage**: under **More → Usage** in the sidebar, switch to **Octavo** to see day by day which models your account used on every computer; see [Usage](../configuration/usage.md).
 

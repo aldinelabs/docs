@@ -21,6 +21,7 @@ A **project** is a set of folders the agent can access, plus that project's own 
    - **Default folder**: the agent's main working folder; pick a folder where you normally keep your material;
    - **Additional context folders** (optional): extra reference folders, each of which can be set to **Read only** or **Read and write**.
 3. Save. The project appears in the session list in the left sidebar.
+4. Pine then asks whether to index the project. Click **Index project** to open a new session in it with a prompt already in the text box, asking Pine to get to know what is in the folders; add extra instructions at the end if you like, then send. If you would rather not, click **Not now**; you can index it later by right-clicking the project name in the left sidebar and choosing **Index project**.
 
 > [!TIP]
 > For your first time, choose a **dedicated test folder** containing a few files you can always get back. Once you're familiar with how the agent behaves, authorize real material; if a folder is for reference only, set it to read only.
