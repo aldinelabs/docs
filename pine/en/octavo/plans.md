@@ -10,14 +10,16 @@ This page covers Octavo's plans, the weekly allowance and Usage Credits. If you 
 
 ## Plans
 
-Octavo has four plans, **Free**, **Plus**, **Pro** and **Max**. Every plan includes Octavo's models and web search in Pine; they differ in how much you can use and how much can run at the same time:
+Octavo has four plans, **Free**, **Plus**, **Pro** and **Max**. Every plan includes Octavo's models and web search in Pine; they differ in how much you can use, how much can run at the same time, and the Fast model, which is on **Pro** and above:
 
-| Plan | Weekly usage | Sub-sessions at the same time |
-| --- | --- | --- |
-| **Free** | Basic usage | 1 |
-| **Plus** | 10x the usage of Free | 3 |
-| **Pro** | 20x the usage of Free | 8 |
-| **Max** | 40x the usage of Free | 16 |
+| Plan | Weekly usage | Sub-sessions at the same time | Fast model |
+| --- | --- | --- | --- |
+| **Free** | Basic usage | 1 | Not included |
+| **Plus** | 10x the usage of Free | 3 | Not included |
+| **Pro** | 20x the usage of Free | 8 | Included |
+| **Max** | 40x the usage of Free | 16 | Included |
+
+In Pine 0.52.1 and later, a model your plan does not have stays in the model lists, with a lock and the plan it needs, and choosing it opens that plan under **Pine Settings → Octavo**.
 
 <div data-flag="api-keys">
 
