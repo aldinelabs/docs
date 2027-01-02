@@ -25,6 +25,7 @@ Brief it in the composer the way you would brief a colleague. It picks a suitabl
 - When a dispatched session finishes a turn, fails or is stopped, the Orchestrator tells you what came of it on its own: in WeChat for work asked in WeChat, otherwise in the conversation with a desktop notification. Dispatched sessions raise no completion sound or notification of their own.
 - A dispatched session that needs approval still shows its own approval card and notification, and you decide there.
 - When a dispatched session reports and there is nothing you need to know yet (other sessions of the same request are still running, say), the Orchestrator sends nothing and tells you the next time it writes. When you write to it, it always answers.
+- You can also have it watch a session it did not dispatch: tell it, for example, "let me know when the session in Blog is done". From then on it hears each time that session finishes a turn, fails or is stopped, and tells you where you asked, on the computer or in WeChat. This lasts across restarts of Pine until you tell it to stop, and you can ask what it is watching. Runs of automations cannot be watched.
 
 **Attachments**: you can attach files, folders, sessions, projects and images through the **+** menu, drag and drop or paste (there is no folder picker and no @ mentions). The Orchestrator does not open attachments itself: it sees each one's name, type and size and hands them to the session it dispatches.
 

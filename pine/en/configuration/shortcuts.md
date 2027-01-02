@@ -31,6 +31,7 @@ order: 10
 | --- | --- |
 | `Mod + ,` | Open **Pine Settings** |
 | `Mod + K` | Search all sessions |
+| `Mod + F` | Search the current conversation |
 | `Mod + P` | Open **Pine Settings › Projects** |
 | `Mod + S` | Skills manager |
 | `Mod + U` | Automations manager |
